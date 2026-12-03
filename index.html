@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+<style>
+:root{--primary:#1f4fb5;--primary-dark:#143a8a;--primary-soft:#e8eefb;--navy:#0d2a63;--navy-2:#123677;--bg:#f3f6fb;--sidebar-w:255px;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;}
+html,body{font-family:'Sarabun',sans-serif;font-size:14px;background:var(--bg);color:var(--text);}
+.btn,.form-control,.form-select,.dropdown-menu,.table,.input-group-text,.form-label,.swal2-popup{font-size:14px;}
+.btn-primary{background:var(--primary);border-color:var(--primary);}
+.btn-primary:hover,.btn-primary:focus{background:var(--primary-dark);border-color:var(--primary-dark);}
+.btn-outline-primary{color:var(--primary);border-color:var(--primary);}
+.btn-outline-primary:hover{background:var(--primary);border-color:var(--primary);color:#fff;}
+.text-primary{color:var(--primary) !important;}
+.form-control:focus,.form-select:focus{border-color:#7f9fdc;box-shadow:0 0 0 .2rem rgba(31,79,181,.15);}
+.form-check-input:checked{background-color:var(--primary);border-color:var(--primary);}
+.page-link{color:var(--primary);}.active>.page-link,.page-link.active{background-color:var(--primary);border-color:var(--primary);}
+#bootLoader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:5000;}
+#bootLoader span{width:38px;height:38px;border:4px solid var(--primary-soft);border-top-color:var(--primary);border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+#jsError{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:6000;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:10px;padding:10px 14px;}
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 40%),linear-gradient(140deg,#0b2457 0%,#123677 55%,#1f4fb5 100%);padding:16px;}
+.login-card{width:100%;max-width:440px;border:0;border-radius:22px;box-shadow:0 22px 50px rgba(5,18,48,.45);}
+.login-card .form-control{padding-top:.6rem;padding-bottom:.6rem;}
+.login-card .input-group-text{background:var(--primary-soft);color:var(--primary-dark);min-width:46px;justify-content:center;}
+.login-or{display:flex;align-items:center;gap:12px;color:var(--muted);margin:18px 0;}
+.login-or:before,.login-or:after{content:"";flex:1;border-top:1px solid #cbd5e1;}
+.btn-guest{border:1px solid #b9c8e6;background:#fff;color:var(--navy);border-radius:12px;padding:.6rem;}
+.btn-guest:hover{background:var(--primary-soft);color:var(--navy);border-color:var(--primary);}
+.btn-login{border-radius:12px;padding:.65rem;background:var(--navy);border-color:var(--navy);box-shadow:0 8px 18px rgba(13,42,99,.3);}
+.btn-login:hover{background:var(--primary);border-color:var(--primary);}
+.dev-credit{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;}
+.dev-credit i{color:var(--primary-dark);}
+.login-logo{width:72px;height:72px;margin:0 auto;border-radius:20px;background:linear-gradient(135deg,#1f4fb5,#0d2a63);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;box-shadow:0 10px 22px rgba(13,42,99,.35);}
+.login-logo img,.brand-logo img{width:100%;height:100%;object-fit:cover;}
+.login-logo svg{width:52px;height:52px;}.brand-logo svg{width:30px;height:30px;}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,var(--navy) 0%,#0a2152 100%);color:#fff;box-shadow:4px 0 18px rgba(13,42,99,.18);z-index:1045;transition:transform .25s ease;display:flex;flex-direction:column;}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid rgba(255,255,255,.12);text-decoration:none;color:#fff;cursor:pointer;}
+.sidebar-brand:hover{color:#fff;}
+.brand-logo{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:linear-gradient(135deg,#2f63d6,#1f4fb5);box-shadow:0 4px 10px rgba(0,0,0,.25);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden;}
+.brand-text{line-height:1.25;font-weight:700;font-size:14px;padding-right:28px;}
+.brand-text small{font-weight:400;color:rgba(255,255,255,.7);font-size:12px;}
+.sidebar-menu{flex:1;overflow-y:auto;padding:10px;}
+.menu-label{font-size:12px;color:rgba(255,255,255,.5);padding:12px 12px 4px;letter-spacing:.3px;}
+.menu-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#dbe4f5;text-decoration:none;margin-bottom:2px;cursor:pointer;}
+.menu-link i{width:18px;text-align:center;color:#fff;opacity:.9;}
+.menu-link:hover{background:rgba(255,255,255,.08);color:#fff;}
+.menu-link.active{background:#2453b5;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25);}
+.menu-link.active i{color:#fff;}
+.menu-link .badge{margin-left:auto;}
+.sidebar-close{display:none;position:absolute;top:14px;right:10px;}
+.sidebar-foot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.65);}
+.sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:1040;}
+.main{margin-left:var(--sidebar-w);transition:margin .25s ease;min-height:100vh;}
+body.sb-collapsed .sidebar{transform:translateX(-100%);}
+body.sb-collapsed .main{margin-left:0;}
+.topbar{position:sticky;top:0;z-index:1030;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(13,42,99,.05);height:62px;display:flex;align-items:center;padding:0 16px;gap:12px;}
+.btn-icon{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;}
+.page-title{font-weight:700;font-size:17px;color:var(--navy);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.user-btn{background:none;border:0;display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:12px;}
+.user-btn:hover{background:var(--primary-soft);}
+.user-meta{line-height:1.2;max-width:220px;}
+.user-meta span,.user-meta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
+.avatar{border-radius:50%;object-fit:cover;display:inline-block;flex:0 0 auto;}
+.avatar-txt{background:var(--primary-soft);color:var(--primary-dark);text-align:center;font-weight:700;}
+.content{padding:20px;}
+.card-box{background:#fff;border-radius:14px;border:1px solid var(--border);padding:16px;box-shadow:0 4px 14px rgba(13,42,99,.05);}
+.section-title{font-weight:600;color:var(--primary-dark);margin:6px 0 10px;padding-bottom:6px;border-bottom:1px dashed var(--border);}
+.modal-header{background:#eef2fa;border-bottom:1px solid var(--border);}
+.modal-title{font-weight:600;font-size:16px;color:var(--primary-dark);}
+.modal-content{border:0;border-radius:14px;}
+table.dataTable thead th{background:#eef2fa;font-weight:600;color:var(--navy);}
+.trunc{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:middle;}
+.detail-table th{width:190px;background:#f8fafc;font-weight:600;}
+.timeline{list-style:none;padding-left:14px;border-left:2px solid var(--primary-soft);margin:0;}
+.timeline li{position:relative;padding:0 0 10px 12px;}
+.timeline li:before{content:"";position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--primary);}
+.summary-box{background:var(--primary-soft);border-radius:12px;padding:12px;}
+.avail-box{border:1px solid var(--border);border-radius:12px;padding:10px;max-height:240px;overflow-y:auto;}
+.avail-item{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--border);}
+.avail-item:last-child{border-bottom:0;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--border);border-left:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.cal-head{background:var(--primary-soft);text-align:center;padding:8px 2px;font-weight:600;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.cal-cell{min-height:112px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:4px;cursor:pointer;background:#fff;overflow:hidden;}
+.cal-cell:hover{background:#f8fbff;}
+.cal-cell.other{background:#f8fafc;color:#94a3b8;}
+.cal-cell.today .cal-day{background:var(--primary);color:#fff;}
+.cal-day{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;font-weight:600;font-size:13px;}
+.cal-ev{display:block;font-size:12px;padding:2px 6px;border-radius:6px;margin-top:3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cal-ev.pending{opacity:.7;outline:1px dashed rgba(0,0,0,.45);outline-offset:-1px;}
+.cal-ev.wait{background:#fff;color:#0d2a63;border:1.5px dashed #0d2a63;border-left:5px solid #0d2a63;border-radius:6px;font-weight:600;padding:1px 6px;}
+.swatch-wait{display:inline-block;width:20px;height:12px;border:1.5px dashed #0d2a63;border-left:5px solid #0d2a63;border-radius:4px;background:#fff;margin-right:6px;vertical-align:middle;}
+.cal-ev.wait i{margin-right:4px;}
+.cal-ev.wait:hover{background:#eef2fa;}
+.cal-more{display:block;font-size:11px;color:var(--muted);margin-top:2px;}
+.veh-filter{min-width:260px;max-height:320px;overflow-y:auto;}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;}
+.stat .ic{width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.stat .num{font-size:22px;font-weight:700;color:var(--primary-dark);line-height:1;}
+.report-body h3{font-size:18px;font-weight:700;text-align:center;margin:0;}
+.report-body h4{font-size:15px;font-weight:600;margin:16px 0 8px;color:var(--primary-dark);}
+.rp-head{text-align:center;margin-bottom:10px;}
+.rp-table th,.rp-table td{text-align:center;vertical-align:middle;}
+.rp-table td.l,.rp-table th.l{text-align:left;}
+.img-preview{width:110px;height:110px;flex:0 0 110px;border-radius:16px;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f8fafc;}
+.img-preview img{width:100%;height:100%;object-fit:cover;}
+.img-preview.contain img{object-fit:contain;}
+.dp-pop{position:fixed;z-index:2100;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,.15);padding:10px;width:286px;}
+.dp-head{display:flex;gap:4px;align-items:center;margin-bottom:8px;}
+.dp-head select{padding-top:2px;padding-bottom:2px;}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;}
+.dp-grid span{padding:6px 0;border-radius:8px;font-size:13px;}
+.dp-grid .dp-w{color:var(--muted);font-weight:600;font-size:12px;}
+.dp-d{cursor:pointer;}
+.dp-d:hover{background:var(--primary-soft);}
+.dp-d.today{border:1px solid var(--primary);}
+.dp-d.sel{background:var(--primary);color:#fff;}
+.dp-foot{display:flex;justify-content:space-between;margin-top:6px;}
+.time-group select{max-width:90px;}
+.sign-area{position:relative;border:1px dashed #94a3b8;border-radius:12px;background:#fff;overflow:hidden;max-width:520px;}
+.sign-area:after{content:"";position:absolute;left:8%;right:8%;bottom:22%;border-bottom:1px solid #e2e8f0;pointer-events:none;}
+.sign-area canvas{position:relative;z-index:2;display:block;width:100%;aspect-ratio:3/1;touch-action:none;cursor:crosshair;}
+.sign-existing{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;z-index:1;}
+.sign-hint{position:absolute;left:0;right:0;top:40%;text-align:center;color:#cbd5e1;z-index:1;pointer-events:none;}
+.sign-thumb{max-height:48px;max-width:160px;}
+@media (max-width:991.98px){
+  .sidebar{transform:translateX(-100%);}
+  .main{margin-left:0 !important;}
+  body.sb-open .sidebar{transform:translateX(0);}
+  body.sb-open .sidebar-backdrop{display:block;}
+  .sidebar-close{display:inline-flex;}
+  .content{padding:12px;}
+}
+@media (max-width:767.98px){
+  .cal-cell{min-height:70px;padding:2px;}
+  .cal-ev{font-size:10px;padding:1px 3px;}
+  .cal-head{font-size:12px;}
+  .detail-table th{width:120px;}
+}
+</style>
+</head>
+<body>
+<div id="bootLoader"><span></span></div>
+<div id="jsError"></div>
+
+<div id="loginPage" class="d-none">
+  <div class="card login-card">
+    <div class="card-body p-4">
+      <div class="text-center mb-4">
+        <div class="login-logo" id="loginLogo"></div>
+        <h5 class="fw-bold mb-1 mt-3 sys-name">ระบบขออนุญาตใช้รถโรงเรียน</h5>
+        <div class="text-muted school-name"></div>
+      </div>
+      <form id="loginForm" autocomplete="on">
+        <div class="mb-3">
+          <label class="form-label" for="lgUser">ชื่อผู้ใช้</label>
+          <div class="input-group"><span class="input-group-text"><i class="fa-solid fa-user"></i></span><input type="text" class="form-control" id="lgUser" placeholder="กรอกชื่อผู้ใช้" required></div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="lgPass">รหัสผ่าน</label>
+          <div class="input-group"><span class="input-group-text"><i class="fa-solid fa-lock"></i></span><input type="password" class="form-control" id="lgPass" placeholder="กรอกรหัสผ่าน" required><button type="button" class="btn btn-outline-secondary" id="lgToggle"><i class="fa-solid fa-eye"></i></button></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-login w-100"><i class="fa-solid fa-right-to-bracket me-1"></i> เข้าสู่ระบบ</button>
+      </form>
+      <div class="login-or">หรือ</div>
+      <button type="button" class="btn btn-guest w-100" id="btnGuest"><i class="fa-solid fa-calendar-plus me-1"></i> จองรถ / ดูปฏิทิน (ไม่ต้องเข้าสู่ระบบ)</button>
+      <div class="dev-credit"><i class="fa-solid fa-code me-1"></i> พัฒนาโดย นายชลวิญญ์ เดชะหิรัญพัฒน์</div>
+    </div>
+  </div>
+</div>
+
+<div id="appPage" class="d-none">
+  <aside class="sidebar" id="sidebar">
+    <button type="button" class="btn btn-light btn-sm sidebar-close" id="sbClose"><i class="fa-solid fa-xmark"></i></button>
+    <a class="sidebar-brand" id="brandLink" role="button">
+      <span class="brand-logo" id="brandLogo"></span>
+      <span class="brand-text"><span class="sys-name d-block"></span><small class="school-name"></small></span>
+    </a>
+    <nav class="sidebar-menu" id="sidebarMenu"></nav>
+    <div class="sidebar-foot"><i class="fa-solid fa-code me-1"></i>พัฒนาโดย นายชลวิญญ์ เดชะหิรัญพัฒน์</div>
+  </aside>
+  <div class="sidebar-backdrop" id="sbBackdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="btn btn-light btn-icon" id="sbToggle"><i class="fa-solid fa-bars"></i></button>
+      <h1 class="page-title" id="pageTitle"></h1>
+      <button type="button" class="btn btn-primary btn-sm ms-auto d-none" id="guestLoginBtn"><i class="fa-solid fa-right-from-bracket me-1"></i>ออกไปหน้าเข้าสู่ระบบ</button>
+      <div class="ms-auto dropdown" id="userBox">
+        <button class="user-btn" type="button" data-bs-toggle="dropdown">
+          <span id="navAvatar"></span>
+          <span class="user-meta d-none d-md-block text-start"><span class="fw-semibold" id="navName"></span><small class="text-muted" id="navPos"></small></span>
+          <i class="fa-solid fa-chevron-down small text-muted"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+          <li class="px-3 py-2 d-md-none border-bottom mb-1"><div class="fw-semibold" id="navNameSm"></div><small class="text-muted" id="navPosSm"></small></li>
+          <li><button type="button" class="dropdown-item" id="btnProfile"><i class="fa-solid fa-user-pen me-2 text-primary"></i>ข้อมูลส่วนตัว</button></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><button type="button" class="dropdown-item text-danger" id="btnLogout"><i class="fa-solid fa-right-from-bracket me-2"></i>ออกจากระบบ</button></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page d-none" id="page-calendar">
+        <div class="card-box">
+          <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-light btn-sm" id="calPrev"><i class="fa-solid fa-chevron-left"></i></button>
+              <h5 class="mb-0 fw-semibold text-center" id="calTitle" style="min-width:150px"></h5>
+              <button type="button" class="btn btn-light btn-sm" id="calNext"><i class="fa-solid fa-chevron-right"></i></button>
+              <button type="button" class="btn btn-outline-primary btn-sm" id="calToday">วันนี้</button>
+            </div>
+            <div class="d-flex gap-2">
+              <div class="dropdown">
+                <button class="btn btn-outline-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside"><i class="fa-solid fa-filter me-1"></i>กรองรถ (<span id="vehFilterCount">ทั้งหมด</span>)</button>
+                <div class="dropdown-menu dropdown-menu-end p-2 veh-filter" id="vehFilterMenu"></div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm btn-add-req"><i class="fa-solid fa-plus me-1"></i>ขอใช้รถ</button>
+            </div>
+          </div>
+          <div id="calLegend" class="d-flex flex-wrap gap-3 mb-2 small"></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
+
+      <div class="page d-none" id="page-myreq">
+        <div class="card-box">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h6 class="mb-0 fw-semibold"><i class="fa-solid fa-list text-primary me-1"></i> รายการคำขอใช้รถของฉัน</h6>
+            <button type="button" class="btn btn-primary btn-sm btn-add-req"><i class="fa-solid fa-plus me-1"></i>ขอใช้รถ</button>
+          </div>
+          <table id="tbMyReq" class="table table-hover align-middle nowrap w-100"></table>
+        </div>
+      </div>
+
+      <div class="page d-none" id="page-staff">
+        <div class="card-box">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h6 class="mb-0 fw-semibold"><i class="fa-solid fa-car-side text-primary me-1"></i> จัดรถและพนักงานขับรถตามคำขอ</h6>
+            <select class="form-select form-select-sm w-auto" id="staffFilter"><option value="pending">รอจัดรถ / แก้ไขได้</option><option value="all">ทั้งหมด</option></select>
+          </div>
+          <table id="tbStaff" class="table table-hover align-middle nowrap w-100"></table>
+        </div>
+      </div>
+
+      <div class="page d-none" id="page-approve">
+        <div class="card-box">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h6 class="mb-0 fw-semibold" id="approveTitle"></h6>
+            <select class="form-select form-select-sm w-auto" id="approveFilter"><option value="pending">รอพิจารณา</option><option value="all">ทั้งหมดที่เกี่ยวข้อง</option></select>
+          </div>
+          <table id="tbApprove" class="table table-hover align-middle nowrap w-100"></table>
+        </div>
+      </div>
+
+      <div class="page d-none" id="page-report">
+        <div class="card-box mb-3">
+          <form id="reportForm" class="row g-2 align-items-end">
+            <div class="col-sm-6 col-lg-3">
+              <label class="form-label" for="rp_from">ตั้งแต่วันที่</label>
+              <div class="input-group"><input type="text" class="form-control datepicker" id="rp_from" placeholder="วว/ดด/ปปปป" autocomplete="off" required><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span></div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <label class="form-label" for="rp_to">ถึงวันที่</label>
+              <div class="input-group"><input type="text" class="form-control datepicker" id="rp_to" placeholder="วว/ดด/ปปปป" autocomplete="off" required><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span></div>
+            </div>
+            <div class="col-lg-6 d-flex gap-2 flex-wrap">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-chart-column me-1"></i>แสดงรายงาน</button>
+              <button type="button" class="btn btn-outline-danger" id="rp_pdf"><i class="fa-solid fa-file-pdf me-1"></i>ส่งออก PDF</button>
+            </div>
+          </form>
+        </div>
+        <div id="reportArea"></div>
+      </div>
+
+      <div class="page d-none" id="page-vehicles">
+        <div class="card-box">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h6 class="mb-0 fw-semibold"><i class="fa-solid fa-van-shuttle text-primary me-1"></i> ข้อมูลรถ</h6>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-success btn-sm btn-csv" data-type="vehicles"><i class="fa-solid fa-file-csv me-1"></i>CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddVehicle"><i class="fa-solid fa-plus me-1"></i>เพิ่มรถ</button>
+            </div>
+          </div>
+          <table id="tbVehicles" class="table table-hover align-middle nowrap w-100"></table>
+        </div>
+      </div>
+
+      <div class="page d-none" id="page-drivers">
+        <div class="card-box">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h6 class="mb-0 fw-semibold"><i class="fa-solid fa-id-card text-primary me-1"></i> ข้อมูลพนักงานขับรถ</h6>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-success btn-sm btn-csv" data-type="drivers"><i class="fa-solid fa-file-csv me-1"></i>CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddDriver"><i class="fa-solid fa-plus me-1"></i>เพิ่มพนักงานขับรถ</button>
+            </div>
+          </div>
+          <table id="tbDrivers" class="table table-hover align-middle nowrap w-100"></table>
+        </div>
+      </div>
+
+      <div class="page d-none" id="page-users">
+        <div class="card-box">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h6 class="mb-0 fw-semibold"><i class="fa-solid fa-users text-primary me-1"></i> ผู้ใช้งานระบบ</h6>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-success btn-sm btn-csv" data-type="users"><i class="fa-solid fa-file-csv me-1"></i>CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddUser"><i class="fa-solid fa-plus me-1"></i>เพิ่มผู้ใช้</button>
+            </div>
+          </div>
+          <table id="tbUsers" class="table table-hover align-middle nowrap w-100"></table>
+        </div>
+      </div>
+
+      <div class="page d-none" id="page-settings">
+        <div class="card-box" style="max-width:760px">
+          <form id="settingsForm">
+            <div class="section-title">ข้อมูลระบบ</div>
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label" for="st_sysname">ชื่อระบบ <span class="text-danger">*</span></label><input type="text" class="form-control" id="st_sysname" required></div>
+              <div class="col-md-8"><label class="form-label" for="st_school">ชื่อโรงเรียน</label><input type="text" class="form-control" id="st_school" placeholder="เช่น โรงเรียนตัวอย่างวิทยา"></div>
+              <div class="col-md-4"><label class="form-label" for="st_hours">อายุ Session (ชั่วโมง)</label><input type="number" min="1" class="form-control" id="st_hours" required></div>
+              <div class="col-12"><label class="form-label" for="st_org">ส่วนราชการ (แสดงในบันทึกข้อความ)</label><input type="text" class="form-control" id="st_org" placeholder="เช่น โรงเรียนตัวอย่างวิทยา อำเภอเมือง จังหวัดตัวอย่าง"></div>
+              <div class="col-md-6">
+                <label class="form-label" for="st_logo">โลโก้ระบบ</label>
+                <div class="d-flex gap-3 align-items-center"><div class="img-preview" id="st_logo_preview"></div><input type="file" class="form-control" id="st_logo" accept="image/*"></div>
+                <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="st_logo_reset"><label class="form-check-label" for="st_logo_reset">ใช้โลโก้มาตรฐานของระบบ (ลบโลโก้ที่อัปโหลด)</label></div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="st_garuda">ตราครุฑ (มุมซ้ายบนของบันทึกข้อความ)</label>
+                <div class="d-flex gap-3 align-items-center"><div class="img-preview contain" id="st_garuda_preview"></div><input type="file" class="form-control" id="st_garuda" accept="image/*"></div>
+              </div>
+            </div>
+            <div class="section-title mt-4"><i class="fa-brands fa-telegram me-1"></i>การแจ้งเตือน Telegram</div>
+            <div class="row g-3">
+              <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="st_tg_on"><label class="form-check-label" for="st_tg_on">เปิดการแจ้งเตือนผ่าน Telegram</label></div></div>
+              <div class="col-12"><label class="form-label" for="st_tg_token">Bot Token</label><input type="text" class="form-control" id="st_tg_token" placeholder="123456789:AAxxxxxxxxxxxxxxxx" autocomplete="off"></div>
+              <div class="col-md-6"><label class="form-label" for="st_tg_staff">Chat ID กลุ่มเจ้าหน้าที่งานยานพาหนะ</label><input type="text" class="form-control" id="st_tg_staff" placeholder="-1001234567890" autocomplete="off"><div class="form-text">แจ้งเมื่อมีคำขอใช้รถใหม่ / ส่งคำขอใหม่ / ถูกส่งกลับให้แก้ไขการจัดรถ</div></div>
+              <div class="col-md-6"><label class="form-label" for="st_tg_driver">Chat ID กลุ่มพนักงานขับรถ</label><input type="text" class="form-control" id="st_tg_driver" placeholder="-1009876543210" autocomplete="off"><div class="form-text">แจ้งเมื่อจัดรถและพนักงานขับรถแล้ว / มีการแก้ไขรถหรือคนขับ</div></div>
+              <div class="col-12">
+                <button type="button" class="btn btn-outline-primary btn-sm" id="st_tg_test"><i class="fa-solid fa-paper-plane me-1"></i>ทดสอบส่งข้อความ</button>
+                <div class="form-text mt-2">1) ทักแชท @BotFather ใน Telegram พิมพ์ /newbot เพื่อสร้างบอทและรับ Bot Token &nbsp; 2) เพิ่มบอทเข้ากลุ่มที่ต้องการ แล้วพิมพ์ข้อความในกลุ่ม 1 ครั้ง &nbsp; 3) เปิด https://api.telegram.org/bot&lt;Bot Token&gt;/getUpdates แล้วคัดลอกค่า chat id (กลุ่มจะขึ้นต้นด้วย -)</div>
+              </div>
+            </div>
+            <div class="text-end mt-4"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i>บันทึกการตั้งค่า</button></div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<datalist id="prefixList"><option value="นาย"><option value="นาง"><option value="นางสาว"><option value="ว่าที่ร้อยตรี"><option value="ดร."></datalist>
+
+<div class="modal fade" id="reqModal" tabindex="-1" data-bs-backdrop="static" data-bs-focus="false">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <form class="modal-content" id="reqForm">
+      <div class="modal-header"><h5 class="modal-title" id="reqTitle">ขออนุญาตใช้รถ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="rq_id">
+        <div class="section-title">ข้อมูลผู้ขอใช้รถ</div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-3"><label class="form-label" for="rq_prefix">คำนำหน้า <span class="text-danger">*</span></label><input type="text" class="form-control" id="rq_prefix" list="prefixList" required></div>
+          <div class="col-md-4"><label class="form-label" for="rq_first">ชื่อ <span class="text-danger">*</span></label><input type="text" class="form-control" id="rq_first" required></div>
+          <div class="col-md-5"><label class="form-label" for="rq_last">นามสกุล <span class="text-danger">*</span></label><input type="text" class="form-control" id="rq_last" required></div>
+          <div class="col-md-7"><label class="form-label" for="rq_position">ตำแหน่ง <span class="text-danger">*</span></label><input type="text" class="form-control" id="rq_position" required></div>
+          <div class="col-md-5"><label class="form-label" for="rq_phone">เบอร์โทรติดต่อ <span class="text-danger d-none" id="rq_phone_req">*</span></label><input type="tel" class="form-control" id="rq_phone" placeholder="0xxxxxxxxx"></div>
+        </div>
+        <div class="section-title">รายละเอียดการเดินทาง</div>
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label" for="rq_dest">ไปที่ <span class="text-danger">*</span></label><input type="text" class="form-control" id="rq_dest" required></div>
+          <div class="col-12"><label class="form-label" for="rq_purpose">เพื่อ <span class="text-danger">*</span></label><input type="text" class="form-control" id="rq_purpose" required></div>
+          <div class="col-6"><label class="form-label" for="rq_teachers">จำนวนครู (คน)</label><input type="number" min="0" class="form-control" id="rq_teachers" value="0"></div>
+          <div class="col-6"><label class="form-label" for="rq_students">จำนวนนักเรียน (คน)</label><input type="number" min="0" class="form-control" id="rq_students" value="0"></div>
+          <div class="col-md-6"><label class="form-label" for="rq_sdate">วันที่เริ่มต้น <span class="text-danger">*</span></label><div class="input-group"><input type="text" class="form-control datepicker" id="rq_sdate" placeholder="วว/ดด/ปปปป" autocomplete="off" required><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span></div></div>
+          <div class="col-md-6"><label class="form-label" for="rq_stime_h">เวลาเริ่มต้น <span class="text-danger">*</span></label><div class="time-slot" data-id="rq_stime"></div></div>
+          <div class="col-md-6"><label class="form-label" for="rq_edate">วันที่สิ้นสุด <span class="text-danger">*</span></label><div class="input-group"><input type="text" class="form-control datepicker" id="rq_edate" placeholder="วว/ดด/ปปปป" autocomplete="off" required><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span></div></div>
+          <div class="col-md-6"><label class="form-label" for="rq_etime_h">เวลาสิ้นสุด <span class="text-danger">*</span></label><div class="time-slot" data-id="rq_etime"></div></div>
+          <div class="col-12">
+            <label class="form-label d-block">รูปแบบการใช้รถ <span class="text-danger">*</span></label>
+            <div class="form-check"><input class="form-check-input" type="radio" name="rq_trip" id="rq_trip1" value="one_way" checked><label class="form-check-label" for="rq_trip1">ไปส่งเที่ยวเดียว</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="rq_trip" id="rq_trip2" value="wait_return"><label class="form-check-label" for="rq_trip2">ไปส่งและรอรับกลับ</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="rq_trip" id="rq_trip3" value="pickup_later"><label class="form-check-label" for="rq_trip3">ไปส่งและรับกลับเวลา (ระบุเวลา)</label></div>
+          </div>
+          <div class="col-md-6 d-none" id="rq_pickupWrap"><label class="form-label" for="rq_ptime_h">เวลารับกลับ <span class="text-danger">*</span></label><div class="time-slot" data-id="rq_ptime"></div></div>
+        </div>
+        <div class="section-title mt-3">ลายมือชื่อผู้ขออนุญาต <span class="text-danger">*</span></div>
+        <div class="sign-slot" data-key="rq"></div>
+        <div class="form-text">วาดลายเซ็นในกรอบ หรืออัปโหลดรูปลายเซ็น ระบบจะจำไว้ใช้ครั้งถัดไป</div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="button" class="btn btn-outline-danger" id="rq_print"><i class="fa-solid fa-print me-1"></i>พิมพ์แบบคำขอ</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane me-1"></i>ส่งคำขอ</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="detailModal" tabindex="-1" data-bs-focus="false">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">รายละเอียดคำขอใช้รถ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body" id="dt_body"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-danger" id="dt_print"><i class="fa-solid fa-file-pdf me-1"></i>พิมพ์บันทึกข้อความ / PDF</button><button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="dayModal" tabindex="-1" data-bs-focus="false">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="day_title"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <button type="button" class="btn btn-light btn-sm" id="day_prev" title="วันก่อนหน้า"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="input-group input-group-sm" style="max-width:190px"><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span><input type="text" class="form-control datepicker" id="day_date" aria-label="เลือกวันที่" autocomplete="off"></div>
+          <button type="button" class="btn btn-light btn-sm" id="day_next" title="วันถัดไป"><i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" class="btn btn-outline-primary btn-sm" id="day_today">วันนี้</button>
+          <span class="ms-auto small text-muted" id="day_summary"></span>
+        </div>
+        <div id="day_body"></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-primary" id="day_add"><i class="fa-solid fa-plus me-1"></i>ขอใช้รถวันนี้</button><button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="assignModal" tabindex="-1" data-bs-backdrop="static" data-bs-focus="false">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <form class="modal-content" id="assignForm">
+      <div class="modal-header"><h5 class="modal-title" id="as_title">จัดรถและพนักงานขับรถ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="as_id">
+        <div class="alert alert-warning py-2 d-none" id="as_revise"></div>
+        <div class="summary-box mb-3" id="as_summary"></div>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="as_vehicle">เลือกรถ <span class="text-danger">*</span></label><select class="form-select" id="as_vehicle" required></select></div>
+          <div class="col-md-6"><label class="form-label" for="as_driver">เลือกพนักงานขับรถ <span class="text-danger">*</span></label><select class="form-select" id="as_driver" required></select></div>
+          <div class="col-md-6"><div class="avail-box"><div class="fw-semibold mb-1"><i class="fa-solid fa-van-shuttle text-primary me-1"></i>สถานะรถในช่วงเวลาที่ขอ</div><div id="as_vehList"></div></div></div>
+          <div class="col-md-6"><div class="avail-box"><div class="fw-semibold mb-1"><i class="fa-solid fa-id-card text-primary me-1"></i>สถานะพนักงานขับรถในช่วงเวลาที่ขอ</div><div id="as_drvList"></div></div></div>
+          <div class="col-md-6">
+            <label class="form-label d-block">ไปต่างจังหวัดหรือไม่</label>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="as_out" id="as_out_n" value="false" checked><label class="form-check-label" for="as_out_n">ไม่ใช่</label></div>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="as_out" id="as_out_y" value="true"><label class="form-check-label" for="as_out_y">ใช่ ไปต่างจังหวัด</label></div>
+            <div class="input-group mt-2 d-none" id="as_outWrap" style="max-width:240px"><span class="input-group-text">จำนวน</span><input type="number" min="1" class="form-control" id="as_outDays"><span class="input-group-text">วัน</span></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label d-block">ค้างคืนหรือไม่</label>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="as_ov" id="as_ov_n" value="false" checked><label class="form-check-label" for="as_ov_n">ไม่ค้างคืน</label></div>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="as_ov" id="as_ov_y" value="true"><label class="form-check-label" for="as_ov_y">ค้างคืน</label></div>
+            <div class="input-group mt-2 d-none" id="as_ovWrap" style="max-width:240px"><span class="input-group-text">จำนวน</span><input type="number" min="1" class="form-control" id="as_ovNights"><span class="input-group-text">คืน</span></div>
+          </div>
+          <div class="col-12"><label class="form-label" for="as_note">หมายเหตุ</label><textarea class="form-control" id="as_note" rows="2"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-share me-1"></i><span id="as_ok_text">บันทึกและเสนอหัวหน้างาน</span></button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="approveModal" tabindex="-1" data-bs-backdrop="static" data-bs-focus="false">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <form class="modal-content" id="approveForm">
+      <div class="modal-header"><h5 class="modal-title" id="ap_title">พิจารณาคำขอ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="ap_id">
+        <div id="ap_detail"></div>
+        <label class="form-label fw-semibold mt-2" for="ap_note" id="ap_note_label">ความเห็น</label>
+        <input type="text" class="form-control" id="ap_note">
+        <div class="section-title mt-3">ลายมือชื่อผู้พิจารณา <span class="text-danger">*</span></div>
+        <div class="sign-slot" data-key="ap"></div>
+        <div class="form-text">ลายเซ็นนี้จะถูกบันทึกไว้และนำไปแสดงบนแบบคำขอ (PDF) อัตโนมัติ</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
+        <button type="button" class="btn btn-outline-info d-none" id="ap_edit"><i class="fa-solid fa-pen-to-square me-1"></i>แก้ไขรถ/คนขับ</button>
+        <button type="button" class="btn btn-outline-warning" id="ap_revise"><i class="fa-solid fa-car-side me-1"></i>ส่งกลับงานยานพาหนะแก้ไข</button>
+        <button type="button" class="btn btn-outline-danger" id="ap_reject"><i class="fa-solid fa-rotate-left me-1"></i>ไม่อนุญาต / ตีกลับผู้ขอ</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check me-1"></i><span id="ap_ok_text">เสนอต่อ</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="vehicleModal" tabindex="-1" data-bs-backdrop="static" data-bs-focus="false">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <form class="modal-content" id="vehicleForm">
+      <div class="modal-header"><h5 class="modal-title" id="vh_title">ข้อมูลรถ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="vh_id">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="vh_plate">ทะเบียนรถ <span class="text-danger">*</span></label><input type="text" class="form-control" id="vh_plate" required></div>
+          <div class="col-md-6"><label class="form-label" for="vh_name">ยี่ห้อ/รุ่น</label><input type="text" class="form-control" id="vh_name"></div>
+          <div class="col-md-5"><label class="form-label" for="vh_type">ประเภท</label><select class="form-select" id="vh_type"><option>รถตู้</option><option>รถกระบะ</option><option>รถหกล้อ</option><option>รถบัส</option><option>รถเก๋ง</option><option>อื่น ๆ</option></select></div>
+          <div class="col-md-4"><label class="form-label" for="vh_seats">จำนวนที่นั่ง</label><input type="number" min="1" class="form-control" id="vh_seats"></div>
+          <div class="col-md-3"><label class="form-label" for="vh_color">สีในปฏิทิน</label><input type="color" class="form-control form-control-color w-100" id="vh_color" value="#3b82f6"></div>
+          <div class="col-md-6"><label class="form-label" for="vh_sdate">เริ่มมีในระบบ <span class="text-danger">*</span></label><div class="input-group"><input type="text" class="form-control datepicker" id="vh_sdate" placeholder="วว/ดด/ปปปป" autocomplete="off" required><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span></div></div>
+          <div class="col-md-6"><label class="form-label" for="vh_edate">สิ้นสุดในระบบ</label><div class="input-group"><input type="text" class="form-control datepicker" id="vh_edate" placeholder="เว้นว่าง = ยังใช้งาน" autocomplete="off"><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span></div></div>
+          <div class="col-12"><label class="form-label" for="vh_note">หมายเหตุ</label><input type="text" class="form-control" id="vh_note"></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i>บันทึก</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="driverModal" tabindex="-1" data-bs-backdrop="static" data-bs-focus="false">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <form class="modal-content" id="driverForm">
+      <div class="modal-header"><h5 class="modal-title" id="dr_title">ข้อมูลพนักงานขับรถ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="dr_id">
+        <div class="row g-3">
+          <div class="col-md-3"><label class="form-label" for="dr_prefix">คำนำหน้า</label><input type="text" class="form-control" id="dr_prefix" list="prefixList"></div>
+          <div class="col-md-4"><label class="form-label" for="dr_first">ชื่อ <span class="text-danger">*</span></label><input type="text" class="form-control" id="dr_first" required></div>
+          <div class="col-md-5"><label class="form-label" for="dr_last">นามสกุล <span class="text-danger">*</span></label><input type="text" class="form-control" id="dr_last" required></div>
+          <div class="col-md-6"><label class="form-label" for="dr_phone">เบอร์โทร</label><input type="tel" class="form-control" id="dr_phone"></div>
+          <div class="col-md-6"><label class="form-label" for="dr_license">ประเภทใบขับขี่</label><input type="text" class="form-control" id="dr_license"></div>
+          <div class="col-md-6"><label class="form-label" for="dr_sdate">เริ่มมีในระบบ <span class="text-danger">*</span></label><div class="input-group"><input type="text" class="form-control datepicker" id="dr_sdate" placeholder="วว/ดด/ปปปป" autocomplete="off" required><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span></div></div>
+          <div class="col-md-6"><label class="form-label" for="dr_edate">สิ้นสุดในระบบ</label><div class="input-group"><input type="text" class="form-control datepicker" id="dr_edate" placeholder="เว้นว่าง = ยังปฏิบัติงาน" autocomplete="off"><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span></div></div>
+          <div class="col-12"><label class="form-label" for="dr_note">หมายเหตุ</label><input type="text" class="form-control" id="dr_note"></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i>บันทึก</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="userModal" tabindex="-1" data-bs-backdrop="static" data-bs-focus="false">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <form class="modal-content" id="userForm">
+      <div class="modal-header"><h5 class="modal-title" id="us_title">ข้อมูลผู้ใช้</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="us_id">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="us_username">ชื่อผู้ใช้ <span class="text-danger">*</span></label><input type="text" class="form-control" id="us_username" required></div>
+          <div class="col-md-6"><label class="form-label" for="us_password">รหัสผ่าน</label><input type="password" class="form-control" id="us_password" autocomplete="new-password"></div>
+          <div class="col-md-3"><label class="form-label" for="us_prefix">คำนำหน้า</label><input type="text" class="form-control" id="us_prefix" list="prefixList"></div>
+          <div class="col-md-4"><label class="form-label" for="us_first">ชื่อ <span class="text-danger">*</span></label><input type="text" class="form-control" id="us_first" required></div>
+          <div class="col-md-5"><label class="form-label" for="us_last">นามสกุล <span class="text-danger">*</span></label><input type="text" class="form-control" id="us_last" required></div>
+          <div class="col-md-6"><label class="form-label" for="us_position">ตำแหน่ง</label><input type="text" class="form-control" id="us_position"></div>
+          <div class="col-md-6"><label class="form-label" for="us_phone">เบอร์โทร</label><input type="tel" class="form-control" id="us_phone"></div>
+          <div class="col-md-8"><label class="form-label" for="us_role">บทบาท <span class="text-danger">*</span></label><select class="form-select" id="us_role" required></select></div>
+          <div class="col-md-4 d-flex align-items-end"><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="us_active" checked><label class="form-check-label" for="us_active">เปิดใช้งาน</label></div></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i>บันทึก</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="profileModal" tabindex="-1" data-bs-backdrop="static" data-bs-focus="false">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <form class="modal-content" id="profileForm">
+      <div class="modal-header"><h5 class="modal-title">ข้อมูลส่วนตัว</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="img-preview" id="pf_preview" style="border-radius:50%"></div>
+          <div class="flex-grow-1"><label class="form-label" for="pf_file">รูปโปรไฟล์</label><input type="file" class="form-control" id="pf_file" accept="image/*"></div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-3"><label class="form-label" for="pf_prefix">คำนำหน้า</label><input type="text" class="form-control" id="pf_prefix" list="prefixList"></div>
+          <div class="col-md-4"><label class="form-label" for="pf_first">ชื่อ <span class="text-danger">*</span></label><input type="text" class="form-control" id="pf_first" required></div>
+          <div class="col-md-5"><label class="form-label" for="pf_last">นามสกุล <span class="text-danger">*</span></label><input type="text" class="form-control" id="pf_last" required></div>
+          <div class="col-md-6"><label class="form-label" for="pf_position">ตำแหน่ง</label><input type="text" class="form-control" id="pf_position"></div>
+          <div class="col-md-6"><label class="form-label" for="pf_phone">เบอร์โทร</label><input type="tel" class="form-control" id="pf_phone"></div>
+        </div>
+        <div class="section-title mt-3">ลายมือชื่อ</div>
+        <div class="sign-slot" data-key="pf"></div>
+        <div class="section-title mt-3">เปลี่ยนรหัสผ่าน (ไม่บังคับ)</div>
+        <div class="row g-3">
+          <div class="col-md-4"><label class="form-label" for="pf_old">รหัสผ่านเดิม</label><input type="password" class="form-control" id="pf_old" autocomplete="current-password"></div>
+          <div class="col-md-4"><label class="form-label" for="pf_new">รหัสผ่านใหม่</label><input type="password" class="form-control" id="pf_new" autocomplete="new-password"></div>
+          <div class="col-md-4"><label class="form-label" for="pf_new2">ยืนยันรหัสผ่านใหม่</label><input type="password" class="form-control" id="pf_new2" autocomplete="new-password"></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i>บันทึก</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="csvModal" tabindex="-1" data-bs-backdrop="static" data-bs-focus="false">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="csv_title">นำเข้า CSV</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="table-responsive mb-3"><table class="table table-bordered table-sm align-middle mb-0"><thead class="table-light"><tr><th>Header</th><th>รายละเอียด</th><th>ตัวอย่างการกรอก</th></tr></thead><tbody id="csv_fields"></tbody></table></div>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button type="button" class="btn btn-outline-primary btn-sm" id="csv_tpl"><i class="fa-solid fa-download me-1"></i>ดาวน์โหลด Template CSV</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="csv_cur"><i class="fa-solid fa-database me-1"></i>ดาวน์โหลดข้อมูลปัจจุบัน</button>
+        </div>
+        <div class="input-group mb-3">
+          <label class="input-group-text" for="csv_file"><i class="fa-solid fa-file-csv"></i></label>
+          <input type="file" class="form-control" id="csv_file" accept=".csv,text/csv">
+          <button type="button" class="btn btn-success" id="csv_load"><i class="fa-solid fa-upload me-1"></i>นำเข้าไฟล์ CSV</button>
+        </div>
+        <div id="csv_preview"></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button><button type="button" class="btn btn-primary d-none" id="csv_confirm"><i class="fa-solid fa-check me-1"></i>ยืนยันการนำเข้าข้อมูล</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.onerror = function (msg, src, line) {
+  var b = document.getElementById("bootLoader");
+  if (b) b.style.display = "none";
+  var el = document.getElementById("jsError");
+  if (el) { el.style.display = "block"; el.textContent = "เกิดข้อผิดพลาดของสคริปต์: " + msg + (line ? " (บรรทัด " + line + ")" : ""); }
+};
+</script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/gasparesganga-jquery-loading-overlay@2.1.7/dist/loadingoverlay.min.js"></script>
+<script>
+var APP = { token: "", user: null, config: {}, vehicles: [], drivers: [], requests: [], users: [], page: "" };
+var TABLES = {};
+var CAL = { y: new Date().getFullYear(), m: new Date().getMonth(), hidden: {} };
+var CSV_STATE = { type: "", rows: [] };
+var UPLOAD = { profile: null, logo: null, garuda: null };
+var REPORT = { html: "", title: "" };
+var DP = { input: null, $pop: null, y: 0, m: 0 };
+var PADS = {};
+var TOKEN_KEY = "vr_session_token";
+var ACTIVE_ST = ["pending_head", "pending_deputy", "pending_director", "approved"];
+var TH_MONTHS = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+var TH_MONTHS_S = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+var TH_DAYS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+var TH_DAYS_FULL = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
+var STATUS = {
+  pending_staff: { t: "รอเจ้าหน้าที่จัดรถ", c: "warning" },
+  pending_head: { t: "รอหัวหน้างานยานพาหนะ", c: "info" },
+  pending_deputy: { t: "รอรองผู้อำนวยการ", c: "primary" },
+  pending_director: { t: "รอผู้อำนวยการ", c: "primary" },
+  approved: { t: "อนุญาต", c: "success" },
+  returned: { t: "ตีกลับ", c: "danger" },
+  cancelled: { t: "ยกเลิก", c: "secondary" }
+};
+var ROLES = { admin: "ผู้ดูแลระบบ", user: "ผู้ขอใช้รถ", staff: "เจ้าหน้าที่งานยานพาหนะ", head: "หัวหน้างานยานพาหนะ", deputy: "รองผู้อำนวยการกลุ่มบริหารทั่วไป", director: "ผู้อำนวยการ" };
+var TRIP = { one_way: "ไปส่งเที่ยวเดียว", wait_return: "ไปส่งและรอรับกลับ", pickup_later: "ไปส่งและรับกลับเวลา" };
+var LEVEL_FROM = { head: "pending_head", deputy: "pending_deputy", director: "pending_director" };
+var HOME = { staff: "staff", head: "head", deputy: "deputy", director: "director" };
+var MENUS = [
+  { id: "calendar", t: "ปฏิทินการใช้รถ", i: "fa-calendar-days", r: "*", g: "การจองรถ" },
+  { id: "myreq", t: "คำขอของฉัน", i: "fa-file-lines", r: "*", g: "การจองรถ" },
+  { id: "staff", t: "จัดรถ/พนักงานขับรถ", i: "fa-car-side", r: ["staff", "admin"], g: "งานยานพาหนะ" },
+  { id: "vstatus", t: "สถานะรถ", i: "fa-gauge-high", r: ["staff", "head", "deputy", "admin"], g: "งานยานพาหนะ", action: true },
+  { id: "head", t: "พิจารณา (หัวหน้างาน)", i: "fa-clipboard-check", r: ["head"], g: "การพิจารณา" },
+  { id: "deputy", t: "พิจารณา (รอง ผอ.)", i: "fa-user-tie", r: ["deputy"], g: "การพิจารณา" },
+  { id: "director", t: "พิจารณา (ผอ.)", i: "fa-stamp", r: ["director"], g: "การพิจารณา" },
+  { id: "report", t: "รายงาน/สถิติ", i: "fa-chart-column", r: ["staff", "head", "deputy", "director", "admin"], g: "รายงาน" },
+  { id: "vehicles", t: "จัดการรถ", i: "fa-van-shuttle", r: ["admin"], g: "ผู้ดูแลระบบ" },
+  { id: "drivers", t: "จัดการพนักงานขับรถ", i: "fa-id-card", r: ["admin"], g: "ผู้ดูแลระบบ" },
+  { id: "users", t: "จัดการผู้ใช้งาน", i: "fa-users", r: ["admin"], g: "ผู้ดูแลระบบ" },
+  { id: "settings", t: "ตั้งค่าระบบ", i: "fa-gear", r: ["admin"], g: "ผู้ดูแลระบบ" }
+];
+var DT_TH = { search: "ค้นหา:", lengthMenu: "แสดง _MENU_ รายการ", info: "แสดง _START_ ถึง _END_ จาก _TOTAL_ รายการ", infoEmpty: "ไม่มีข้อมูล", infoFiltered: "(กรองจาก _MAX_ รายการ)", zeroRecords: "ไม่พบข้อมูล", emptyTable: "ไม่มีข้อมูล", paginate: { first: "หน้าแรก", last: "หน้าสุดท้าย", next: "ถัดไป", previous: "ก่อนหน้า" } };
+var CSV_DEF = {
+  vehicles: { title: "ข้อมูลรถ", required: ["plate", "startDate"], fields: [
+    { k: "id", d: "รหัสอ้างอิง (เว้นว่างเมื่อเพิ่มใหม่ / ใส่รหัสเดิมเพื่อแก้ไข)", e: "" },
+    { k: "plate", d: "ทะเบียนรถ (จำเป็น)", e: "นข 1234 เชียงราย" },
+    { k: "name", d: "ยี่ห้อ/รุ่น", e: "Toyota Commuter" },
+    { k: "type", d: "ประเภทรถ", e: "รถตู้" },
+    { k: "seats", d: "จำนวนที่นั่ง", e: "12" },
+    { k: "color", d: "สีที่แสดงในปฏิทิน (รหัสสี HEX)", e: "#3b82f6" },
+    { k: "startDate", d: "วันที่เริ่มมีในระบบ วว/ดด/ปปปป พ.ศ. (จำเป็น)", e: "01/12/2569", date: true },
+    { k: "endDate", d: "วันที่สิ้นสุดในระบบ วว/ดด/ปปปป พ.ศ. (เว้นว่างถ้ายังใช้งาน)", e: "", date: true },
+    { k: "note", d: "หมายเหตุ", e: "" }] },
+  drivers: { title: "ข้อมูลพนักงานขับรถ", required: ["firstName", "lastName", "startDate"], fields: [
+    { k: "id", d: "รหัสอ้างอิง (เว้นว่างเมื่อเพิ่มใหม่ / ใส่รหัสเดิมเพื่อแก้ไข)", e: "" },
+    { k: "prefix", d: "คำนำหน้า", e: "นาย" },
+    { k: "firstName", d: "ชื่อ (จำเป็น)", e: "สมปอง" },
+    { k: "lastName", d: "นามสกุล (จำเป็น)", e: "รักดี" },
+    { k: "phone", d: "เบอร์โทร", e: "0812345678", phone: true },
+    { k: "license", d: "ประเภทใบขับขี่", e: "ท.2" },
+    { k: "startDate", d: "วันที่เริ่มมีในระบบ วว/ดด/ปปปป พ.ศ. (จำเป็น)", e: "01/12/2569", date: true },
+    { k: "endDate", d: "วันที่สิ้นสุดในระบบ วว/ดด/ปปปป พ.ศ. (เว้นว่างถ้ายังปฏิบัติงาน)", e: "", date: true },
+    { k: "note", d: "หมายเหตุ", e: "" }] },
+  users: { title: "ข้อมูลผู้ใช้งาน", required: ["username", "firstName", "lastName", "role"], fields: [
+    { k: "id", d: "รหัสอ้างอิง (เว้นว่างเมื่อเพิ่มใหม่ / ใส่รหัสเดิมเพื่อแก้ไข)", e: "" },
+    { k: "username", d: "ชื่อผู้ใช้ (จำเป็น ห้ามซ้ำ)", e: "teacher01" },
+    { k: "password", d: "รหัสผ่าน (เว้นว่าง = ไม่เปลี่ยน / ผู้ใช้ใหม่ถ้าเว้นว่างจะเป็น 1234)", e: "1234" },
+    { k: "prefix", d: "คำนำหน้า", e: "นาง" },
+    { k: "firstName", d: "ชื่อ (จำเป็น)", e: "สมใจ" },
+    { k: "lastName", d: "นามสกุล (จำเป็น)", e: "ใจงาม" },
+    { k: "position", d: "ตำแหน่ง", e: "ครู" },
+    { k: "phone", d: "เบอร์โทร", e: "0898765432", phone: true },
+    { k: "role", d: "บทบาท: admin, user, staff, head, deputy, director (จำเป็น)", e: "user" },
+    { k: "active", d: "สถานะการใช้งาน true / false", e: "true" }] }
+};
+
+function pad(n) { n = Number(n); return (n < 10 ? "0" : "") + n; }
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+function parseCE(s) {
+  if (!s) return null;
+  var p = String(s).trim().split("/");
+  if (p.length !== 3) return null;
+  var d = +p[0], m = +p[1], y = +p[2];
+  if (!d || !m || !y) return null;
+  if (y > 2400) y -= 543;
+  var dt = new Date(y, m - 1, d);
+  if (dt.getMonth() !== m - 1) return null;
+  return dt;
+}
+function fmtCE(d) { return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear(); }
+function fmtBE(d) { return pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + (d.getFullYear() + 543); }
+function ceToBe(s) { var d = parseCE(s); return d ? fmtBE(d) : ""; }
+function beToCe(s) { var d = parseCE(s); return d ? fmtCE(d) : ""; }
+function thDate(s) { var d = parseCE(s); return d ? d.getDate() + " " + TH_MONTHS_S[d.getMonth()] + " " + (d.getFullYear() + 543) : "-"; }
+function thDateFull(s) { var d = parseCE(s); return d ? d.getDate() + " " + TH_MONTHS[d.getMonth()] + " พ.ศ. " + (d.getFullYear() + 543) : ""; }
+function thDateLong(s) { var d = parseCE(s); return d ? "วัน" + TH_DAYS_FULL[d.getDay()] + "ที่ " + d.getDate() + " " + TH_MONTHS[d.getMonth()] + " พ.ศ. " + (d.getFullYear() + 543) : "-"; }
+function thDateTime(s) { if (!s) return "-"; var p = String(s).split(" "); return ceToBe(p[0]) + (p[1] ? " " + p[1] + " น." : ""); }
+function toTs(d, t) { var dt = parseCE(d); if (!dt) return 0; var p = String(t || "00:00").split(":"); dt.setHours(+p[0] || 0, +p[1] || 0, 0, 0); return dt.getTime(); }
+function rng(r) { return { s: toTs(r.startDate, r.startTime), e: toTs(r.endDate, r.endTime) }; }
+function daysBetween(a, b) { var x = parseCE(a), y = parseCE(b); if (!x || !y) return 0; return Math.round((y - x) / 86400000) + 1; }
+function periodOverlap(item, s, e) { var a = parseCE(item.startDate); if (!a) return false; var b = item.endDate ? parseCE(item.endDate) : null; return a.getTime() <= e && (!b || b.getTime() + 86399999 >= s); }
+function activeIn(item, s, e) { var a = parseCE(item.startDate); if (!a) return false; var b = item.endDate ? parseCE(item.endDate) : null; return a.getTime() <= s && (!b || b.getTime() + 86399999 >= e); }
+function rangeText(r) {
+  if (r.startDate === r.endDate) return thDate(r.startDate) + " " + r.startTime + "-" + r.endTime + " น.";
+  return thDate(r.startDate) + " " + r.startTime + " - " + thDate(r.endDate) + " " + r.endTime + " น.";
+}
+function periodText(o) { return ceToBe(o.startDate) + " - " + (o.endDate ? ceToBe(o.endDate) : "ปัจจุบัน"); }
+function badge(t, c) { return "<span class='badge rounded-pill bg-" + c + "-subtle text-" + c + "-emphasis border border-" + c + "-subtle'>" + t + "</span>"; }
+function periodBadge(o) {
+  var t = new Date(); t.setHours(12, 0, 0, 0);
+  var s = parseCE(o.startDate), e = o.endDate ? parseCE(o.endDate) : null;
+  if (s && t < s) return badge("ยังไม่เริ่ม", "info");
+  if (e && t.getTime() > e.getTime() + 86399999) return badge("สิ้นสุดแล้ว", "secondary");
+  return badge("อยู่ในระบบ", "success");
+}
+function statusBadge(r) { var s = STATUS[r.status] || { t: r.status, c: "secondary" }; if (r.status === "pending_staff" && r.reviseNote) return badge("ส่งกลับแก้ไขการจัดรถ", "danger"); return badge(s.t, s.c); }
+function getReq(id) { return APP.requests.filter(function (r) { return r.id === id; })[0] || null; }
+function getVeh(id) { return APP.vehicles.filter(function (r) { return r.id === id; })[0] || null; }
+function getDrv(id) { return APP.drivers.filter(function (r) { return r.id === id; })[0] || null; }
+function getUser(id) { return APP.users.filter(function (r) { return r.id === id; })[0] || null; }
+function fullName(o) { return o ? ((o.prefix || "") + (o.firstName || "") + " " + (o.lastName || "")).trim() : ""; }
+function vehLabel(v) { return v ? v.plate + (v.name ? " (" + v.name + ")" : "") : "-"; }
+function tripText(r) { var t = TRIP[r.tripType] || "-"; if (r.tripType === "pickup_later" && r.pickupTime) t += " " + r.pickupTime + " น."; return t; }
+function resText(r) {
+  var v = getVeh(r.vehicleId), d = getDrv(r.driverId);
+  if (!v && !d) return "<span class='text-muted'>ยังไม่จัด</span>";
+  return "<div><span class='swatch' style='background:" + esc(v ? v.color : "#ccc") + "'></span>" + esc(v ? v.plate : "-") + "</div><small class='text-muted'>" + esc(d ? fullName(d) : "-") + "</small>";
+}
+function isAdmin() { return APP.user && APP.user.role === "admin"; }
+function avatar(u, size) {
+  size = size || 36;
+  var st = "width:" + size + "px;height:" + size + "px;";
+  if (u && u.image) return "<img src='" + esc(u.image) + "' class='avatar' style='" + st + "' referrerpolicy='no-referrer'>";
+  return "<span class='avatar avatar-txt' style='" + st + "line-height:" + size + "px;font-size:" + Math.round(size / 2.4) + "px'>" + esc(u && u.firstName ? u.firstName.charAt(0) : "?") + "</span>";
+}
+function txt(d, t) { if (t !== "display") return d || ""; return "<span class='trunc' title='" + esc(d) + "'>" + esc(d || "-") + "</span>"; }
+
+function logoSvg() {
+  return "<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>" +
+    "<rect x='6' y='25' width='6' height='3.5' rx='1.75' fill='#fff'/><rect x='52' y='25' width='6' height='3.5' rx='1.75' fill='#fff'/>" +
+    "<path d='M16 27l3.2-9.2C20.3 14.9 22.7 13 25.8 13h12.4c3.1 0 5.5 1.9 6.6 4.8L48 27z' fill='#fff'/>" +
+    "<path d='M20.5 26l2.4-7.1c.6-1.6 2-2.6 3.6-2.6h11c1.6 0 3 1 3.6 2.6l2.4 7.1z' fill='#1d4ed8'/>" +
+    "<rect x='10' y='25.5' width='44' height='16.5' rx='5' fill='#fff'/>" +
+    "<circle cx='18.5' cy='33.5' r='3.4' fill='#fbbf24'/><circle cx='45.5' cy='33.5' r='3.4' fill='#fbbf24'/>" +
+    "<rect x='25' y='31.5' width='14' height='4.5' rx='2.2' fill='#1d4ed8'/><rect x='22' y='38' width='20' height='1.8' rx='0.9' fill='#bfdbfe'/>" +
+    "<rect x='12.5' y='40' width='8.5' height='9' rx='2.2' fill='#1e3a8a'/><rect x='43' y='40' width='8.5' height='9' rx='2.2' fill='#1e3a8a'/>" +
+    "</svg>";
+}
+function hideBoot() { $("#bootLoader").remove(); }
+function showLoading() {
+  hideBoot();
+  if ($.LoadingOverlay) $.LoadingOverlay("show", { imageColor: "#1f4fb5", maxSize: 44, minSize: 34, background: "rgba(255,255,255,0.55)" });
+}
+function hideLoading() { hideBoot(); if ($.LoadingOverlay) $.LoadingOverlay("hide", true); }
+function confirmBox(title, text, cb, icon) {
+  Swal.fire({
+    title: title, text: text || "", icon: icon || "question", showCancelButton: true,
+    confirmButtonText: "ยืนยัน", cancelButtonText: "ยกเลิก", confirmButtonColor: "#1f4fb5", cancelButtonColor: "#94a3b8",
+    reverseButtons: true, focusConfirm: true, didOpen: function () { Swal.getConfirmButton().focus(); }
+  }).then(function (r) { if (r.isConfirmed) cb(); });
+}
+function toastOk(msg) { Swal.fire({ toast: true, position: "top-end", icon: "success", title: msg, showConfirmButton: false, timer: 2000, timerProgressBar: true }); }
+function alertError(msg) { Swal.fire({ icon: "error", title: "เกิดข้อผิดพลาด", text: msg, confirmButtonText: "ตกลง", confirmButtonColor: "#1f4fb5", didOpen: function () { Swal.getConfirmButton().focus(); } }); }
+function alertWarn(msg) { Swal.fire({ icon: "warning", title: "แจ้งเตือน", text: msg, confirmButtonText: "ตกลง", confirmButtonColor: "#1f4fb5", didOpen: function () { Swal.getConfirmButton().focus(); } }); }
+function modal(id) { return bootstrap.Modal.getOrCreateInstance(document.getElementById(id)); }
+function storageGet() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+function storageSet(v) { try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {} }
+function storageDel() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+
+function callServer(fn, args, onSuccess, onError) {
+  if (typeof google === "undefined" || !google.script) { hideLoading(); alertError("กรุณาเปิดผ่านลิงก์ Web App ที่ Deploy จาก Apps Script"); return; }
+  google.script.run
+    .withSuccessHandler(function (res) {
+      if (res && res.ok) {
+        try { if (onSuccess) onSuccess(res.data); }
+        catch (err) { hideLoading(); alertError(err && err.message ? err.message : String(err)); }
+        return;
+      }
+      hideLoading();
+      if (res && res.auth === false) { forceLogout(res.message); return; }
+      var msg = res && res.message ? res.message : "เกิดข้อผิดพลาด";
+      if (onError) onError(msg); else alertError(msg);
+    })
+    .withFailureHandler(function (err) {
+      hideLoading();
+      var msg = err && err.message ? err.message : String(err);
+      if (onError) onError(msg); else alertError(msg);
+    })[fn].apply(null, args || []);
+}
+
+$(function () {
+  buildTimeSelects();
+  buildSignPads();
+  bindEvents();
+  bindDatepicker();
+  showLoading();
+  var t = storageGet();
+  callServer("checkSession", [t], function (d) {
+    if (d.session) { APP.token = t; enterApp(d); }
+    else { storageDel(); APP.config = d.config || {}; applyBranding(); hideLoading(); showLogin(); }
+  }, function (msg) { hideLoading(); showLogin(); alertError(msg); });
+});
+
+function showLogin() { hideBoot(); $("#appPage").addClass("d-none"); $("#loginPage").removeClass("d-none"); $("#loginForm")[0].reset(); setTimeout(function () { $("#lgUser").trigger("focus"); }, 100); }
+function setData(d) { ["user", "config", "vehicles", "drivers", "requests", "users"].forEach(function (k) { if (d[k] !== undefined) APP[k] = d[k]; }); APP.guest = !!d.guest; }
+function enterGuest() {
+  showLoading();
+  callServer("getPublicData", [], function (d) {
+    APP.token = "";
+    enterApp(d);
+  });
+}
+function enterApp(d) {
+  setData(d);
+  applyBranding();
+  buildSidebar();
+  renderUserNav();
+  updateBadges();
+  $("#loginPage").addClass("d-none");
+  $("#appPage").removeClass("d-none");
+  goPage(homePage());
+  hideLoading();
+}
+function refreshAll(d) { setData(d); applyBranding(); renderUserNav(); updateBadges(); renderPage(APP.page); }
+function forceLogout(msg) {
+  storageDel(); APP.token = ""; APP.user = null;
+  $(".modal.show").each(function () { modal(this.id).hide(); });
+  showLogin();
+  Swal.fire({ icon: "info", title: "กรุณาเข้าสู่ระบบ", text: msg || "", confirmButtonText: "ตกลง", confirmButtonColor: "#1f4fb5" });
+}
+function applyBranding() {
+  var c = APP.config || {};
+  $(".sys-name").text(c.systemName || "ระบบขออนุญาตใช้รถโรงเรียน");
+  $(".school-name").text(c.schoolName || "");
+  $("#brandLogo,#loginLogo").html(c.logoUrl ? "<img src='" + esc(c.logoUrl) + "' referrerpolicy='no-referrer'>" : logoSvg());
+}
+function canSee(m) { if (APP.guest || !APP.user) return m.id === "calendar"; return m.r === "*" || m.r.indexOf(APP.user.role) > -1; }
+function findMenu(id) { return MENUS.filter(function (m) { return m.id === id; })[0] || null; }
+function homePage() { if (APP.guest || !APP.user) return "calendar"; var h = HOME[APP.user.role]; return h && canSee(findMenu(h)) ? h : "calendar"; }
+function buildSidebar() {
+  var h = "", g = "";
+  MENUS.forEach(function (m) {
+    if (!canSee(m)) return;
+    if (m.g !== g) { g = m.g; h += "<div class='menu-label'>" + g + "</div>"; }
+    if (m.action) { h += "<a class='menu-link menu-action' role='button' data-action='" + m.id + "'><i class='fa-solid " + m.i + "'></i><span>" + m.t + "</span></a>"; return; }
+    h += "<a class='menu-link' role='button' data-page='" + m.id + "'><i class='fa-solid " + m.i + "'></i><span>" + m.t + "</span><span class='badge rounded-pill bg-danger d-none' id='bd-" + m.id + "'></span></a>";
+  });
+  if (APP.guest) h += "<div class='menu-label'>บัญชีผู้ใช้</div><a class='menu-link go-login' role='button'><i class='fa-solid fa-right-to-bracket'></i><span>เข้าสู่ระบบ</span></a>";
+  $("#sidebarMenu").html(h);
+}
+function updateBadges() {
+  if (APP.guest) return;
+  var map = { staff: "pending_staff", head: "pending_head", deputy: "pending_deputy", director: "pending_director" };
+  Object.keys(map).forEach(function (k) {
+    var n = APP.requests.filter(function (r) { return r.status === map[k]; }).length;
+    var $b = $("#bd-" + k);
+    if (n) $b.text(n).removeClass("d-none"); else $b.addClass("d-none");
+  });
+}
+function renderUserNav() {
+  $("#userBox").toggleClass("d-none", !!APP.guest);
+  $("#guestLoginBtn").toggleClass("d-none", !APP.guest);
+  if (APP.guest || !APP.user) return;
+  var u = APP.user;
+  $("#navAvatar").html(avatar(u, 36));
+  $("#navName,#navNameSm").text(fullName(u));
+  $("#navPos,#navPosSm").text(u.position || ROLES[u.role]);
+}
+function isMobile() { return window.innerWidth < 992; }
+function toggleSidebar() { if (isMobile()) $("body").toggleClass("sb-open"); else $("body").toggleClass("sb-collapsed"); setTimeout(adjustTables, 300); }
+function closeSidebar() { $("body").removeClass("sb-open"); }
+function adjustTables() { Object.keys(TABLES).forEach(function (k) { if ($("#" + k).is(":visible")) TABLES[k].columns.adjust(); }); }
+function goPage(id) {
+  var m = findMenu(id);
+  if (!m || !canSee(m)) { id = homePage(); m = findMenu(id); }
+  APP.page = id;
+  $(".page").addClass("d-none");
+  $("#page-" + (LEVEL_FROM[id] ? "approve" : id)).removeClass("d-none");
+  $(".menu-link").removeClass("active");
+  $(".menu-link[data-page='" + id + "']").addClass("active");
+  $("#pageTitle").text(m.t);
+  if (isMobile()) closeSidebar();
+  renderPage(id);
+}
+function renderPage(id) {
+  if (id === "calendar") renderCalendar();
+  else if (id === "myreq") renderMyReq();
+  else if (id === "staff") renderStaff();
+  else if (LEVEL_FROM[id]) renderApprove(id);
+  else if (id === "report") { if (!$("#rp_from").val()) setDefaultReportRange(); renderReport(true); }
+  else if (id === "vehicles") renderVehicles();
+  else if (id === "drivers") renderDrivers();
+  else if (id === "users") renderUsers();
+  else if (id === "settings") renderSettings();
+  setTimeout(adjustTables, 50);
+}
+function makeTable(id, data, columns, order) {
+  if (TABLES[id]) { TABLES[id].clear().rows.add(data).draw(false); return TABLES[id]; }
+  TABLES[id] = $("#" + id).DataTable({ data: data, columns: columns, scrollX: true, autoWidth: false, language: DT_TH, order: order || [], pageLength: 10, lengthMenu: [10, 25, 50, 100] });
+  return TABLES[id];
+}
+function iconBtn(cls, act, icon, title, id) { return "<button type='button' class='btn btn-sm " + cls + " " + act + "' data-id='" + id + "' title='" + title + "'><i class='fa-solid " + icon + "'></i></button>"; }
+function canAssign(r) {
+  var role = APP.user ? APP.user.role : "";
+  if (r.status === "pending_staff") return role === "staff" || role === "admin";
+  if (r.status === "pending_head") return role === "staff" || role === "head" || role === "admin";
+  return false;
+}
+function actionBtns(r, list) {
+  var h = "";
+  var own = r.userId === APP.user.id || isAdmin();
+  if (list.indexOf("view") > -1) h += iconBtn("btn-outline-primary", "act-view", "fa-eye", "ดูรายละเอียด", r.id);
+  if (list.indexOf("assign") > -1 && canAssign(r)) h += iconBtn(r.status === "pending_staff" ? "btn-primary" : "btn-outline-info", "act-assign", r.status === "pending_staff" ? "fa-car-side" : "fa-pen-to-square", r.status === "pending_staff" ? "จัดรถ" : "แก้ไขรถ/คนขับ", r.id);
+  if (list.indexOf("approve") > -1 && r.status === LEVEL_FROM[APP.page]) h += iconBtn("btn-primary", "act-approve", "fa-gavel", "พิจารณา", r.id);
+  if (list.indexOf("edit") > -1 && own && (r.status === "pending_staff" || r.status === "returned")) h += iconBtn("btn-outline-warning", "act-edit", "fa-pen-to-square", "แก้ไข", r.id);
+  if (list.indexOf("cancel") > -1 && own && r.status !== "cancelled" && (r.status !== "approved" || isAdmin())) h += iconBtn("btn-outline-danger", "act-cancel", "fa-ban", "ยกเลิก", r.id);
+  if (list.indexOf("print") > -1) h += iconBtn("btn-outline-secondary", "act-print", "fa-print", "พิมพ์", r.id);
+  return "<div class='d-flex gap-1'>" + h + "</div>";
+}
+function reqColumns(actions, withRequester) {
+  var cols = [{ title: "เลขที่", data: "reqNo" }];
+  if (withRequester) cols.push({ title: "ผู้ขอใช้รถ", data: null, render: function (d, t, r) { return t === "display" ? "<div>" + esc(fullName(r)) + "</div><small class='text-muted'>" + esc(r.position) + "</small>" : fullName(r); } });
+  cols.push({ title: "วันที่ใช้รถ", data: null, render: function (d, t, r) { return t === "sort" || t === "type" ? rng(r).s : rangeText(r); } });
+  cols.push({ title: "ไปที่", data: "destination", render: txt });
+  cols.push({ title: "เพื่อ", data: "purpose", render: txt });
+  cols.push({ title: "ครู/นักเรียน", data: null, className: "text-center", render: function (d, t, r) { return (r.teachers || 0) + " / " + (r.students || 0); } });
+  cols.push({ title: "รูปแบบ", data: null, render: function (d, t, r) { return tripText(r); } });
+  cols.push({ title: "รถ / พนักงานขับรถ", data: null, render: function (d, t, r) { return t === "display" ? resText(r) : ((getVeh(r.vehicleId) || {}).plate || ""); } });
+  cols.push({ title: "สถานะ", data: "status", render: function (d, t, r) { return t === "display" ? statusBadge(r) : ((STATUS[d] || {}).t || d); } });
+  cols.push({ title: "จัดการ", data: null, orderable: false, render: function (d, t, r) { return actionBtns(r, actions); } });
+  return cols;
+}
+function renderMyReq() {
+  makeTable("tbMyReq", APP.requests.filter(function (r) { return r.userId === APP.user.id; }), reqColumns(["view", "edit", "cancel", "print"], false), [[1, "desc"]]);
+}
+function renderStaff() {
+  var f = $("#staffFilter").val();
+  makeTable("tbStaff", APP.requests.filter(function (r) { return f === "all" ? r.status !== "cancelled" : (r.status === "pending_staff" || r.status === "pending_head"); }), reqColumns(["view", "assign", "cancel", "print"], true), [[2, "asc"]]);
+}
+function renderApprove(level) {
+  var titles = { head: "คำขอรอหัวหน้างานยานพาหนะพิจารณา", deputy: "คำขอรอรองผู้อำนวยการกลุ่มบริหารทั่วไปพิจารณา", director: "คำขอรอผู้อำนวยการพิจารณา" };
+  $("#approveTitle").html("<i class='fa-solid fa-gavel text-primary me-1'></i> " + titles[level]);
+  var f = $("#approveFilter").val();
+  var data = APP.requests.filter(function (r) { return f === "all" ? (r.status === LEVEL_FROM[level] || !!r[level + "At"]) : r.status === LEVEL_FROM[level]; });
+  makeTable("tbApprove", data, reqColumns(level === "head" ? ["view", "assign", "approve", "print"] : ["view", "approve", "print"], true), [[2, "asc"]]);
+}
+
+function renderCalendar() {
+  var y = CAL.y, m = CAL.m;
+  $("#calTitle").text(TH_MONTHS[m] + " " + (y + 543));
+  var ms = new Date(y, m, 1).getTime(), me = new Date(y, m + 1, 0, 23, 59, 59).getTime();
+  var vehs = APP.vehicles.filter(function (v) { return periodOverlap(v, ms, me); });
+  buildVehFilter(vehs);
+  var vis = vehs.filter(function (v) { return !CAL.hidden[v.id]; }).map(function (v) { return v.id; });
+  var evs = APP.requests.filter(function (r) { return (ACTIVE_ST.indexOf(r.status) > -1 && vis.indexOf(r.vehicleId) > -1) || (r.status === "pending_staff" && !r.vehicleId) || (r.status === "pending_staff" && r.vehicleId && vis.indexOf(r.vehicleId) > -1); });
+  var lg = "";
+  vehs.forEach(function (v) { if (!CAL.hidden[v.id]) lg += "<span><span class='swatch' style='background:" + esc(v.color || "#3b82f6") + "'></span>" + esc(v.plate) + "</span>"; });
+  lg += "<span class='text-muted'><span class='swatch-wait'></span>รออนุญาต</span>";
+  lg += "<span class='text-muted'><span class='swatch' style='background:#94a3b8;outline:1px dashed #000'></span>กรอบเส้นประ = อยู่ระหว่างพิจารณา</span>";
+  $("#calLegend").html(lg);
+  var first = new Date(y, m, 1);
+  var start = new Date(y, m, 1 - first.getDay());
+  var todayStr = fmtCE(new Date());
+  var h = "";
+  TH_DAYS.forEach(function (d) { h += "<div class='cal-head'>" + d + "</div>"; });
+  for (var i = 0; i < 42; i++) {
+    var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    if (i === 35 && d.getMonth() !== m) break;
+    var ds = fmtCE(d), s = d.getTime(), e = s + 86399999;
+    var list = evs.filter(function (r) { var x = rng(r); return x.s <= e && x.e >= s; }).sort(function (a, b) { return rng(a).s - rng(b).s; });
+    h += "<div class='cal-cell" + (d.getMonth() !== m ? " other" : "") + (ds === todayStr ? " today" : "") + "' data-date='" + ds + "'><span class='cal-day'>" + d.getDate() + "</span>";
+    list.slice(0, 3).forEach(function (r) {
+      var v = getVeh(r.vehicleId) || {};
+      if (r.status === "pending_staff") { h += "<span class='cal-ev wait' data-id='" + r.id + "' title='" + esc("รออนุญาต | " + rangeText(r) + " | " + r.destination) + "'><i class='fa-regular fa-clock'></i>" + esc(r.startTime + " " + r.destination) + "</span>"; return; }
+      h += "<span class='cal-ev" + (r.status !== "approved" ? " pending" : "") + "' style='background:" + esc(v.color || "#3b82f6") + "' data-id='" + r.id + "' title='" + esc(v.plate + " | " + rangeText(r) + " | " + r.destination) + "'>" + esc(r.startTime + " " + v.plate) + "</span>";
+    });
+    if (list.length > 3) h += "<span class='cal-more'>+" + (list.length - 3) + " รายการ</span>";
+    h += "</div>";
+  }
+  $("#calGrid").html(h);
+}
+function buildVehFilter(vehs) {
+  var n = vehs.filter(function (v) { return !CAL.hidden[v.id]; }).length;
+  var h = "<div class='form-check mb-1 border-bottom pb-2'><input class='form-check-input' type='checkbox' id='vf_all'" + (n === vehs.length ? " checked" : "") + "><label class='form-check-label fw-semibold' for='vf_all'>เลือกทั้งหมด</label></div>";
+  vehs.forEach(function (v) {
+    h += "<div class='form-check'><input class='form-check-input vf-item' type='checkbox' id='vf_" + v.id + "' value='" + v.id + "'" + (CAL.hidden[v.id] ? "" : " checked") + "><label class='form-check-label' for='vf_" + v.id + "'><span class='swatch' style='background:" + esc(v.color || "#3b82f6") + "'></span>" + esc(v.plate) + " <small class='text-muted'>" + esc(v.name || "") + "</small></label></div>";
+  });
+  if (!vehs.length) h += "<div class='text-muted small'>ไม่มีรถในระบบช่วงเดือนนี้</div>";
+  $("#vehFilterMenu").html(h);
+  $("#vehFilterCount").text(n === vehs.length ? "ทั้งหมด" : n + "/" + vehs.length);
+}
+var DAYSTATE = { ds: "", all: false };
+function openDay(ds, all) {
+  DAYSTATE.ds = ds; DAYSTATE.all = !!all;
+  var d = parseCE(ds), s = d.getTime(), e = s + 86399999;
+  var vehs = APP.vehicles.filter(function (v) { return periodOverlap(v, s, e) && (all || !CAL.hidden[v.id]); });
+  $("#day_title").text("สถานะรถ " + thDateLong(ds));
+  $("#day_date").val(ceToBe(ds));
+  var busyCount = 0;
+  var h = "<div class='table-responsive'><table class='table table-sm align-middle'><thead class='table-light'><tr><th>รถ</th><th>สถานะ</th><th>รายการใช้งาน</th></tr></thead><tbody>";
+  vehs.forEach(function (v) {
+    var bk = APP.requests.filter(function (r) { var x = rng(r); return r.vehicleId === v.id && ACTIVE_ST.indexOf(r.status) > -1 && x.s <= e && x.e >= s; });
+    if (bk.length) busyCount++;
+    h += "<tr><td class='text-nowrap'><span class='swatch' style='background:" + esc(v.color) + "'></span>" + esc(vehLabel(v)) + "</td><td>" + (bk.length ? badge("มีการใช้งาน", "warning") : badge("ว่างทั้งวัน", "success")) + "</td><td>";
+    bk.forEach(function (r) { h += "<div class='mb-1'><a role='button' class='text-decoration-none day-ev' data-id='" + r.id + "'>" + esc(rangeText(r)) + "</a> " + statusBadge(r) + "<div class='small text-muted'>" + esc(r.destination) + "</div></div>"; });
+    h += (bk.length ? "" : "-") + "</td></tr>";
+  });
+  if (!vehs.length) h += "<tr><td colspan='3' class='text-center text-muted'>ไม่มีรถในระบบ หรือไม่ได้เลือกรถ</td></tr>";
+  h += "</tbody></table></div>";
+  var wait = APP.requests.filter(function (r) { var x = rng(r); return r.status === "pending_staff" && x.s <= e && x.e >= s; });
+  if (wait.length) {
+    h += "<div class='fw-semibold mt-2 mb-1'><i class='fa-solid fa-hourglass-half text-warning me-1'></i>คำขอที่รอจัดรถในวันนี้ (" + wait.length + ")</div><ul class='list-unstyled mb-0'>";
+    wait.forEach(function (r) { h += "<li class='mb-1'><a role='button' class='text-decoration-none day-ev' data-id='" + r.id + "'>" + esc(r.reqNo + " " + rangeText(r)) + "</a> " + statusBadge(r) + " <span class='small text-muted'>" + esc(fullName(r) + " | " + r.destination) + "</span></li>"; });
+    h += "</ul>";
+  }
+  $("#day_body").html(h);
+  $("#day_summary").html("รถทั้งหมด " + vehs.length + " คัน | " + badge("ว่าง " + (vehs.length - busyCount), "success") + " " + badge("ใช้งาน " + busyCount, "warning"));
+  $("#day_add").data("date", ds);
+  modal("dayModal").show();
+}
+
+function buildTimeSelects() {
+  $(".time-slot").each(function () {
+    var id = $(this).data("id");
+    var h = "<div class='input-group time-group'><select class='form-select' id='" + id + "_h'>";
+    for (var i = 0; i < 24; i++) h += "<option value='" + pad(i) + "'>" + pad(i) + "</option>";
+    h += "</select><span class='input-group-text'>:</span><select class='form-select' id='" + id + "_m'>";
+    for (var j = 0; j < 60; j++) h += "<option value='" + pad(j) + "'>" + pad(j) + "</option>";
+    h += "</select><span class='input-group-text'>น.</span></div>";
+    $(this).replaceWith(h);
+  });
+}
+function getTime(id) { return $("#" + id + "_h").val() + ":" + $("#" + id + "_m").val(); }
+function setTime(id, t) { var p = String(t || "08:00").split(":"); $("#" + id + "_h").val(pad(+p[0] || 0)); $("#" + id + "_m").val(pad(+p[1] || 0)); }
+
+function buildSignPads() {
+  $(".sign-slot").each(function () {
+    var k = $(this).data("key");
+    var h = "<div class='sign-box' id='" + k + "_pad'><div class='sign-area'><img class='sign-existing d-none' alt='' referrerpolicy='no-referrer'><span class='sign-hint'>วาดลายเซ็นที่นี่</span><canvas width='600' height='200'></canvas></div>";
+    h += "<div class='d-flex flex-wrap gap-2 align-items-center mt-2'><label class='small mb-0' for='" + k + "_size'>ขนาดปากกา</label><select class='form-select form-select-sm w-auto sign-size' id='" + k + "_size'>";
+    [1, 1.5, 2, 2.5, 3, 4, 5].forEach(function (v) { h += "<option value='" + v + "'" + (v === 2 ? " selected" : "") + ">" + v + " pt</option>"; });
+    h += "</select><label class='small mb-0' for='" + k + "_color'>สี</label><input type='color' class='form-control form-control-color form-control-sm sign-color' id='" + k + "_color' value='#1d4ed8'>";
+    h += "<button type='button' class='btn btn-sm btn-outline-secondary sign-clear' data-key='" + k + "'><i class='fa-solid fa-eraser me-1'></i>ล้าง</button>";
+    h += "<label class='btn btn-sm btn-outline-primary mb-0' for='" + k + "_file'><i class='fa-solid fa-upload me-1'></i>อัปโหลดรูปลายเซ็น</label><input type='file' class='d-none sign-file' id='" + k + "_file' data-key='" + k + "' accept='image/*'></div></div>";
+    $(this).replaceWith(h);
+    initPad(k);
+  });
+}
+function initPad(k) {
+  var cv = $("#" + k + "_pad canvas")[0];
+  var pad = { cv: cv, ctx: cv.getContext("2d"), drawing: false, dirty: false, existing: "", last: null };
+  PADS[k] = pad;
+  var pos = function (e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
+  var pen = function () {
+    var r = cv.getBoundingClientRect();
+    pad.ctx.strokeStyle = pad.ctx.fillStyle = $("#" + k + "_color").val() || "#1d4ed8";
+    pad.ctx.lineWidth = (+$("#" + k + "_size").val() || 2) * 96 / 72 * (cv.width / (r.width || cv.width));
+    pad.ctx.lineCap = "round"; pad.ctx.lineJoin = "round";
+  };
+  cv.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    if (!pad.dirty) startFresh(k);
+    pen();
+    pad.drawing = true;
+    pad.last = pos(e);
+    pad.ctx.beginPath(); pad.ctx.arc(pad.last.x, pad.last.y, pad.ctx.lineWidth / 2, 0, Math.PI * 2); pad.ctx.fill();
+    pad.dirty = true;
+  });
+  cv.addEventListener("pointermove", function (e) {
+    if (!pad.drawing) return;
+    e.preventDefault();
+    var p = pos(e);
+    pad.ctx.beginPath(); pad.ctx.moveTo(pad.last.x, pad.last.y); pad.ctx.lineTo(p.x, p.y); pad.ctx.stroke();
+    pad.last = p;
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { cv.addEventListener(ev, function () { pad.drawing = false; }); });
+}
+function startFresh(k) {
+  var pad = PADS[k];
+  pad.ctx.clearRect(0, 0, pad.cv.width, pad.cv.height);
+  pad.existing = "";
+  $("#" + k + "_pad .sign-existing").addClass("d-none").attr("src", "");
+  $("#" + k + "_pad .sign-hint").addClass("d-none");
+}
+function resetPad(k, url) {
+  var pad = PADS[k];
+  pad.ctx.clearRect(0, 0, pad.cv.width, pad.cv.height);
+  pad.dirty = false; pad.drawing = false; pad.existing = url || "";
+  $("#" + k + "_file").val("");
+  $("#" + k + "_size").val("2"); $("#" + k + "_color").val("#1d4ed8");
+  if (url) { $("#" + k + "_pad .sign-existing").removeClass("d-none").attr("src", url); $("#" + k + "_pad .sign-hint").addClass("d-none"); }
+  else { $("#" + k + "_pad .sign-existing").addClass("d-none").attr("src", ""); $("#" + k + "_pad .sign-hint").removeClass("d-none"); }
+}
+function clearPad(k) { startFresh(k); PADS[k].dirty = false; $("#" + k + "_pad .sign-hint").removeClass("d-none"); $("#" + k + "_file").val(""); }
+function loadPadImage(k, input) {
+  var f = input.files[0];
+  if (!f) return;
+  if (!/^image\//.test(f.type)) { alertWarn("กรุณาเลือกไฟล์รูปภาพเท่านั้น"); input.value = ""; return; }
+  if (f.size > 5 * 1024 * 1024) { alertWarn("ขนาดไฟล์ต้องไม่เกิน 5 MB"); input.value = ""; return; }
+  var rd = new FileReader();
+  rd.onload = function (ev) {
+    var img = new Image();
+    img.onload = function () {
+      var pad = PADS[k], W = pad.cv.width, H = pad.cv.height;
+      startFresh(k);
+      var sc = Math.min((W - 20) / img.width, (H - 20) / img.height);
+      var w = img.width * sc, h = img.height * sc;
+      pad.ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+      pad.dirty = true;
+    };
+    img.src = ev.target.result;
+  };
+  rd.readAsDataURL(f);
+}
+function padValue(k) {
+  var pad = PADS[k];
+  if (pad.dirty) {
+    var cv = pad.cv, data = pad.ctx.getImageData(0, 0, cv.width, cv.height).data;
+    var minX = cv.width, minY = cv.height, maxX = -1, maxY = -1;
+    for (var y = 0; y < cv.height; y++) for (var x = 0; x < cv.width; x++) {
+      if (data[(y * cv.width + x) * 4 + 3] > 10) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+    }
+    if (maxX < 0) return null;
+    var p = 6;
+    minX = Math.max(0, minX - p); minY = Math.max(0, minY - p); maxX = Math.min(cv.width - 1, maxX + p); maxY = Math.min(cv.height - 1, maxY + p);
+    var out = document.createElement("canvas");
+    out.width = maxX - minX + 1; out.height = maxY - minY + 1;
+    out.getContext("2d").drawImage(cv, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+    return { file: { name: "signature.png", mimeType: "image/png", data: out.toDataURL("image/png").split(",")[1] } };
+  }
+  if (pad.existing) return { existing: pad.existing };
+  return null;
+}
+
+function bindDatepicker() {
+  $(document).on("focus click", ".datepicker", function () { openDP(this); });
+  $(document).on("keydown", ".datepicker", function (e) {
+    if (e.key === "Tab" || e.key === "Escape" || e.key === "Enter") { closeDP(); return; }
+    if (e.key === "Backspace" || e.key === "Delete") $(this).val("").trigger("change");
+    e.preventDefault();
+  });
+  $(document).on("mousedown", function (e) { if (DP.$pop && !$(e.target).closest(".dp-pop").length && e.target !== DP.input) closeDP(); });
+  $(document).on("mousedown", ".dp-pop .dp-d, .dp-pop button", function (e) { e.preventDefault(); });
+  $(document).on("click", ".dp-pop .dp-d", function () { $(DP.input).val(fmtBE(new Date(DP.y, DP.m, +$(this).data("d")))).trigger("change"); closeDP(); });
+  $(document).on("click", ".dp-pop .dp-prev", function () { DP.m--; if (DP.m < 0) { DP.m = 11; DP.y--; } renderDP(); });
+  $(document).on("click", ".dp-pop .dp-next", function () { DP.m++; if (DP.m > 11) { DP.m = 0; DP.y++; } renderDP(); });
+  $(document).on("change", ".dp-pop .dp-m", function () { DP.m = +$(this).val(); renderDP(); });
+  $(document).on("change", ".dp-pop .dp-y", function () { DP.y = +$(this).val(); renderDP(); });
+  $(document).on("click", ".dp-pop .dp-clear", function () { $(DP.input).val("").trigger("change"); closeDP(); });
+  $(document).on("click", ".dp-pop .dp-today", function () { $(DP.input).val(fmtBE(new Date())).trigger("change"); closeDP(); });
+  document.addEventListener("scroll", function (e) { if (DP.$pop && !$(e.target).closest(".dp-pop").length) closeDP(); }, true);
+  $(window).on("resize", closeDP);
+  $(document).on("hide.bs.modal", closeDP);
+}
+function openDP(inp) {
+  if (DP.input === inp && DP.$pop) return;
+  closeDP();
+  DP.input = inp;
+  var d = parseCE($(inp).val()) || new Date();
+  DP.y = d.getFullYear(); DP.m = d.getMonth();
+  var $host = $(inp).closest(".modal");
+  DP.$pop = $("<div class='dp-pop'></div>").appendTo($host.length ? $host : $("body"));
+  renderDP();
+}
+function closeDP() { if (DP.$pop) DP.$pop.remove(); DP.$pop = null; DP.input = null; }
+function renderDP() {
+  var sel = parseCE($(DP.input).val()), today = new Date();
+  var h = "<div class='dp-head'><button type='button' class='btn btn-sm btn-light dp-prev'><i class='fa-solid fa-chevron-left'></i></button><select class='form-select form-select-sm dp-m'>";
+  for (var i = 0; i < 12; i++) h += "<option value='" + i + "'" + (i === DP.m ? " selected" : "") + ">" + TH_MONTHS[i] + "</option>";
+  h += "</select><select class='form-select form-select-sm dp-y' style='max-width:80px'>";
+  for (var y = DP.y - 10; y <= DP.y + 10; y++) h += "<option value='" + y + "'" + (y === DP.y ? " selected" : "") + ">" + (y + 543) + "</option>";
+  h += "</select><button type='button' class='btn btn-sm btn-light dp-next'><i class='fa-solid fa-chevron-right'></i></button></div><div class='dp-grid'>";
+  TH_DAYS.forEach(function (d) { h += "<span class='dp-w'>" + d + "</span>"; });
+  var first = new Date(DP.y, DP.m, 1).getDay(), dim = new Date(DP.y, DP.m + 1, 0).getDate();
+  for (var k = 0; k < first; k++) h += "<span></span>";
+  for (var d = 1; d <= dim; d++) {
+    var cls = "dp-d";
+    if (sel && sel.getFullYear() === DP.y && sel.getMonth() === DP.m && sel.getDate() === d) cls += " sel";
+    if (today.getFullYear() === DP.y && today.getMonth() === DP.m && today.getDate() === d) cls += " today";
+    h += "<span class='" + cls + "' data-d='" + d + "'>" + d + "</span>";
+  }
+  h += "</div><div class='dp-foot'><button type='button' class='btn btn-sm btn-link text-danger dp-clear'>ล้าง</button><button type='button' class='btn btn-sm btn-link dp-today'>วันนี้</button></div>";
+  DP.$pop.html(h);
+  var r = DP.input.getBoundingClientRect(), ph = DP.$pop.outerHeight(), pw = DP.$pop.outerWidth();
+  var top = r.bottom + 4;
+  if (top + ph > window.innerHeight && r.top - ph - 4 > 0) top = r.top - ph - 4;
+  DP.$pop.css({ top: top, left: Math.max(8, Math.min(r.left, window.innerWidth - pw - 8)) });
+}
+
+function bindEvents() {
+  $("#loginForm").on("submit", function (e) {
+    e.preventDefault();
+    showLoading();
+    callServer("login", [$.trim($("#lgUser").val()), $("#lgPass").val()], function (d) {
+      APP.token = d.token; storageSet(d.token); enterApp(d);
+    }, function (msg) { hideLoading(); alertError(msg); });
+  });
+  $("#lgToggle").on("click", function () { var $i = $("#lgPass"); $i.attr("type", $i.attr("type") === "password" ? "text" : "password"); $(this).find("i").toggleClass("fa-eye fa-eye-slash"); });
+  $("#sbToggle").on("click", toggleSidebar);
+  $("#sbClose,#sbBackdrop").on("click", closeSidebar);
+  $("#brandLink").on("click", function () { goPage(homePage()); });
+  $(document).on("click", ".menu-link[data-page]", function () { goPage($(this).data("page")); });
+  $(document).on("click", ".menu-action[data-action='vstatus']", function () { if (isMobile()) closeSidebar(); openDay(fmtCE(new Date()), true); });
+  $("#day_prev,#day_next").on("click", function () { var d = parseCE(DAYSTATE.ds) || new Date(); d.setDate(d.getDate() + (this.id === "day_prev" ? -1 : 1)); openDay(fmtCE(d), DAYSTATE.all); });
+  $("#day_today").on("click", function () { openDay(fmtCE(new Date()), DAYSTATE.all); });
+  $("#day_date").on("change", function () { var v = beToCe($(this).val()); if (v && v !== DAYSTATE.ds) openDay(v, DAYSTATE.all); });
+  $(window).on("resize", function () { if (!isMobile()) $("body").removeClass("sb-open"); clearTimeout(window._rt); window._rt = setTimeout(adjustTables, 200); });
+  $("#btnLogout").on("click", function () {
+    confirmBox("ยืนยันการออกจากระบบ?", "", function () {
+      showLoading();
+      callServer("logout", [APP.token], function () { storageDel(); APP.token = ""; hideLoading(); showLogin(); });
+    });
+  });
+  $(document).on("shown.bs.modal", ".modal", function () {
+    $(this).find("input:not([type=hidden]):not([type=file]):not([type=radio]):not([type=checkbox]):not(.datepicker),textarea").filter(":visible").first().trigger("focus");
+  });
+
+  $("#calPrev").on("click", function () { CAL.m--; if (CAL.m < 0) { CAL.m = 11; CAL.y--; } renderCalendar(); });
+  $("#calNext").on("click", function () { CAL.m++; if (CAL.m > 11) { CAL.m = 0; CAL.y++; } renderCalendar(); });
+  $("#calToday").on("click", function () { var t = new Date(); CAL.y = t.getFullYear(); CAL.m = t.getMonth(); renderCalendar(); });
+  $(document).on("change", "#vf_all", function () { var c = this.checked; $(".vf-item").each(function () { CAL.hidden[this.value] = !c; }); renderCalendar(); });
+  $(document).on("change", ".vf-item", function () { CAL.hidden[this.value] = !this.checked; renderCalendar(); });
+  $(document).on("click", ".cal-cell", function () { if (APP.guest) openRequest(null, $(this).data("date")); else openDay($(this).data("date")); });
+  $("#rq_print").on("click", printFromForm);
+  $(document).on("click", ".cal-ev", function (e) { e.stopPropagation(); openDetail($(this).data("id")); });
+  $(document).on("click", ".day-ev", function () { var id = $(this).data("id"); $("#dayModal").one("hidden.bs.modal", function () { openDetail(id); }); modal("dayModal").hide(); });
+  $("#day_add").on("click", function () { var ds = $(this).data("date"); $("#dayModal").one("hidden.bs.modal", function () { openRequest(null, ds); }); modal("dayModal").hide(); });
+
+  $(document).on("click", ".btn-add-req", function () { openRequest(null, null); });
+  $("input[name=rq_trip]").on("change", togglePickup);
+  $("#rq_sdate").on("change", function () { var s = parseCE($(this).val()), e = parseCE($("#rq_edate").val()); if (s && (!e || e < s)) $("#rq_edate").val($(this).val()); });
+  $("#reqForm").on("submit", onSaveRequest);
+  $(document).on("click", ".act-view", function () { openDetail($(this).data("id")); });
+  $(document).on("click", ".act-edit", function () { openRequest(getReq($(this).data("id")), null); });
+  $(document).on("click", ".act-print", function () { printRequest($(this).data("id")); });
+  $(document).on("click", ".act-cancel", function () { onCancelRequest($(this).data("id")); });
+  $(document).on("click", ".act-assign", function () { openAssign($(this).data("id")); });
+  $(document).on("click", ".act-approve", function () { openApprove($(this).data("id")); });
+  $("#dt_print").on("click", function () { printRequest($(this).data("id")); });
+
+  $("input[name=as_out]").on("change", function () { $("#as_outWrap").toggleClass("d-none", $("input[name=as_out]:checked").val() !== "true"); });
+  $("input[name=as_ov]").on("change", function () { $("#as_ovWrap").toggleClass("d-none", $("input[name=as_ov]:checked").val() !== "true"); });
+  $("#assignForm").on("submit", onSaveAssign);
+  $("#approveForm").on("submit", function (e) { e.preventDefault(); doApprove(APP.page === "director" ? "approve" : "forward"); });
+  $("#ap_reject").on("click", function () { doApprove("reject"); });
+  $("#ap_revise").on("click", function () { doApprove("revise"); });
+  $("#ap_edit").on("click", function () { var id = $("#ap_id").val(); $("#approveModal").one("hidden.bs.modal", function () { openAssign(id); }); modal("approveModal").hide(); });
+  $("#staffFilter,#approveFilter").on("change", function () { renderPage(APP.page); });
+
+  $("#reportForm").on("submit", function (e) { e.preventDefault(); renderReport(false); });
+  $("#rp_pdf").on("click", function () { if (renderReport(false)) openPrint(REPORT.title, REPORT.html, "report"); });
+
+  $("#btnAddVehicle").on("click", function () { openVehicle(null); });
+  $(document).on("click", ".act-veh-edit", function () { openVehicle(getVeh($(this).data("id"))); });
+  $(document).on("click", ".act-veh-del", function () { var v = getVeh($(this).data("id")); delRes("vehicles", v.id, vehLabel(v)); });
+  $("#vehicleForm").on("submit", onSaveVehicle);
+  $("#btnAddDriver").on("click", function () { openDriver(null); });
+  $(document).on("click", ".act-drv-edit", function () { openDriver(getDrv($(this).data("id"))); });
+  $(document).on("click", ".act-drv-del", function () { var d = getDrv($(this).data("id")); delRes("drivers", d.id, fullName(d)); });
+  $("#driverForm").on("submit", onSaveDriver);
+  $("#btnAddUser").on("click", function () { openUser(null); });
+  $(document).on("click", ".act-usr-edit", function () { openUser(getUser($(this).data("id"))); });
+  $(document).on("click", ".act-usr-del", function () { onDeleteUser($(this).data("id")); });
+  $("#userForm").on("submit", onSaveUser);
+
+  $(document).on("click", ".btn-csv", function () { openCsv($(this).data("type")); });
+  $("#csv_tpl").on("click", function () { downloadCsv("template"); });
+  $("#csv_cur").on("click", function () { downloadCsv("current"); });
+  $("#csv_load").on("click", loadCsvFile);
+  $("#csv_confirm").on("click", confirmCsvImport);
+
+  $("#btnProfile").on("click", openProfile);
+  $("#pf_file").on("change", function () { readImage(this, function (f) { UPLOAD.profile = f; if (f) $("#pf_preview").html("<img src='" + f.preview + "'>"); }); });
+  $("#profileForm").on("submit", onSaveProfile);
+  $("#st_logo").on("change", function () { readImage(this, function (f) { UPLOAD.logo = f; if (f) $("#st_logo_preview").html("<img src='" + f.preview + "'>"); }); });
+  $("#st_garuda").on("change", function () { readImage(this, function (f) { UPLOAD.garuda = f; if (f) $("#st_garuda_preview").html("<img src='" + f.preview + "'>"); }); });
+  $("#settingsForm").on("submit", onSaveSettings);
+  $("#st_tg_test").on("click", onTestTelegram);
+  $("#btnGuest").on("click", enterGuest);
+  $(document).on("click", "#guestLoginBtn, .go-login", function () { APP.guest = false; APP.user = null; closeSidebar(); showLogin(); });
+  $(document).on("click", ".sign-clear", function () { clearPad($(this).data("key")); });
+  $(document).on("change", ".sign-file", function () { loadPadImage($(this).data("key"), this); });
+}
+
+function togglePickup() { $("#rq_pickupWrap").toggleClass("d-none", $("input[name=rq_trip]:checked").val() !== "pickup_later"); }
+function openRequest(r, presetDate) {
+  $("#reqForm")[0].reset();
+  var u = APP.user || {};
+  var guest = !!APP.guest;
+  $("#rq_phone").prop("required", guest);
+  $("#rq_phone_req").toggleClass("d-none", !guest);
+  if (r) {
+    $("#reqTitle").text("แก้ไขคำขอใช้รถ " + r.reqNo);
+    $("#rq_id").val(r.id);
+    $("#rq_prefix").val(r.prefix); $("#rq_first").val(r.firstName); $("#rq_last").val(r.lastName); $("#rq_position").val(r.position);
+    $("#rq_dest").val(r.destination); $("#rq_purpose").val(r.purpose); $("#rq_teachers").val(r.teachers); $("#rq_students").val(r.students);
+    $("#rq_phone").val(r.contactPhone || "");
+    $("#rq_sdate").val(ceToBe(r.startDate)); $("#rq_edate").val(ceToBe(r.endDate));
+    setTime("rq_stime", r.startTime); setTime("rq_etime", r.endTime); setTime("rq_ptime", r.pickupTime || "15:00");
+    $("input[name=rq_trip][value='" + r.tripType + "']").prop("checked", true);
+  } else {
+    $("#reqTitle").text("ขออนุญาตใช้รถ");
+    $("#rq_id").val("");
+    $("#rq_prefix").val(u.prefix || ""); $("#rq_first").val(u.firstName || ""); $("#rq_last").val(u.lastName || ""); $("#rq_position").val(u.position || ""); $("#rq_phone").val(u.phone || "");
+    $("#rq_sdate,#rq_edate").val(presetDate ? ceToBe(presetDate) : fmtBE(new Date()));
+    setTime("rq_stime", "08:00"); setTime("rq_etime", "16:00"); setTime("rq_ptime", "15:00");
+    $("#rq_trip1").prop("checked", true);
+  }
+  togglePickup();
+  resetPad("rq", guest ? "" : (r ? (r.signUrl || u.signatureUrl) : u.signatureUrl));
+  modal("reqModal").show();
+}
+function onSaveRequest(e) {
+  e.preventDefault();
+  var trip = $("input[name=rq_trip]:checked").val();
+  var d = {
+    id: $("#rq_id").val(), prefix: $.trim($("#rq_prefix").val()), firstName: $.trim($("#rq_first").val()), lastName: $.trim($("#rq_last").val()), position: $.trim($("#rq_position").val()),
+    destination: $.trim($("#rq_dest").val()), purpose: $.trim($("#rq_purpose").val()), teachers: $("#rq_teachers").val(), students: $("#rq_students").val(),
+    startDate: beToCe($("#rq_sdate").val()), startTime: getTime("rq_stime"), endDate: beToCe($("#rq_edate").val()), endTime: getTime("rq_etime"),
+    tripType: trip, pickupTime: trip === "pickup_later" ? getTime("rq_ptime") : "", contactPhone: $.trim($("#rq_phone").val())
+  };
+  if (!d.startDate || !d.endDate) { alertWarn("กรุณาเลือกวันที่เริ่มต้นและวันที่สิ้นสุด"); return; }
+  if (toTs(d.endDate, d.endTime) <= toTs(d.startDate, d.startTime)) { alertWarn("วันเวลาสิ้นสุดต้องมากกว่าวันเวลาเริ่มต้น"); return; }
+  var sg = padValue("rq");
+  if (!sg) { alertWarn("กรุณาลงลายมือชื่อผู้ขออนุญาต (วาดหรืออัปโหลดรูป)"); return; }
+  confirmBox(d.id ? "ยืนยันการแก้ไขคำขอใช้รถ?" : "ยืนยันการส่งคำขอใช้รถ?", d.destination + " | " + rangeText(d), function () {
+    showLoading();
+    if (APP.guest) {
+      callServer("guestSubmitRequest", [d, sg.file || null], function (res) {
+        refreshAll(res); hideLoading(); modal("reqModal").hide();
+        var mine = res.myRequest;
+        Swal.fire({
+          icon: "success", title: "ส่งคำขอใช้รถเรียบร้อย",
+          html: "เลขที่คำขอของคุณคือ <b>" + esc(res.reqNo) + "</b><br>สถานะ: <span class='badge' style='background:#fff;color:#0d2a63;border:1.5px dashed #0d2a63;border-left:5px solid #0d2a63;border-radius:6px'><i class='fa-regular fa-clock me-1'></i>รออนุญาต</span><br><small>กรุณาจดเลขที่คำขอไว้ เจ้าหน้าที่จะติดต่อกลับทางเบอร์ " + esc(d.contactPhone) + "</small>",
+          showDenyButton: true, showCancelButton: true,
+          confirmButtonText: "<i class='fa-solid fa-print me-1'></i>พิมพ์แบบคำขอ", denyButtonText: "<i class='fa-solid fa-right-from-bracket me-1'></i>ออกไปหน้าเข้าสู่ระบบ", cancelButtonText: "ปิด",
+          confirmButtonColor: "#1f4fb5", denyButtonColor: "#0d2a63", cancelButtonColor: "#94a3b8",
+          didOpen: function () { Swal.getConfirmButton().focus(); }
+        }).then(function (x) {
+          if (x.isConfirmed && mine) printRequestObj(mine);
+          else if (x.isDenied) { APP.guest = false; APP.user = null; closeSidebar(); showLogin(); }
+        });
+      });
+      return;
+    }
+    callServer("saveRequest", [APP.token, d, sg.file || null], function (res) { refreshAll(res); hideLoading(); modal("reqModal").hide(); toastOk("บันทึกคำขอเรียบร้อย"); });
+  });
+}
+function onCancelRequest(id) {
+  var r = getReq(id);
+  confirmBox("ยืนยันการยกเลิกคำขอ?", "คำขอเลขที่ " + r.reqNo, function () {
+    showLoading();
+    callServer("cancelRequest", [APP.token, id], function (res) { refreshAll(res); hideLoading(); toastOk("ยกเลิกคำขอเรียบร้อย"); });
+  }, "warning");
+}
+
+function detailHtml(r) {
+  var v = getVeh(r.vehicleId), dr = getDrv(r.driverId);
+  var rows = [
+    ["เลขที่คำขอ", esc(r.reqNo)], ["สถานะ", statusBadge(r)], ["ผู้ขอใช้รถ", esc(fullName(r))], ["ตำแหน่ง", esc(r.position)],
+    ["เบอร์โทรติดต่อ", esc(r.contactPhone || "-")], ["ไปที่", esc(r.destination)], ["เพื่อ", esc(r.purpose)], ["จำนวนผู้เดินทาง", "ครู " + esc(r.teachers || 0) + " คน / นักเรียน " + esc(r.students || 0) + " คน"],
+    ["วันเวลาเริ่มต้น", esc(thDateLong(r.startDate) + " เวลา " + r.startTime + " น.")], ["วันเวลาสิ้นสุด", esc(thDateLong(r.endDate) + " เวลา " + r.endTime + " น.")],
+    ["รูปแบบการใช้รถ", esc(tripText(r))]
+  ];
+  if (v) rows.push(["รถ", "<span class='swatch' style='background:" + esc(v.color) + "'></span>" + esc(vehLabel(v))]);
+  if (dr) rows.push(["พนักงานขับรถ", esc(fullName(dr) + (dr.phone ? " โทร " + dr.phone : ""))]);
+  if (r.vehicleId) {
+    rows.push(["ไปต่างจังหวัด", r.outProvince === "true" ? badge("ใช่ " + r.outProvinceDays + " วัน", "warning") : badge("ไม่ใช่", "secondary")]);
+    rows.push(["ค้างคืน", r.overnight === "true" ? badge("ค้างคืน " + r.overnightNights + " คืน", "warning") : badge("ไม่ค้างคืน", "secondary")]);
+  }
+  if (r.signUrl) rows.push(["ลายมือชื่อผู้ขอ", "<img class='sign-thumb' src='" + esc(r.signUrl) + "' referrerpolicy='no-referrer' alt=''>"]);
+  if (r.reviseNote) rows.push(["ส่งกลับให้แก้ไขการจัดรถ", "<span class='text-danger'>" + esc(r.reviseNote) + "</span><div class='small text-muted'>โดย " + esc(r.reviseBy) + "</div>"]);
+  if (r.status === "returned") rows.push(["เหตุผลการตีกลับ", "<span class='text-danger'>" + esc(r.returnReason) + "</span><div class='small text-muted'>โดย " + esc(r.returnedBy) + "</div>"]);
+  var h = "<div class='table-responsive'><table class='table table-sm table-bordered detail-table mb-3'><tbody>";
+  rows.forEach(function (x) { h += "<tr><th>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; });
+  h += "</tbody></table></div>";
+  var hs = r.history || [];
+  if (hs.length) {
+    h += "<div class='fw-semibold mb-2'><i class='fa-solid fa-clock-rotate-left text-primary me-1'></i>ประวัติการดำเนินการ</div><ul class='timeline'>";
+    hs.slice().reverse().forEach(function (x) {
+      h += "<li><div class='small text-muted'>" + esc(thDateTime(x.at)) + "</div><div><b>" + esc(x.action) + "</b> โดย " + esc(x.by) + " <small class='text-muted'>(" + esc(ROLES[x.role] || (x.role === "guest" ? "ไม่เข้าสู่ระบบ" : "")) + ")</small></div>" + (x.note ? "<div class='small text-secondary'>" + esc(x.note) + "</div>" : "") + "</li>";
+    });
+    h += "</ul>";
+  }
+  return h;
+}
+function openDetail(id) { var r = getReq(id); if (!r) return; $("#dt_body").html(detailHtml(r)); $("#dt_print").data("id", id); modal("detailModal").show(); }
+function summaryHtml(r) {
+  return "<div class='row g-2'><div class='col-md-6'><b>" + esc(r.reqNo) + "</b> " + statusBadge(r) + "<div>" + esc(fullName(r)) + " <small class='text-muted'>" + esc(r.position) + "</small></div></div>" +
+    "<div class='col-md-6'><div><i class='fa-regular fa-clock text-primary me-1'></i>" + esc(rangeText(r)) + "</div><div><i class='fa-solid fa-location-dot text-primary me-1'></i>" + esc(r.destination) + "</div></div>" +
+    "<div class='col-12 small'>เพื่อ " + esc(r.purpose) + " | ผู้เดินทาง " + ((+r.teachers || 0) + (+r.students || 0)) + " คน | " + esc(tripText(r)) + "</div></div>";
+}
+function resStatus(field, item, r) {
+  var x = rng(r);
+  if (!activeIn(item, x.s, x.e)) return { code: "inactive" };
+  var bk = APP.requests.filter(function (o) { var y = rng(o); return o.id !== r.id && o[field] === item.id && ACTIVE_ST.indexOf(o.status) > -1 && x.s < y.e && y.s < x.e; });
+  return bk.length ? { code: "busy", list: bk } : { code: "free" };
+}
+function availHtml(label, st) {
+  var b = st.code === "free" ? badge("ว่าง", "success") : badge("ไม่ว่าง", "danger");
+  var info = st.code === "busy" ? st.list.map(function (o) { return "<div class='small text-muted'>" + esc(o.reqNo + " " + rangeText(o)) + "</div>"; }).join("") : "";
+  return "<div class='avail-item'><div>" + label + info + "</div><div>" + b + "</div></div>";
+}
+function openAssign(id) {
+  var r = getReq(id);
+  $("#assignForm")[0].reset();
+  $("#as_id").val(id);
+  $("#as_summary").html(summaryHtml(r));
+  var editing = r.status === "pending_head";
+  $("#as_title").text(editing ? "แก้ไขรถ / พนักงานขับรถ" : "จัดรถและพนักงานขับรถ");
+  $("#as_ok_text").text(editing ? "บันทึกการแก้ไข" : "บันทึกและเสนอหัวหน้างาน");
+  $("#as_revise").toggleClass("d-none", !r.reviseNote).html(r.reviseNote ? "<i class='fa-solid fa-triangle-exclamation me-1'></i><b>ส่งกลับให้แก้ไขโดย " + esc(r.reviseBy) + ":</b> " + esc(r.reviseNote) : "");
+  var pax = (+r.teachers || 0) + (+r.students || 0);
+  var vo = "<option value=''>-- เลือกรถ --</option>", vl = "", vc = 0;
+  APP.vehicles.forEach(function (v) {
+    var st = resStatus("vehicleId", v, r);
+    if (st.code === "inactive") return;
+    vc++;
+    vo += "<option value='" + v.id + "'" + (st.code !== "free" ? " disabled" : "") + ">" + esc(vehLabel(v) + (v.seats ? " " + v.seats + " ที่นั่ง" : "") + (st.code === "free" ? " - ว่าง" : " - ไม่ว่าง")) + "</option>";
+    vl += availHtml("<span class='swatch' style='background:" + esc(v.color) + "'></span>" + esc(vehLabel(v)) + (v.seats && +v.seats < pax ? " <small class='text-danger'>(ที่นั่งไม่พอ)</small>" : ""), st);
+  });
+  var dopt = "<option value=''>-- เลือกพนักงานขับรถ --</option>", dl = "", dc = 0;
+  APP.drivers.forEach(function (d) {
+    var st = resStatus("driverId", d, r);
+    if (st.code === "inactive") return;
+    dc++;
+    dopt += "<option value='" + d.id + "'" + (st.code !== "free" ? " disabled" : "") + ">" + esc(fullName(d) + (st.code === "free" ? " - ว่าง" : " - ไม่ว่าง")) + "</option>";
+    dl += availHtml(esc(fullName(d)), st);
+  });
+  $("#as_vehicle").html(vo); $("#as_driver").html(dopt);
+  $("#as_vehList").html(vc ? vl : "<div class='text-muted small'>ไม่มีรถในระบบช่วงเวลานี้</div>");
+  $("#as_drvList").html(dc ? dl : "<div class='text-muted small'>ไม่มีพนักงานขับรถในระบบช่วงเวลานี้</div>");
+  var days = Math.max(1, daysBetween(r.startDate, r.endDate));
+  $("#as_outDays").val(days); $("#as_ovNights").val(Math.max(1, days - 1));
+  $("#as_out_n,#as_ov_n").prop("checked", true);
+  $("#as_outWrap,#as_ovWrap").addClass("d-none");
+  if (r.vehicleId && $("#as_vehicle option[value='" + r.vehicleId + "']:not(:disabled)").length) $("#as_vehicle").val(r.vehicleId);
+  if (r.driverId && $("#as_driver option[value='" + r.driverId + "']:not(:disabled)").length) $("#as_driver").val(r.driverId);
+  if (r.vehicleId) {
+    if (r.outProvince === "true") { $("#as_out_y").prop("checked", true); $("#as_outDays").val(r.outProvinceDays); $("#as_outWrap").removeClass("d-none"); }
+    if (r.overnight === "true") { $("#as_ov_y").prop("checked", true); $("#as_ovNights").val(r.overnightNights); $("#as_ovWrap").removeClass("d-none"); }
+    $("#as_note").val(editing ? (r.staffNote || "") : "");
+  }
+  modal("assignModal").show();
+}
+function onSaveAssign(e) {
+  e.preventDefault();
+  var p = {
+    vehicleId: $("#as_vehicle").val(), driverId: $("#as_driver").val(),
+    outProvince: $("input[name=as_out]:checked").val(), outProvinceDays: $("#as_outDays").val(),
+    overnight: $("input[name=as_ov]:checked").val(), overnightNights: $("#as_ovNights").val(), note: $.trim($("#as_note").val())
+  };
+  if (!p.vehicleId || !p.driverId) { alertWarn("กรุณาเลือกรถและพนักงานขับรถ"); return; }
+  if (p.outProvince === "true" && !(+p.outProvinceDays >= 1)) { alertWarn("กรุณาระบุจำนวนวันที่ไปต่างจังหวัด"); return; }
+  if (p.overnight === "true" && !(+p.overnightNights >= 1)) { alertWarn("กรุณาระบุจำนวนคืนที่ค้างคืน"); return; }
+  var editing = (getReq($("#as_id").val()) || {}).status === "pending_head";
+  confirmBox(editing ? "ยืนยันการแก้ไขรถ / พนักงานขับรถ?" : "ยืนยันการจัดรถและเสนอหัวหน้างาน?", vehLabel(getVeh(p.vehicleId)) + " / " + fullName(getDrv(p.driverId)), function () {
+    showLoading();
+    callServer("staffAssign", [APP.token, $("#as_id").val(), p], function (res) {
+      refreshAll(res); hideLoading(); modal("assignModal").hide();
+      var tg = res.telegram || {};
+      if (tg.error) alertWarn("บันทึกเรียบร้อย แต่ส่งแจ้งเตือน Telegram ไม่สำเร็จ: " + tg.error);
+      else toastOk(tg.sent ? "บันทึกและแจ้งเตือน Telegram เรียบร้อย" : "บันทึกเรียบร้อย");
+    });
+  });
+}
+function openApprove(id) {
+  var r = getReq(id), lv = APP.page;
+  var cfg = {
+    head: { title: "พิจารณาคำขอ (หัวหน้างานยานพาหนะ)", ok: "เสนอต่อรองผู้อำนวยการ", reject: false },
+    deputy: { title: "พิจารณาคำขอ (รองผู้อำนวยการกลุ่มบริหารทั่วไป)", ok: "เห็นควรอนุญาต เสนอผู้อำนวยการ", reject: true },
+    director: { title: "พิจารณาคำขอ (ผู้อำนวยการ)", ok: "อนุญาต", reject: true }
+  }[lv];
+  $("#ap_id").val(id); $("#ap_note").val("");
+  $("#ap_detail").html(detailHtml(r));
+  $("#ap_title").text(cfg.title); $("#ap_ok_text").text(cfg.ok);
+  $("#ap_reject,#ap_revise").toggleClass("d-none", !cfg.reject);
+  $("#ap_edit").toggleClass("d-none", lv !== "head");
+  $("#ap_note_label").text(cfg.reject ? "ความเห็น / เหตุผล (จำเป็นเมื่อส่งกลับแก้ไขหรือไม่อนุญาต เช่น ให้เปลี่ยนรถ/คนขับ)" : "ความเห็นเพิ่มเติม");
+  resetPad("ap", APP.user.signatureUrl);
+  modal("approveModal").show();
+}
+function doApprove(action) {
+  var note = $.trim($("#ap_note").val());
+  if (action === "reject" && !note) { alertWarn("กรุณาระบุเหตุผลที่ไม่อนุญาต"); return; }
+  if (action === "revise" && !note) { alertWarn("กรุณาระบุสิ่งที่ต้องการให้งานยานพาหนะแก้ไข เช่น เปลี่ยนรถหรือเปลี่ยนคนขับ"); return; }
+  var sg = padValue("ap");
+  if (!sg && action !== "revise") { alertWarn("กรุณาลงลายมือชื่อผู้พิจารณา (วาดหรืออัปโหลดรูป)"); return; }
+  sg = sg || {};
+  var label = { forward: "เสนอต่อ", approve: "อนุญาต", reject: "ไม่อนุญาต / ตีกลับผู้ขอ", revise: "ส่งกลับงานยานพาหนะแก้ไข" }[action];
+  var r = getReq($("#ap_id").val());
+  confirmBox("ยืนยันการ" + label + "?", "คำขอเลขที่ " + r.reqNo, function () {
+    showLoading();
+    callServer("approveAction", [APP.token, r.id, APP.page, action, note, sg.file || null], function (res) { refreshAll(res); hideLoading(); modal("approveModal").hide(); toastOk(label + "เรียบร้อย"); });
+  }, action === "reject" || action === "revise" ? "warning" : "question");
+}
+
+function setDefaultReportRange() {
+  var t = new Date();
+  var y = t.getMonth() >= 9 ? t.getFullYear() : t.getFullYear() - 1;
+  $("#rp_from").val(fmtBE(new Date(y, 9, 1)));
+  $("#rp_to").val(fmtBE(new Date(y + 1, 8, 30)));
+}
+function statCard(label, num, icon) { return "<div class='col-6 col-lg-3'><div class='stat'><div class='ic'><i class='fa-solid " + icon + "'></i></div><div><div class='num'>" + num + "</div><div class='small text-muted'>" + label + "</div></div></div></div>"; }
+function renderReport(silent) {
+  var s = beToCe($("#rp_from").val()), e = beToCe($("#rp_to").val());
+  if (!s || !e) { if (!silent) alertWarn("กรุณาเลือกช่วงวันที่"); return false; }
+  var S = parseCE(s).getTime(), E = parseCE(e).getTime() + 86399999, Ed = parseCE(e).getTime();
+  if (E < S) { if (!silent) alertWarn("วันที่สิ้นสุดต้องไม่น้อยกว่าวันที่เริ่มต้น"); return false; }
+  var inRange = APP.requests.filter(function (r) { var x = rng(r); return x.s <= E && x.e >= S && r.status !== "cancelled"; });
+  var ok = inRange.filter(function (r) { return r.status === "approved"; });
+  var pend = inRange.filter(function (r) { return r.status.indexOf("pending") === 0; }).length;
+  var ret = inRange.filter(function (r) { return r.status === "returned"; }).length;
+  var vehs = APP.vehicles.filter(function (v) { return periodOverlap(v, S, E); });
+  var drvs = APP.drivers.filter(function (d) { return periodOverlap(d, S, E); });
+  var cnt = function (list, ts) { return list.filter(function (o) { return periodOverlap(o, ts, ts + 86399999); }).length; };
+  var vS = cnt(APP.vehicles, S), vE = cnt(APP.vehicles, Ed), dS = cnt(APP.drivers, S), dE = cnt(APP.drivers, Ed);
+  var isOut = function (r) { return r.outProvince === "true"; };
+  var isOv = function (r) { return r.overnight === "true"; };
+  var sum = function (list, k) { return list.reduce(function (a, r) { return a + (Number(r[k]) || 0); }, 0); };
+  var now = new Date();
+  var school = APP.config.schoolName || "";
+  var h = "<div class='rp-head'><h3>รายงานสถิติการใช้รถ" + (school ? " " + esc(school) : "") + "</h3><div>ระหว่างวันที่ " + thDate(s) + " ถึง " + thDate(e) + "</div><div class='small text-muted'>ข้อมูล ณ " + thDateTime(fmtCE(now) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes())) + "</div></div>";
+  h += "<h4>1. สรุปภาพรวม</h4><table class='table table-bordered table-sm rp-table'><tbody>";
+  [["คำขอใช้รถทั้งหมดในช่วงเวลา", inRange.length + " รายการ"], ["อนุญาตแล้ว", ok.length + " รายการ"], ["อยู่ระหว่างพิจารณา", pend + " รายการ"], ["ตีกลับ", ret + " รายการ"],
+   ["จำนวนรถในระบบ ณ วันที่ " + thDate(s), vS + " คัน"], ["จำนวนรถในระบบ ณ วันที่ " + thDate(e), vE + " คัน"], ["จำนวนรถที่มีในระบบตลอดช่วงเวลา", vehs.length + " คัน"],
+   ["พนักงานขับรถในระบบ ณ วันที่ " + thDate(s), dS + " คน"], ["พนักงานขับรถในระบบ ณ วันที่ " + thDate(e), dE + " คน"], ["พนักงานขับรถที่มีในระบบตลอดช่วงเวลา", drvs.length + " คน"]]
+    .forEach(function (x) { h += "<tr><th class='l'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; });
+  h += "</tbody></table>";
+  h += "<h4>2. สถิติการใช้รถแยกตามคัน (เฉพาะที่อนุญาต)</h4><table class='table table-bordered table-sm rp-table'><thead><tr><th>#</th><th class='l'>ทะเบียน</th><th class='l'>ยี่ห้อ/รุ่น</th><th>ห้วงเวลาในระบบ</th><th>จำนวนครั้ง</th><th>จำนวนวัน</th><th>ต่างจังหวัด (ครั้ง)</th><th>ค้างคืน (ครั้ง)</th></tr></thead><tbody>";
+  vehs.forEach(function (v, i) {
+    var l = ok.filter(function (r) { return r.vehicleId === v.id; });
+    var days = l.reduce(function (a, r) { return a + daysBetween(r.startDate, r.endDate); }, 0);
+    h += "<tr><td>" + (i + 1) + "</td><td class='l'>" + esc(v.plate) + "</td><td class='l'>" + esc(v.name) + "</td><td>" + periodText(v) + "</td><td>" + l.length + "</td><td>" + days + "</td><td>" + l.filter(isOut).length + "</td><td>" + l.filter(isOv).length + "</td></tr>";
+  });
+  if (!vehs.length) h += "<tr><td colspan='8'>ไม่มีข้อมูล</td></tr>";
+  h += "</tbody></table>";
+  h += "<h4>3. สถิติพนักงานขับรถ (เฉพาะที่อนุญาต)</h4><table class='table table-bordered table-sm rp-table'><thead><tr><th rowspan='2'>#</th><th rowspan='2' class='l'>ชื่อ-สกุล</th><th rowspan='2'>ห้วงเวลาในระบบ</th><th rowspan='2'>จำนวนเที่ยว</th><th colspan='2'>ในจังหวัด</th><th colspan='2'>ไปต่างจังหวัด</th><th colspan='2'>ค้างคืน</th></tr><tr><th>ครั้ง</th><th>วัน</th><th>ครั้ง</th><th>วัน</th><th>ครั้ง</th><th>คืน</th></tr></thead><tbody>";
+  var tot = [0, 0, 0, 0, 0, 0, 0];
+  drvs.forEach(function (d, i) {
+    var l = ok.filter(function (r) { return r.driverId === d.id; });
+    var o = l.filter(isOut), n = l.filter(isOv), inp = l.filter(function (r) { return !isOut(r); });
+    var inDays = inp.reduce(function (a, r) { return a + daysBetween(r.startDate, r.endDate); }, 0);
+    var row = [l.length, inp.length, inDays, o.length, sum(o, "outProvinceDays"), n.length, sum(n, "overnightNights")];
+    row.forEach(function (x, k) { tot[k] += x; });
+    h += "<tr><td>" + (i + 1) + "</td><td class='l'>" + esc(fullName(d)) + "</td><td>" + periodText(d) + "</td><td>" + row.join("</td><td>") + "</td></tr>";
+  });
+  if (!drvs.length) h += "<tr><td colspan='10'>ไม่มีข้อมูล</td></tr>";
+  else h += "<tr><th colspan='3'>รวม</th><th>" + tot.join("</th><th>") + "</th></tr>";
+  h += "</tbody></table>";
+  REPORT.html = h;
+  REPORT.title = "รายงานสถิติการใช้รถ " + ceToBe(s) + " - " + ceToBe(e);
+  var cards = "<div class='row g-3 mb-3'>" + statCard("คำขอทั้งหมด", inRange.length, "fa-file-lines") + statCard("อนุญาตแล้ว", ok.length, "fa-circle-check") + statCard("รถในระบบ ณ " + thDate(e), vE, "fa-van-shuttle") + statCard("พนักงานขับรถ ณ " + thDate(e), dE, "fa-id-card") + "</div>";
+  $("#reportArea").html(cards + "<div class='card-box'><div class='table-responsive report-body'>" + h + "</div></div>");
+  return true;
+}
+
+function openPrint(title, body, mode) {
+  var dots = new Array(400).join(".");
+  var memo = mode === "memo";
+  var css = "@import url('https://fonts.cdnfonts.com/css/th-sarabun-new');" +
+    "@page{size:A4;margin:" + (memo ? "10mm 15mm 8mm 25mm" : "15mm 18mm") + ";}" +
+    "*{box-sizing:border-box}" +
+    "html,body{margin:0;padding:0}" +
+    "body{font-family:'TH Sarabun New','Sarabun',sans-serif;font-size:16pt;line-height:1.05;color:#000;}" +
+    ".memo-top{position:relative;height:1.5cm;margin-bottom:2px}" +
+    ".garuda{position:absolute;left:0;top:0;height:1.5cm}" +
+    ".memo-title{text-align:center;font-size:29pt;font-weight:bold;line-height:1.5cm}" +
+    ".ln{display:flex;align-items:baseline;white-space:nowrap;margin:0;padding-top:0.12em}" +
+    ".ln b{font-size:20pt;font-weight:bold;line-height:1}" +
+    ".dl{position:relative;display:inline-block;flex:1 1 0;min-width:6mm;margin:0 2px;white-space:nowrap}" +
+    ".dl:before{content:'" + dots + "';position:absolute;left:0;right:0;top:0.32em;white-space:nowrap;overflow:hidden;letter-spacing:1px}" +
+    ".dl .v{position:relative;display:inline-block;padding:0 0 0 8px;white-space:nowrap}" +
+    ".dl.c{text-align:center}.dl.c .v{padding:0}" +
+    ".dl .sg{position:absolute;left:50%;bottom:0.3em;transform:translateX(-50%);width:4.4cm;height:1cm;object-fit:contain;object-position:center bottom}" +
+    ".ind{padding-left:2.2cm}" +
+    ".cb{display:inline-block;position:relative;width:0.6em;height:0.6em;border:1px solid #000;margin:0 5px 0 3px;vertical-align:baseline}" +
+    ".cb.on:after{content:'';position:absolute;left:50%;top:40%;width:0.24em;height:0.46em;border:solid #000;border-width:0 0.14em 0.14em 0;transform:translate(-50%,-50%) rotate(45deg)}" +
+    ".sig{margin-left:44%;width:56%;text-align:center;margin-top:0.5cm}" +
+    ".sig.nosg{margin-top:0.25cm}" +
+    ".sig .ln{justify-content:center}" +
+    ".sig .ln .dl{flex:0 0 auto}" +
+    ".sig .role{padding-top:0.12em}" +
+    ".shift{position:relative;left:-5mm}" +
+    "#memo{transform-origin:top left}" +
+    ".hr{border-top:1px solid #000;margin:4px 0 2px}" +
+    ".grid{display:grid;grid-template-columns:4cm 1fr 1fr;column-gap:6px;white-space:nowrap}" +
+    ".grid > div{padding-top:0.12em}" +
+    ".grid .full{grid-column:1 / span 3}" +
+    ".mt{margin-top:4px}.b{font-weight:bold}" +
+    ".rp-table{width:100%;border-collapse:collapse;margin-bottom:8px}" +
+    ".rp-table th,.rp-table td{border:1px solid #000;padding:2px 6px;font-size:14pt;text-align:center}" +
+    ".rp-table th{background:#eee}.rp-table .l{text-align:left}" +
+    ".rp-head{text-align:center;margin-bottom:8px}.rp-head h3{margin:0;font-size:20pt}" +
+    "h4{margin:12px 0 4px;font-size:16pt}.small{font-size:13pt}";
+  var fit = memo ? "var p=document.getElementById('memo');var mm=96/25.4;var max=(297-10-8-6)*mm;var hasZoom=('zoom' in document.body.style);var fitp=function(){p.style.zoom=1;p.style.transform='';p.style.width='';var h=p.scrollHeight;if(h>max){var k=max/h;if(hasZoom){p.style.zoom=k.toFixed(3);}else{p.style.transform='scale('+k.toFixed(3)+')';p.style.width=(100/k).toFixed(2)+'%';p.style.height=max+'px';}}};" : "var fitp=function(){};";
+  var html = "<!DOCTYPE html><html lang='th'><head><meta charset='utf-8'><title>" + esc(title) + "</title>" +
+    "<link href='https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap' rel='stylesheet'>" +
+    "<style>" + css + "</style></head><body>" + (memo ? "<div id='memo'>" + body + "</div>" : body) +
+    "<scr" + "ipt>" + fit + "window.onload=function(){var go=function(){fitp();setTimeout(function(){window.print();},300);};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(go,400);});}else{setTimeout(go,1000);}};</scr" + "ipt></body></html>";
+  var w = window.open("", "_blank");
+  if (!w) { alertWarn("กรุณาอนุญาตป๊อปอัปเพื่อเปิดหน้า PDF"); return; }
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+}
+function dl(v, w, center) { return "<span class='dl" + (center ? " c" : "") + "'" + (w ? " style='flex:0 0 " + w + "'" : "") + "><span class='v'>" + (v == null || v === "" ? "&#8203;" : esc(v)) + "</span></span>"; }
+function dlSign(url, w) { return "<span class='dl' style='flex:0 0 " + w + "'><span class='v'>&#8203;</span>" + (url ? "<img class='sg' src='" + esc(url) + "' referrerpolicy='no-referrer' alt=''>" : "") + "</span>"; }
+function cb(on) { return "<span class='cb" + (on ? " on" : "") + "'></span>"; }
+function sigBlock(o) {
+  var h = "<div class='sig" + (o.sign ? "" : " nosg") + "'><div class='ln'>ลงชื่อ" + dlSign(o.sign, "5.2cm") + (o.suffix ? o.suffix : "<span style='visibility:hidden'>ผู้ขออนุญาต</span>") + "</div>";
+  h += "<div class='ln shift'>(" + dl(o.name || "", "5cm", true) + ")</div>";
+  if (o.role) h += "<div class='role shift'>" + esc(o.role) + "</div>";
+  if (o.withDate) {
+    var d = o.at ? parseCE(String(o.at).split(" ")[0]) : null;
+    h += "<div class='ln shift'>" + dl(d ? d.getDate() : "", "1.3cm", true) + "/" + dl(d ? TH_MONTHS[d.getMonth()] : "", "2.8cm", true) + "/" + dl(d ? d.getFullYear() + 543 : "", "1.4cm", true) + "</div>";
+  }
+  return h + "</div>";
+}
+function printFromForm() {
+  var trip = $("input[name=rq_trip]:checked").val();
+  var sgv = padValue("rq");
+  var r = {
+    id: $("#rq_id").val(), reqNo: "", prefix: $.trim($("#rq_prefix").val()), firstName: $.trim($("#rq_first").val()), lastName: $.trim($("#rq_last").val()), position: $.trim($("#rq_position").val()),
+    destination: $.trim($("#rq_dest").val()), purpose: $.trim($("#rq_purpose").val()), teachers: $("#rq_teachers").val(), students: $("#rq_students").val(),
+    startDate: beToCe($("#rq_sdate").val()), startTime: getTime("rq_stime"), endDate: beToCe($("#rq_edate").val()), endTime: getTime("rq_etime"),
+    tripType: trip, pickupTime: trip === "pickup_later" ? getTime("rq_ptime") : "",
+    createdAt: fmtCE(new Date()), signUrl: sgv ? (sgv.file ? "data:image/png;base64," + sgv.file.data : sgv.existing) : ""
+  };
+  var old = r.id ? getReq(r.id) : null;
+  if (old) { r.reqNo = old.reqNo; r.createdAt = old.createdAt; }
+  if (!r.startDate || !r.endDate) { alertWarn("กรุณาเลือกวันที่ก่อนพิมพ์"); return; }
+  printRequestObj(r);
+}
+function printRequest(id) {
+  var r = getReq(id);
+  if (!r) return;
+  printRequestObj(r);
+}
+function printRequestObj(r) {
+  var c = APP.config || {}, sg = c.signers || {};
+  var school = c.schoolName || "";
+  var x = rng(r);
+  var vehs = APP.vehicles.filter(function (v) { return activeIn(v, x.s, x.e) || v.id === r.vehicleId; });
+  var drvs = APP.drivers.filter(function (d) { return activeIn(d, x.s, x.e) || d.id === r.driverId; });
+  var total = (+r.teachers || 0) + (+r.students || 0);
+  var created = String(r.createdAt || "").split(" ")[0];
+  var b = "<div class='memo-top'>" + (c.garudaUrl ? "<img class='garuda' src='" + esc(c.garudaUrl) + "' referrerpolicy='no-referrer' alt=''>" : "") + "<div class='memo-title'>บันทึกข้อความ</div></div>";
+  b += "<div class='ln'><b>ส่วนราชการ</b>" + dl(c.orgUnit || school) + "</div>";
+  b += "<div class='ln'><b>ที่</b>" + dl(r.reqNo) + "<b>วันที่</b>" + dl(thDateFull(created)) + "</div>";
+  b += "<div class='ln'><b>เรื่อง</b>" + dl("ขออนุญาตใช้รถโรงเรียน") + "</div>";
+  b += "<div class='ln mt'><b style='font-size:16pt'>เรียน</b>&nbsp;&nbsp;ผู้อำนวยการ" + esc(school) + "</div>";
+  b += "<div class='ln ind'>ข้าพเจ้า" + dl(fullName(r), "", true) + "ตำแหน่ง" + dl(r.position, "", true) + "ขออนุญาตใช้รถโรงเรียน</div>";
+  b += "<div class='ln'>ไปที่" + dl(r.destination) + "</div>";
+  b += "<div class='ln'>เพื่อ" + dl(r.purpose) + "ซึ่งมีครู จำนวน" + dl(r.teachers || "0", "1.6cm", true) + "คน</div>";
+  b += "<div class='ln'>และนักเรียน จำนวน" + dl(r.students || "0", "1.3cm", true) + "คน รวม" + dl(total, "1.3cm", true) + "คน โดยเดินทางในวันที่" + dl(thDateFull(r.startDate), "", true) + "</div>";
+  b += "<div class='ln'>เวลา" + dl(r.startTime, "2.2cm", true) + "น. และกลับวันที่" + dl(thDateFull(r.endDate), "", true) + "เวลา" + dl(r.endTime, "2.2cm", true) + "น.</div>";
+  b += "<div class='ln'>โดย " + cb(r.tripType === "one_way") + "ไปส่งเที่ยวเดียว&nbsp;&nbsp;" + cb(r.tripType === "wait_return") + "ไปส่งและรอรับกลับ&nbsp;&nbsp;" + cb(r.tripType === "pickup_later") + "ไปส่งและรับกลับเวลา" + dl(r.tripType === "pickup_later" ? r.pickupTime : "", "", true) + "น.</div>";
+  b += sigBlock({ sign: r.signUrl, name: fullName(r), suffix: "ผู้ขออนุญาต", shift: true });
+  b += "<div class='hr'></div>";
+  b += "<div class='grid'><div>" + cb(!!r.vehicleId) + "จัดให้ตามคำขอ</div>";
+  vehs.forEach(function (v, i) {
+    if (i > 0 && i % 2 === 0) b += "<div></div>";
+    b += "<div>" + cb(v.id === r.vehicleId) + esc(((v.type || "") + " " + (v.name && v.type === "รถกระบะ" ? "(" + v.name + ") " : "") + v.plate).trim()) + "</div>";
+  });
+  if (vehs.length % 2 === 1) b += "<div></div>";
+  b += "<div class='full'>เห็นสมควรแจ้งพนักงานขับรถ</div>";
+  drvs.forEach(function (d, i) {
+    if (i % 2 === 0) b += "<div></div>";
+    b += "<div>" + cb(d.id === r.driverId) + esc(fullName(d)) + "</div>";
+  });
+  if (drvs.length % 2 === 1) b += "<div></div>";
+  b += "</div>";
+  b += "<div class='ln mt'>" + cb(false) + "จัดไม่ได้ตามคำขอ เนื่องจาก" + dl("") + "</div>";
+  b += sigBlock({ sign: r.headSign, name: r.headName || sg.head || "", role: "หัวหน้างานยานพาหนะ" });
+  var dRes = r.deputyResult || "", dirRes = r.directorResult || "";
+  b += "<div class='ln mt b'>ความเห็นรองผู้อำนวยการฝ่ายบริหารทั่วไป</div>";
+  b += "<div class='ln ind'>เห็นควร&nbsp;&nbsp;" + cb(dRes === "เสนอต่อ") + "อนุญาต&nbsp;&nbsp;" + cb(dRes === "ตีกลับ") + "ไม่อนุญาต เนื่องจาก" + dl(dRes === "ตีกลับ" ? r.deputyNote : "") + "</div>";
+  b += sigBlock({ sign: r.deputySign, name: r.deputyName || sg.deputy || "", role: "รองผู้อำนวยการกลุ่มบริหารทั่วไป", at: r.deputyAt, withDate: true });
+  b += "<div class='ln mt b'>ความเห็นผู้อำนวยการโรงเรียน</div>";
+  b += "<div class='ln ind'>" + cb(dirRes === "อนุญาต") + "อนุญาต&nbsp;&nbsp;" + cb(dirRes === "ตีกลับ") + "ไม่อนุญาต เนื่องจาก" + dl(dirRes === "ตีกลับ" ? r.directorNote : "") + "</div>";
+  b += sigBlock({ sign: r.directorSign, name: r.directorName || sg.director || "", role: "ผู้อำนวยการโรงเรียนดำรงราษฎร์สงเคราะห์", at: r.directorAt, withDate: true });
+  openPrint("บันทึกข้อความขออนุญาตใช้รถ " + r.reqNo, b, "memo");
+}
+
+function saveRes(type, d, modalId) {
+  confirmBox(d.id ? "ยืนยันการแก้ไขข้อมูล?" : "ยืนยันการเพิ่มข้อมูล?", "", function () {
+    showLoading();
+    callServer("saveResource", [APP.token, type, d], function (res) { refreshAll(res); hideLoading(); modal(modalId).hide(); toastOk("บันทึกข้อมูลเรียบร้อย"); });
+  });
+}
+function delRes(type, id, name) {
+  confirmBox("ยืนยันการลบข้อมูล?", name, function () {
+    showLoading();
+    callServer("deleteResource", [APP.token, type, id], function (res) { refreshAll(res); hideLoading(); toastOk("ลบข้อมูลเรียบร้อย"); });
+  }, "warning");
+}
+function periodCols() {
+  return [
+    { title: "ห้วงเวลาในระบบ", data: null, render: function (d, t, r) { return t === "sort" || t === "type" ? toTs(r.startDate) : periodText(r); } },
+    { title: "สถานะ (วันนี้)", data: null, render: function (d, t, r) { return periodBadge(r); } }
+  ];
+}
+function editDelBtns(edit, del, id) { return "<div class='d-flex gap-1'>" + iconBtn("btn-outline-warning", edit, "fa-pen-to-square", "แก้ไข", id) + (del ? iconBtn("btn-outline-danger", del, "fa-trash", "ลบ", id) : "") + "</div>"; }
+function renderVehicles() {
+  var cols = [
+    { title: "ทะเบียนรถ", data: "plate", render: function (d, t, r) { return t === "display" ? "<span class='swatch' style='background:" + esc(r.color) + "'></span>" + esc(d) : d; } },
+    { title: "ยี่ห้อ/รุ่น", data: "name", render: txt },
+    { title: "ประเภท", data: "type", render: txt },
+    { title: "ที่นั่ง", data: "seats", className: "text-center", render: txt }
+  ].concat(periodCols()).concat([
+    { title: "หมายเหตุ", data: "note", render: txt },
+    { title: "จัดการ", data: null, orderable: false, render: function (d, t, r) { return editDelBtns("act-veh-edit", "act-veh-del", r.id); } }
+  ]);
+  makeTable("tbVehicles", APP.vehicles, cols, [[0, "asc"]]);
+}
+function openVehicle(v) {
+  $("#vehicleForm")[0].reset();
+  $("#vh_title").text(v ? "แก้ไขข้อมูลรถ" : "เพิ่มรถ");
+  $("#vh_id").val(v ? v.id : "");
+  $("#vh_plate").val(v ? v.plate : ""); $("#vh_name").val(v ? v.name : ""); $("#vh_type").val(v ? v.type : "รถตู้");
+  $("#vh_seats").val(v ? v.seats : ""); $("#vh_color").val(v && v.color ? v.color : "#3b82f6");
+  $("#vh_sdate").val(v ? ceToBe(v.startDate) : fmtBE(new Date())); $("#vh_edate").val(v ? ceToBe(v.endDate) : ""); $("#vh_note").val(v ? v.note : "");
+  modal("vehicleModal").show();
+}
+function onSaveVehicle(e) {
+  e.preventDefault();
+  var d = { id: $("#vh_id").val(), plate: $.trim($("#vh_plate").val()), name: $.trim($("#vh_name").val()), type: $("#vh_type").val(), seats: $("#vh_seats").val(), color: $("#vh_color").val(), startDate: beToCe($("#vh_sdate").val()), endDate: beToCe($("#vh_edate").val()), note: $.trim($("#vh_note").val()) };
+  if (!d.startDate) { alertWarn("กรุณาเลือกวันที่เริ่มมีในระบบ"); return; }
+  if (d.endDate && parseCE(d.endDate) < parseCE(d.startDate)) { alertWarn("วันที่สิ้นสุดต้องไม่น้อยกว่าวันที่เริ่มต้น"); return; }
+  saveRes("vehicles", d, "vehicleModal");
+}
+function renderDrivers() {
+  var cols = [
+    { title: "ชื่อ-สกุล", data: null, render: function (d, t, r) { return esc(fullName(r)); } },
+    { title: "เบอร์โทร", data: "phone", render: txt },
+    { title: "ใบขับขี่", data: "license", render: txt }
+  ].concat(periodCols()).concat([
+    { title: "หมายเหตุ", data: "note", render: txt },
+    { title: "จัดการ", data: null, orderable: false, render: function (d, t, r) { return editDelBtns("act-drv-edit", "act-drv-del", r.id); } }
+  ]);
+  makeTable("tbDrivers", APP.drivers, cols, [[0, "asc"]]);
+}
+function openDriver(d) {
+  $("#driverForm")[0].reset();
+  $("#dr_title").text(d ? "แก้ไขข้อมูลพนักงานขับรถ" : "เพิ่มพนักงานขับรถ");
+  $("#dr_id").val(d ? d.id : "");
+  $("#dr_prefix").val(d ? d.prefix : "นาย"); $("#dr_first").val(d ? d.firstName : ""); $("#dr_last").val(d ? d.lastName : "");
+  $("#dr_phone").val(d ? d.phone : ""); $("#dr_license").val(d ? d.license : "");
+  $("#dr_sdate").val(d ? ceToBe(d.startDate) : fmtBE(new Date())); $("#dr_edate").val(d ? ceToBe(d.endDate) : ""); $("#dr_note").val(d ? d.note : "");
+  modal("driverModal").show();
+}
+function onSaveDriver(e) {
+  e.preventDefault();
+  var d = { id: $("#dr_id").val(), prefix: $.trim($("#dr_prefix").val()), firstName: $.trim($("#dr_first").val()), lastName: $.trim($("#dr_last").val()), phone: $.trim($("#dr_phone").val()), license: $.trim($("#dr_license").val()), startDate: beToCe($("#dr_sdate").val()), endDate: beToCe($("#dr_edate").val()), note: $.trim($("#dr_note").val()) };
+  if (!d.startDate) { alertWarn("กรุณาเลือกวันที่เริ่มมีในระบบ"); return; }
+  if (d.endDate && parseCE(d.endDate) < parseCE(d.startDate)) { alertWarn("วันที่สิ้นสุดต้องไม่น้อยกว่าวันที่เริ่มต้น"); return; }
+  saveRes("drivers", d, "driverModal");
+}
+function renderUsers() {
+  makeTable("tbUsers", APP.users, [
+    { title: "ผู้ใช้", data: "username", render: function (d, t, r) { return t === "display" ? "<div class='d-flex align-items-center gap-2'>" + avatar(r, 32) + "<span>" + esc(d) + "</span></div>" : d; } },
+    { title: "ชื่อ-สกุล", data: null, render: function (d, t, r) { return esc(fullName(r)); } },
+    { title: "ตำแหน่ง", data: "position", render: txt },
+    { title: "เบอร์โทร", data: "phone", render: txt },
+    { title: "บทบาท", data: "role", render: function (d, t) { return t === "display" ? badge(ROLES[d] || d, "primary") : d; } },
+    { title: "สถานะ", data: "active", render: function (d, t) { return t === "display" ? (d === "true" ? badge("ใช้งาน", "success") : badge("ระงับ", "secondary")) : d; } },
+    { title: "จัดการ", data: null, orderable: false, render: function (d, t, r) { return editDelBtns("act-usr-edit", r.id !== APP.user.id ? "act-usr-del" : "", r.id); } }
+  ], [[0, "asc"]]);
+}
+function openUser(u) {
+  $("#userForm")[0].reset();
+  var opt = "";
+  Object.keys(ROLES).forEach(function (k) { opt += "<option value='" + k + "'>" + ROLES[k] + "</option>"; });
+  $("#us_role").html(opt);
+  $("#us_title").text(u ? "แก้ไขผู้ใช้" : "เพิ่มผู้ใช้");
+  $("#us_id").val(u ? u.id : "");
+  $("#us_username").val(u ? u.username : "");
+  $("#us_password").val("").prop("required", !u).attr("placeholder", u ? "เว้นว่างถ้าไม่เปลี่ยน" : "กำหนดรหัสผ่าน");
+  $("#us_prefix").val(u ? u.prefix : ""); $("#us_first").val(u ? u.firstName : ""); $("#us_last").val(u ? u.lastName : "");
+  $("#us_position").val(u ? u.position : ""); $("#us_phone").val(u ? u.phone : "");
+  $("#us_role").val(u ? u.role : "user");
+  $("#us_active").prop("checked", u ? u.active === "true" : true);
+  $("#us_role,#us_active").prop("disabled", !!(u && u.id === APP.user.id));
+  modal("userModal").show();
+}
+function onSaveUser(e) {
+  e.preventDefault();
+  var d = { id: $("#us_id").val(), username: $.trim($("#us_username").val()), password: $("#us_password").val(), prefix: $.trim($("#us_prefix").val()), firstName: $.trim($("#us_first").val()), lastName: $.trim($("#us_last").val()), position: $.trim($("#us_position").val()), phone: $.trim($("#us_phone").val()), role: $("#us_role").val(), active: $("#us_active").is(":checked") ? "true" : "false" };
+  confirmBox(d.id ? "ยืนยันการแก้ไขผู้ใช้?" : "ยืนยันการเพิ่มผู้ใช้?", d.username, function () {
+    showLoading();
+    callServer("saveUser", [APP.token, d], function (res) { refreshAll(res); hideLoading(); modal("userModal").hide(); toastOk("บันทึกข้อมูลเรียบร้อย"); });
+  });
+}
+function onDeleteUser(id) {
+  var u = getUser(id);
+  confirmBox("ยืนยันการลบผู้ใช้?", fullName(u) + " (" + u.username + ")", function () {
+    showLoading();
+    callServer("deleteUser", [APP.token, id], function (res) { refreshAll(res); hideLoading(); toastOk("ลบผู้ใช้เรียบร้อย"); });
+  }, "warning");
+}
+
+function readImage(input, cb) {
+  var f = input.files[0];
+  if (!f) { cb(null); return; }
+  if (!/^image\//.test(f.type)) { alertWarn("กรุณาเลือกไฟล์รูปภาพเท่านั้น"); input.value = ""; cb(null); return; }
+  if (f.size > 5 * 1024 * 1024) { alertWarn("ขนาดไฟล์ต้องไม่เกิน 5 MB"); input.value = ""; cb(null); return; }
+  var rd = new FileReader();
+  rd.onload = function (ev) { var s = ev.target.result; cb({ name: f.name, mimeType: f.type, data: s.split(",")[1], preview: s }); };
+  rd.readAsDataURL(f);
+}
+function fileOnly(f) { return f ? { name: f.name, mimeType: f.mimeType, data: f.data } : null; }
+function imgOrIcon(url, icon) { return url ? "<img src='" + esc(url) + "' referrerpolicy='no-referrer'>" : "<i class='fa-solid " + icon + " fa-2x text-muted'></i>"; }
+function openProfile() {
+  var u = APP.user;
+  $("#profileForm")[0].reset();
+  UPLOAD.profile = null;
+  $("#pf_preview").html(imgOrIcon(u.image, "fa-user"));
+  $("#pf_prefix").val(u.prefix); $("#pf_first").val(u.firstName); $("#pf_last").val(u.lastName);
+  $("#pf_position").val(u.position); $("#pf_phone").val(u.phone);
+  resetPad("pf", u.signatureUrl);
+  modal("profileModal").show();
+}
+function onSaveProfile(e) {
+  e.preventDefault();
+  var d = { prefix: $.trim($("#pf_prefix").val()), firstName: $.trim($("#pf_first").val()), lastName: $.trim($("#pf_last").val()), position: $.trim($("#pf_position").val()), phone: $.trim($("#pf_phone").val()), oldPassword: $("#pf_old").val(), newPassword: $("#pf_new").val() };
+  if (d.newPassword || $("#pf_new2").val()) {
+    if (!d.oldPassword) { alertWarn("กรุณากรอกรหัสผ่านเดิม"); return; }
+    if (d.newPassword !== $("#pf_new2").val()) { alertWarn("ยืนยันรหัสผ่านใหม่ไม่ตรงกัน"); return; }
+  }
+  confirmBox("ยืนยันการบันทึกข้อมูลส่วนตัว?", "", function () {
+    showLoading();
+    var sg = padValue("pf");
+    callServer("saveProfile", [APP.token, d, fileOnly(UPLOAD.profile), sg && sg.file ? sg.file : null], function (res) { refreshAll(res); hideLoading(); modal("profileModal").hide(); toastOk("บันทึกข้อมูลส่วนตัวเรียบร้อย"); });
+  });
+}
+function renderSettings() {
+  var c = APP.config;
+  UPLOAD.logo = null; UPLOAD.garuda = null;
+  $("#st_logo,#st_garuda").val(""); $("#st_logo_reset").prop("checked", false);
+  $("#st_sysname").val(c.systemName); $("#st_school").val(c.schoolName); $("#st_org").val(c.orgUnit); $("#st_hours").val(c.sessionHours || 12);
+  $("#st_tg_on").prop("checked", c.telegramEnabled === "true"); $("#st_tg_token").val(c.telegramToken || ""); $("#st_tg_staff").val(c.telegramStaffChatId || ""); $("#st_tg_driver").val(c.telegramDriverChatId || "");
+  $("#st_logo_preview").html(c.logoUrl ? imgOrIcon(c.logoUrl, "fa-image") : "<span class='login-logo' style='width:100%;height:100%;border-radius:16px'>" + logoSvg() + "</span>");
+  $("#st_garuda_preview").html(imgOrIcon(c.garudaUrl, "fa-image"));
+}
+function onSaveSettings(e) {
+  e.preventDefault();
+  var d = { systemName: $.trim($("#st_sysname").val()), schoolName: $.trim($("#st_school").val()), orgUnit: $.trim($("#st_org").val()), sessionHours: $("#st_hours").val(), telegramEnabled: $("#st_tg_on").is(":checked") ? "true" : "false", telegramToken: $.trim($("#st_tg_token").val()), telegramStaffChatId: $.trim($("#st_tg_staff").val()), telegramDriverChatId: $.trim($("#st_tg_driver").val()), logoReset: $("#st_logo_reset").is(":checked") ? "true" : "false" };
+  if (d.telegramEnabled === "true" && (!d.telegramToken || (!d.telegramStaffChatId && !d.telegramDriverChatId))) { alertWarn("กรุณากรอก Bot Token และ Chat ID อย่างน้อย 1 กลุ่ม"); return; }
+  confirmBox("ยืนยันการบันทึกการตั้งค่า?", "", function () {
+    showLoading();
+    callServer("saveConfig", [APP.token, d, fileOnly(UPLOAD.logo), fileOnly(UPLOAD.garuda)], function (res) { refreshAll(res); hideLoading(); toastOk("บันทึกการตั้งค่าเรียบร้อย"); });
+  });
+}
+
+function onTestTelegram() {
+  var d = { telegramToken: $.trim($("#st_tg_token").val()), telegramStaffChatId: $.trim($("#st_tg_staff").val()), telegramDriverChatId: $.trim($("#st_tg_driver").val()) };
+  if (!d.telegramToken || (!d.telegramStaffChatId && !d.telegramDriverChatId)) { alertWarn("กรุณากรอก Bot Token และ Chat ID อย่างน้อย 1 กลุ่ม"); return; }
+  showLoading();
+  callServer("testTelegram", [APP.token, d], function (done) { hideLoading(); toastOk("ส่งข้อความทดสอบแล้ว: " + done.join(", ")); });
+}
+
+function openCsv(type) {
+  var def = CSV_DEF[type];
+  CSV_STATE = { type: type, rows: [] };
+  $("#csv_title").text("นำเข้า/ส่งออก CSV - " + def.title);
+  var h = "";
+  def.fields.forEach(function (f) { h += "<tr><td><code>" + f.k + "</code></td><td>" + esc(f.d) + "</td><td>" + esc(f.e || "-") + "</td></tr>"; });
+  $("#csv_fields").html(h);
+  $("#csv_file").val("");
+  $("#csv_preview").html("");
+  $("#csv_confirm").addClass("d-none");
+  modal("csvModal").show();
+}
+function csvCell(v) { var s = String(v == null ? "" : v); return /[",\r\n]/.test(s) ? "\"" + s.replace(/"/g, "\"\"") + "\"" : s; }
+function toCsv(rows) { return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n"); }
+function downloadText(name, text) {
+  var blob = new Blob(["﻿" + text], { type: "text/csv;charset=utf-8;" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+}
+function downloadCsv(mode) {
+  var type = CSV_STATE.type, def = CSV_DEF[type];
+  var rows = [def.fields.map(function (f) { return f.k; })];
+  if (mode === "template") rows.push(def.fields.map(function (f) { return f.e; }));
+  else {
+    var src = type === "vehicles" ? APP.vehicles : type === "drivers" ? APP.drivers : APP.users;
+    src.forEach(function (o) { rows.push(def.fields.map(function (f) { if (f.k === "password") return ""; return f.date ? ceToBe(o[f.k]) : (o[f.k] || ""); })); });
+  }
+  downloadText(type + "_" + (mode === "template" ? "template" : "data") + ".csv", toCsv(rows));
+}
+function parseCsv(text) {
+  text = text.replace(/^﻿/, "");
+  var rows = [], row = [], f = "", q = false;
+  for (var i = 0; i < text.length; i++) {
+    var c = text.charAt(i);
+    if (q) {
+      if (c === "\"") { if (text.charAt(i + 1) === "\"") { f += "\""; i++; } else q = false; }
+      else f += c;
+    } else {
+      if (c === "\"") q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+      else if (c !== "\r") f += c;
+    }
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(function (r) { return r.some(function (x) { return String(x).trim() !== ""; }); });
+}
+function loadCsvFile() {
+  var file = $("#csv_file")[0].files[0];
+  if (!file) { alertWarn("กรุณาเลือกไฟล์ CSV"); return; }
+  showLoading();
+  var rd = new FileReader();
+  rd.onload = function (ev) {
+    hideLoading();
+    var def = CSV_DEF[CSV_STATE.type];
+    var data = parseCsv(ev.target.result);
+    if (data.length < 2) { alertWarn("ไม่พบข้อมูลในไฟล์"); return; }
+    var head = data[0].map(function (x) { return $.trim(x); });
+    var keys = def.fields.map(function (f) { return f.k; });
+    var miss = def.required.filter(function (k) { return head.indexOf(k) === -1; });
+    if (miss.length) { alertWarn("ไม่พบคอลัมน์: " + miss.join(", ")); return; }
+    var errCount = 0;
+    var rows = data.slice(1).map(function (r) {
+      var o = {};
+      def.fields.forEach(function (f) {
+        var idx = head.indexOf(f.k);
+        var v = idx > -1 ? $.trim(r[idx] || "") : "";
+        if (f.date && v) v = beToCe(v) || ("!" + v);
+        if (f.phone && /^\d{9}$/.test(v)) v = "0" + v;
+        if (f.k === "active") v = String(v).toLowerCase() === "false" ? "false" : "true";
+        o[f.k] = v;
+      });
+      var errs = [];
+      def.required.forEach(function (k) { if (!o[k]) errs.push("ไม่มี " + k); });
+      def.fields.forEach(function (f) { if (f.date && String(o[f.k]).charAt(0) === "!") errs.push("วันที่ " + f.k + " ไม่ถูกต้อง"); });
+      if (o.startDate && o.endDate && String(o.endDate).charAt(0) !== "!" && parseCE(o.endDate) < parseCE(o.startDate)) errs.push("วันที่สิ้นสุดน้อยกว่าวันที่เริ่มต้น");
+      if (CSV_STATE.type === "users" && o.role && !ROLES[o.role]) errs.push("บทบาทไม่ถูกต้อง");
+      o._err = errs.join(", ");
+      if (o._err) errCount++;
+      return o;
+    });
+    CSV_STATE.rows = rows;
+    var h = "<div class='d-flex justify-content-between align-items-center mb-2'><div class='fw-semibold'>ตัวอย่างข้อมูลที่จะนำเข้า " + rows.length + " รายการ</div>" + (errCount ? badge("พบข้อผิดพลาด " + errCount + " รายการ", "danger") : badge("ข้อมูลถูกต้อง", "success")) + "</div>";
+    h += "<div class='table-responsive' style='max-height:320px'><table class='table table-sm table-bordered align-middle nowrap'><thead class='table-light'><tr><th>#</th>";
+    keys.forEach(function (k) { h += "<th>" + k + "</th>"; });
+    h += "<th>ตรวจสอบ</th></tr></thead><tbody>";
+    rows.forEach(function (o, i) {
+      h += "<tr" + (o._err ? " class='table-danger'" : "") + "><td>" + (i + 1) + "</td>";
+      def.fields.forEach(function (f) {
+        var v = f.date && o[f.k] && String(o[f.k]).charAt(0) !== "!" ? ceToBe(o[f.k]) : o[f.k];
+        if (f.k === "password" && v) v = "••••";
+        h += "<td>" + esc(v) + "</td>";
+      });
+      h += "<td>" + (o._err ? "<span class='text-danger'>" + esc(o._err) + "</span>" : "<i class='fa-solid fa-check text-success'></i>") + "</td></tr>";
+    });
+    $("#csv_preview").html(h + "</tbody></table></div>");
+    $("#csv_confirm").toggleClass("d-none", errCount > 0);
+  };
+  rd.onerror = function () { hideLoading(); alertError("ไม่สามารถอ่านไฟล์ได้"); };
+  rd.readAsText(file, "UTF-8");
+}
+function confirmCsvImport() {
+  var rows = CSV_STATE.rows.map(function (o) { var c = {}; for (var k in o) { if (k !== "_err") c[k] = o[k]; } return c; });
+  if (!rows.length) { alertWarn("ไม่มีข้อมูลสำหรับนำเข้า"); return; }
+  confirmBox("ยืนยันการนำเข้าข้อมูล " + rows.length + " รายการ?", "ข้อมูลที่มีรหัส id ตรงกันจะถูกแก้ไข", function () {
+    showLoading();
+    callServer("importData", [APP.token, CSV_STATE.type, rows], function (res) {
+      refreshAll(res.app);
+      hideLoading();
+      modal("csvModal").hide();
+      toastOk("นำเข้าเรียบร้อย เพิ่ม " + res.added + " / แก้ไข " + res.updated + " รายการ");
+    });
+  });
+}
+</script>
+</body>
+</html>
