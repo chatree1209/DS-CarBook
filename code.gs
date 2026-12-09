@@ -27,6 +27,14 @@ var CONFIG_DEFAULTS = {
   telegramDriverChatId: ""
 };
 var SIGN_FIELDS = ["signUrl", "headSign", "deputySign", "directorSign"];
+var PERMS = ["vehicles", "drivers"];
+function cleanPerms_(v) {
+  var list = String(v || "").split(",").map(function (x) { return x.trim(); }).filter(function (x) { return PERMS.indexOf(x) > -1; });
+  return list.filter(function (x, i) { return list.indexOf(x) === i; }).join(",");
+}
+function canManage_(u, type) {
+  return u.role === "admin" || String(u.perms || "").split(",").indexOf(type) > -1;
+}
 
 function doGet(e) {
   var title = "ระบบขออนุญาตใช้รถโรงเรียน";
@@ -413,7 +421,7 @@ function cancelRequest(token, id) {
   });
 }
 
-function staffAssign(token, id, p) {
+function staffAssign(token, id, p, sign) {
   return api_(token, ["staff", "head", "admin"], function (u) {
     return withLock_(function () {
       var list = readAll_(SH.REQUESTS);
@@ -421,7 +429,17 @@ function staffAssign(token, id, p) {
       if (!r) throw new Error("ไม่พบคำขอ");
       var editing = r.status === "pending_head";
       if (!editing && r.status !== "pending_staff") throw new Error("คำขอนี้ผ่านขั้นตอนหัวหน้างานยานพาหนะแล้ว ไม่สามารถแก้ไขการจัดรถได้");
-      if (!editing && u.role === "head") throw new Error("คำขอนี้ยังรอเจ้าหน้าที่จัดรถ");
+      var headDirect = !editing && u.role === "head";
+      var me = null, oldSigns = [];
+      if (headDirect) {
+        me = findBy_(readAll_(SH.USERS), "id", u.id);
+        if (sign && sign.data) {
+          if (me.signatureUrl) oldSigns.push(me.signatureUrl);
+          me.signatureUrl = uploadImage_(sign, "", "sign");
+          update_(SH.USERS, me);
+        }
+        if (!me.signatureUrl) throw new Error("กรุณาลงลายมือชื่อหัวหน้างานยานพาหนะ");
+      }
       var oldV = r.vehicleId, oldD = r.driverId;
       if (!p.vehicleId || !p.driverId) throw new Error("กรุณาเลือกรถและพนักงานขับรถ");
       assertFree_("vehicleId", p.vehicleId, r, list, findBy_(readAll_(SH.VEHICLES), "id", p.vehicleId), "รถ");
@@ -443,12 +461,21 @@ function staffAssign(token, id, p) {
         hist_(r, u, "แก้ไขการจัดรถ/พนักงานขับรถ", (chg + (note ? " " + note : "")).trim());
       } else {
         var wasRevise = !!r.reviseNote;
-        stage_(r, "staff", u, wasRevise ? "จัดรถใหม่ตามที่ส่งกลับ และเสนอหัวหน้างาน" : "จัดรถ/พนักงานขับรถ และเสนอหัวหน้างาน", note);
+        if (headDirect) {
+          stage_(r, "staff", u, (wasRevise ? "หัวหน้างานจัดรถใหม่ตามที่ส่งกลับ" : "หัวหน้างานจัดรถ/พนักงานขับรถ"), note);
+          stage_(r, "head", u, "เสนอต่อ", note);
+          r.headSign = me.signatureUrl;
+          r.status = "pending_deputy";
+        } else {
+          stage_(r, "staff", u, wasRevise ? "จัดรถใหม่ตามที่ส่งกลับ และเสนอหัวหน้างาน" : "จัดรถ/พนักงานขับรถ และเสนอหัวหน้างาน", note);
+        }
       }
       r.reviseNote = ""; r.reviseBy = "";
       update_(SH.REQUESTS, r);
-      var out = appData_(u);
+      cleanupSigns_(oldSigns);
+      var out = appData_(me || u);
       out.telegram = notifyAssign_(r, editing);
+      out.headDirect = headDirect;
       return ok_(out);
     });
   });
@@ -497,10 +524,11 @@ function approveAction(token, id, level, action, note, sign) {
   });
 }
 
-function saveResource(token, type, d) {
-  return api_(token, ["admin"], function (u) {
+function saveResource(token, type, d, file) {
+  return api_(token, null, function (u) {
     var def = RES[type];
     if (!def) throw new Error("ประเภทข้อมูลไม่ถูกต้อง");
+    if (!canManage_(u, type)) throw new Error("คุณไม่มีสิทธิ์จัดการ" + def.label);
     return withLock_(function () {
       def.required.forEach(function (k) { if (!d[k] || !String(d[k]).trim()) throw new Error("กรุณากรอกข้อมูลให้ครบถ้วน"); });
       validRange_(d.startDate, d.endDate);
@@ -509,6 +537,8 @@ function saveResource(token, type, d) {
       if (d.id) { o = findBy_(list, "id", d.id); if (!o) throw new Error("ไม่พบข้อมูล"); }
       else o = { id: uid_(), createdAt: now_() };
       def.fields.forEach(function (k) { o[k] = String(d[k] || "").trim(); });
+      if (file && file.data) o.image = uploadImage_(file, o.image || "");
+      else if (d.removeImage === "true" && o.image) { deleteDriveFile_(o.image); o.image = ""; }
       o.updatedAt = now_();
       if (d.id) update_(def.sheet, o); else insert_(def.sheet, o);
       return ok_(appData_(u));
@@ -517,14 +547,16 @@ function saveResource(token, type, d) {
 }
 
 function deleteResource(token, type, id) {
-  return api_(token, ["admin"], function (u) {
+  return api_(token, null, function (u) {
     var def = RES[type];
     if (!def) throw new Error("ประเภทข้อมูลไม่ถูกต้อง");
+    if (!canManage_(u, type)) throw new Error("คุณไม่มีสิทธิ์จัดการ" + def.label);
     return withLock_(function () {
       var o = findBy_(readAll_(def.sheet), "id", id);
       if (!o) throw new Error("ไม่พบข้อมูล");
       var used = readAll_(SH.REQUESTS).some(function (r) { return r[def.ref] === id; });
       if (used) throw new Error(def.label + "นี้มีประวัติการใช้งานแล้ว ไม่สามารถลบได้ กรุณากำหนดวันที่สิ้นสุดแทน");
+      if (o.image) deleteDriveFile_(o.image);
       remove_(def.sheet, o);
       return ok_(appData_(u));
     });
@@ -545,6 +577,7 @@ function saveUser(token, d) {
       o.username = uname;
       ["prefix", "firstName", "lastName", "position", "phone", "role"].forEach(function (k) { o[k] = String(d[k] || "").trim(); });
       o.active = d.active === "true" ? "true" : "false";
+      o.perms = cleanPerms_(d.perms);
       if (o.id === u.id) { o.role = "admin"; o.active = "true"; }
       if (d.password) o.passwordHash = hash_(o.id, d.password);
       o.updatedAt = now_();
@@ -617,7 +650,8 @@ function saveConfig(token, d, logoFile, garudaFile) {
 }
 
 function importData(token, type, rows) {
-  return api_(token, ["admin"], function (u) {
+  return api_(token, null, function (u) {
+    if (type === "users" ? u.role !== "admin" : !canManage_(u, type)) throw new Error("คุณไม่มีสิทธิ์นำเข้าข้อมูลนี้");
     return withLock_(function () {
       if (!rows || !rows.length) throw new Error("ไม่มีข้อมูลสำหรับนำเข้า");
       var res = type === "users" ? importUsers_(u, rows) : importRes_(type, rows);
@@ -664,6 +698,7 @@ function importUsers_(u, rows) {
     o.username = uname;
     ["prefix", "firstName", "lastName", "position", "phone"].forEach(function (k) { o[k] = String(row[k] || "").trim(); });
     o.role = row.role;
+    o.perms = cleanPerms_(row.perms);
     o.active = String(row.active).toLowerCase() === "false" ? "false" : "true";
     if (o.id === u.id) { o.role = "admin"; o.active = "true"; }
     o.updatedAt = now_();
@@ -751,7 +786,7 @@ function assignMessage_(r, edited) {
   if (r.staffNote) lines.push("💬 หมายเหตุ: " + tgEsc_(r.staffNote));
   lines.push("", "จัดโดย: " + tgEsc_(r.staffName || "-") + " เมื่อ " + tgEsc_(r.staffAt || ""));
   if (edited) { var h = r.history[r.history.length - 1]; lines.push("แก้ไขโดย: " + tgEsc_(h.by) + " เมื่อ " + tgEsc_(h.at)); }
-  lines.push("สถานะ: รอหัวหน้างานยานพาหนะพิจารณา");
+  lines.push("สถานะ: " + ({ pending_head: "รอหัวหน้างานยานพาหนะยืนยัน", pending_deputy: "รอรองผู้อำนวยการพิจารณา" }[r.status] || "-"));
   return lines.join("\n");
 }
 function requestMessage_(r, title, extra) {

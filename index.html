@@ -127,6 +127,15 @@ table.dataTable thead th{background:#eef2fa;font-weight:600;color:var(--navy);}
 .sign-existing{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;z-index:1;}
 .sign-hint{position:absolute;left:0;right:0;top:40%;text-align:center;color:#cbd5e1;z-index:1;pointer-events:none;}
 .sign-thumb{max-height:48px;max-width:160px;}
+.res-thumb{width:64px;height:44px;border-radius:8px;object-fit:cover;background:#eef2fa;color:#7f93bd;display:inline-flex;align-items:center;justify-content:center;font-size:18px;vertical-align:middle;border:1px solid var(--border);cursor:zoom-in;}
+.res-thumb.round{width:44px;height:44px;border-radius:50%;}
+.res-thumb.sm{width:34px;height:24px;font-size:12px;border-radius:5px;margin-right:6px;cursor:default;}
+.res-thumb.round.sm{width:26px;height:26px;}
+span.res-thumb{cursor:default;}
+.res-photo{width:100%;max-width:260px;aspect-ratio:4/3;border-radius:14px;border:1px dashed var(--border);background:#f8fafc;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#94a3b8;font-size:42px;}
+.res-photo.round{max-width:170px;aspect-ratio:1/1;border-radius:50%;}
+.res-photo img{width:100%;height:100%;object-fit:cover;}
+.perm-box{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:#f8fafc;}
 @media (max-width:991.98px){
   .sidebar{transform:translateX(-100%);}
   .main{margin-left:0 !important;}
@@ -453,6 +462,11 @@ table.dataTable thead th{background:#eef2fa;font-weight:600;color:var(--navy);}
             <div class="input-group mt-2 d-none" id="as_ovWrap" style="max-width:240px"><span class="input-group-text">จำนวน</span><input type="number" min="1" class="form-control" id="as_ovNights"><span class="input-group-text">คืน</span></div>
           </div>
           <div class="col-12"><label class="form-label" for="as_note">หมายเหตุ</label><textarea class="form-control" id="as_note" rows="2"></textarea></div>
+          <div class="col-12 d-none" id="as_signWrap">
+            <div class="section-title">ลายมือชื่อหัวหน้างานยานพาหนะ <span class="text-danger">*</span></div>
+            <div class="sign-slot" data-key="as"></div>
+            <div class="form-text">หัวหน้างานจัดรถเอง ระบบจะถือว่าหัวหน้างานยืนยันแล้ว และเสนอรองผู้อำนวยการทันที</div>
+          </div>
         </div>
       </div>
       <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-share me-1"></i><span id="as_ok_text">บันทึกและเสนอหัวหน้างาน</span></button></div>
@@ -490,6 +504,14 @@ table.dataTable thead th{background:#eef2fa;font-weight:600;color:var(--navy);}
       <div class="modal-header"><h5 class="modal-title" id="vh_title">ข้อมูลรถ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <input type="hidden" id="vh_id">
+        <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+          <div class="res-photo" id="vh_photo" style="max-width:200px"></div>
+          <div class="flex-grow-1" style="min-width:200px">
+            <label class="form-label" for="vh_file">รูปภาพรถ</label>
+            <input type="file" class="form-control" id="vh_file" accept="image/*">
+            <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="vh_rmimg"><label class="form-check-label" for="vh_rmimg">ลบรูปภาพเดิม</label></div>
+          </div>
+        </div>
         <div class="row g-3">
           <div class="col-md-6"><label class="form-label" for="vh_plate">ทะเบียนรถ <span class="text-danger">*</span></label><input type="text" class="form-control" id="vh_plate" required></div>
           <div class="col-md-6"><label class="form-label" for="vh_name">ยี่ห้อ/รุ่น</label><input type="text" class="form-control" id="vh_name"></div>
@@ -512,6 +534,14 @@ table.dataTable thead th{background:#eef2fa;font-weight:600;color:var(--navy);}
       <div class="modal-header"><h5 class="modal-title" id="dr_title">ข้อมูลพนักงานขับรถ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <input type="hidden" id="dr_id">
+        <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+          <div class="res-photo round" id="dr_photo" style="max-width:130px"></div>
+          <div class="flex-grow-1" style="min-width:200px">
+            <label class="form-label" for="dr_file">รูปภาพพนักงานขับรถ</label>
+            <input type="file" class="form-control" id="dr_file" accept="image/*">
+            <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="dr_rmimg"><label class="form-check-label" for="dr_rmimg">ลบรูปภาพเดิม</label></div>
+          </div>
+        </div>
         <div class="row g-3">
           <div class="col-md-3"><label class="form-label" for="dr_prefix">คำนำหน้า</label><input type="text" class="form-control" id="dr_prefix" list="prefixList"></div>
           <div class="col-md-4"><label class="form-label" for="dr_first">ชื่อ <span class="text-danger">*</span></label><input type="text" class="form-control" id="dr_first" required></div>
@@ -544,6 +574,14 @@ table.dataTable thead th{background:#eef2fa;font-weight:600;color:var(--navy);}
           <div class="col-md-6"><label class="form-label" for="us_phone">เบอร์โทร</label><input type="tel" class="form-control" id="us_phone"></div>
           <div class="col-md-8"><label class="form-label" for="us_role">บทบาท <span class="text-danger">*</span></label><select class="form-select" id="us_role" required></select></div>
           <div class="col-md-4 d-flex align-items-end"><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="us_active" checked><label class="form-check-label" for="us_active">เปิดใช้งาน</label></div></div>
+          <div class="col-12">
+            <div class="perm-box">
+              <div class="fw-semibold mb-1"><i class="fa-solid fa-key text-primary me-1"></i>สิทธิ์เพิ่มเติม</div>
+              <div class="form-check form-check-inline"><input class="form-check-input us-perm" type="checkbox" id="us_perm_vehicles" value="vehicles"><label class="form-check-label" for="us_perm_vehicles">จัดการรถ</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input us-perm" type="checkbox" id="us_perm_drivers" value="drivers"><label class="form-check-label" for="us_perm_drivers">จัดการพนักงานขับรถ</label></div>
+              <div class="form-text" id="us_perm_hint">เช่น ให้เจ้าหน้าที่งานยานพาหนะหรือหัวหน้างานเพิ่ม/แก้ไข/ลบข้อมูลรถและพนักงานขับรถได้</div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i>บันทึก</button></div>
@@ -622,7 +660,7 @@ var APP = { token: "", user: null, config: {}, vehicles: [], drivers: [], reques
 var TABLES = {};
 var CAL = { y: new Date().getFullYear(), m: new Date().getMonth(), hidden: {} };
 var CSV_STATE = { type: "", rows: [] };
-var UPLOAD = { profile: null, logo: null, garuda: null };
+var UPLOAD = { profile: null, logo: null, garuda: null, vehicle: null, driver: null };
 var REPORT = { html: "", title: "" };
 var DP = { input: null, $pop: null, y: 0, m: 0 };
 var PADS = {};
@@ -633,8 +671,8 @@ var TH_MONTHS_S = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.�
 var TH_DAYS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
 var TH_DAYS_FULL = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
 var STATUS = {
-  pending_staff: { t: "รอเจ้าหน้าที่จัดรถ", c: "warning" },
-  pending_head: { t: "รอหัวหน้างานยานพาหนะ", c: "info" },
+  pending_staff: { t: "รอจัดรถ", c: "warning" },
+  pending_head: { t: "จัดรถแล้ว · รอหัวหน้างานยืนยัน", c: "info" },
   pending_deputy: { t: "รอรองผู้อำนวยการ", c: "primary" },
   pending_director: { t: "รอผู้อำนวยการ", c: "primary" },
   approved: { t: "อนุญาต", c: "success" },
@@ -648,14 +686,14 @@ var HOME = { staff: "staff", head: "head", deputy: "deputy", director: "director
 var MENUS = [
   { id: "calendar", t: "ปฏิทินการใช้รถ", i: "fa-calendar-days", r: "*", g: "การจองรถ" },
   { id: "myreq", t: "คำขอของฉัน", i: "fa-file-lines", r: "*", g: "การจองรถ" },
-  { id: "staff", t: "จัดรถ/พนักงานขับรถ", i: "fa-car-side", r: ["staff", "admin"], g: "งานยานพาหนะ" },
+  { id: "staff", t: "จัดรถ/พนักงานขับรถ", i: "fa-car-side", r: ["staff", "head", "admin"], g: "งานยานพาหนะ" },
   { id: "vstatus", t: "สถานะรถ", i: "fa-gauge-high", r: ["staff", "head", "deputy", "admin"], g: "งานยานพาหนะ", action: true },
   { id: "head", t: "พิจารณา (หัวหน้างาน)", i: "fa-clipboard-check", r: ["head"], g: "การพิจารณา" },
   { id: "deputy", t: "พิจารณา (รอง ผอ.)", i: "fa-user-tie", r: ["deputy"], g: "การพิจารณา" },
   { id: "director", t: "พิจารณา (ผอ.)", i: "fa-stamp", r: ["director"], g: "การพิจารณา" },
   { id: "report", t: "รายงาน/สถิติ", i: "fa-chart-column", r: ["staff", "head", "deputy", "director", "admin"], g: "รายงาน" },
-  { id: "vehicles", t: "จัดการรถ", i: "fa-van-shuttle", r: ["admin"], g: "ผู้ดูแลระบบ" },
-  { id: "drivers", t: "จัดการพนักงานขับรถ", i: "fa-id-card", r: ["admin"], g: "ผู้ดูแลระบบ" },
+  { id: "vehicles", t: "จัดการรถ", i: "fa-van-shuttle", r: ["admin"], perm: "vehicles", g: "จัดการข้อมูล" },
+  { id: "drivers", t: "จัดการพนักงานขับรถ", i: "fa-id-card", r: ["admin"], perm: "drivers", g: "จัดการข้อมูล" },
   { id: "users", t: "จัดการผู้ใช้งาน", i: "fa-users", r: ["admin"], g: "ผู้ดูแลระบบ" },
   { id: "settings", t: "ตั้งค่าระบบ", i: "fa-gear", r: ["admin"], g: "ผู้ดูแลระบบ" }
 ];
@@ -691,7 +729,8 @@ var CSV_DEF = {
     { k: "position", d: "ตำแหน่ง", e: "ครู" },
     { k: "phone", d: "เบอร์โทร", e: "0898765432", phone: true },
     { k: "role", d: "บทบาท: admin, user, staff, head, deputy, director (จำเป็น)", e: "user" },
-    { k: "active", d: "สถานะการใช้งาน true / false", e: "true" }] }
+    { k: "active", d: "สถานะการใช้งาน true / false", e: "true" },
+    { k: "perms", d: "สิทธิ์เพิ่มเติม: vehicles = จัดการรถ, drivers = จัดการพนักงานขับรถ (คั่นด้วย , หรือเว้นว่าง)", e: "vehicles,drivers" }] }
 };
 
 function pad(n) { n = Number(n); return (n < 10 ? "0" : "") + n; }
@@ -854,7 +893,8 @@ function applyBranding() {
   $(".school-name").text(c.schoolName || "");
   $("#brandLogo,#loginLogo").html(c.logoUrl ? "<img src='" + esc(c.logoUrl) + "' referrerpolicy='no-referrer'>" : logoSvg());
 }
-function canSee(m) { if (APP.guest || !APP.user) return m.id === "calendar"; return m.r === "*" || m.r.indexOf(APP.user.role) > -1; }
+function hasPerm(p) { return !!APP.user && (APP.user.role === "admin" || String(APP.user.perms || "").split(",").indexOf(p) > -1); }
+function canSee(m) { if (APP.guest || !APP.user) return m.id === "calendar"; if (m.perm && hasPerm(m.perm)) return true; return m.r === "*" || m.r.indexOf(APP.user.role) > -1; }
 function findMenu(id) { return MENUS.filter(function (m) { return m.id === id; })[0] || null; }
 function homePage() { if (APP.guest || !APP.user) return "calendar"; var h = HOME[APP.user.role]; return h && canSee(findMenu(h)) ? h : "calendar"; }
 function buildSidebar() {
@@ -920,9 +960,16 @@ function makeTable(id, data, columns, order) {
   return TABLES[id];
 }
 function iconBtn(cls, act, icon, title, id) { return "<button type='button' class='btn btn-sm " + cls + " " + act + "' data-id='" + id + "' title='" + title + "'><i class='fa-solid " + icon + "'></i></button>"; }
+function statusSub(r) {
+  var t = "";
+  if (r.status === "pending_staff") t = r.reviseNote ? "แก้ไขตามที่ " + (r.reviseBy || "ผู้บริหาร") + " ส่งกลับ" : "เจ้าหน้าที่หรือหัวหน้างานจัดได้";
+  else if (r.status === "pending_head") t = "จัดโดย " + (r.staffName || "-");
+  else if (r.status === "pending_deputy" && r.headName) t = "หัวหน้างาน: " + r.headName;
+  return t ? "<div class='small text-muted mt-1'>" + esc(t) + "</div>" : "";
+}
 function canAssign(r) {
   var role = APP.user ? APP.user.role : "";
-  if (r.status === "pending_staff") return role === "staff" || role === "admin";
+  if (r.status === "pending_staff") return role === "staff" || role === "head" || role === "admin";
   if (r.status === "pending_head") return role === "staff" || role === "head" || role === "admin";
   return false;
 }
@@ -946,7 +993,7 @@ function reqColumns(actions, withRequester) {
   cols.push({ title: "ครู/นักเรียน", data: null, className: "text-center", render: function (d, t, r) { return (r.teachers || 0) + " / " + (r.students || 0); } });
   cols.push({ title: "รูปแบบ", data: null, render: function (d, t, r) { return tripText(r); } });
   cols.push({ title: "รถ / พนักงานขับรถ", data: null, render: function (d, t, r) { return t === "display" ? resText(r) : ((getVeh(r.vehicleId) || {}).plate || ""); } });
-  cols.push({ title: "สถานะ", data: "status", render: function (d, t, r) { return t === "display" ? statusBadge(r) : ((STATUS[d] || {}).t || d); } });
+  cols.push({ title: "สถานะ", data: "status", render: function (d, t, r) { return t === "display" ? statusBadge(r) + statusSub(r) : ((STATUS[d] || {}).t || d); } });
   cols.push({ title: "จัดการ", data: null, orderable: false, render: function (d, t, r) { return actionBtns(r, actions); } });
   return cols;
 }
@@ -1021,7 +1068,7 @@ function openDay(ds, all) {
   vehs.forEach(function (v) {
     var bk = APP.requests.filter(function (r) { var x = rng(r); return r.vehicleId === v.id && ACTIVE_ST.indexOf(r.status) > -1 && x.s <= e && x.e >= s; });
     if (bk.length) busyCount++;
-    h += "<tr><td class='text-nowrap'><span class='swatch' style='background:" + esc(v.color) + "'></span>" + esc(vehLabel(v)) + "</td><td>" + (bk.length ? badge("มีการใช้งาน", "warning") : badge("ว่างทั้งวัน", "success")) + "</td><td>";
+    h += "<tr><td class='text-nowrap'>" + resThumb(v, false, true) + "<span class='swatch' style='background:" + esc(v.color) + "'></span>" + esc(vehLabel(v)) + "</td><td>" + (bk.length ? badge("มีการใช้งาน", "warning") : badge("ว่างทั้งวัน", "success")) + "</td><td>";
     bk.forEach(function (r) { h += "<div class='mb-1'><a role='button' class='text-decoration-none day-ev' data-id='" + r.id + "'>" + esc(rangeText(r)) + "</a> " + statusBadge(r) + "<div class='small text-muted'>" + esc(r.destination) + "</div></div>"; });
     h += (bk.length ? "" : "-") + "</td></tr>";
   });
@@ -1298,6 +1345,10 @@ function bindEvents() {
   $("#settingsForm").on("submit", onSaveSettings);
   $("#st_tg_test").on("click", onTestTelegram);
   $("#btnGuest").on("click", enterGuest);
+  $("#us_role").on("change", togglePermBox);
+  $("#vh_file").on("change", function () { readImage(this, function (f) { UPLOAD.vehicle = f; if (f) { $("#vh_photo").html("<img src='" + f.preview + "' alt=''>"); $("#vh_rmimg").prop("checked", false); } }); });
+  $("#dr_file").on("change", function () { readImage(this, function (f) { UPLOAD.driver = f; if (f) { $("#dr_photo").html("<img src='" + f.preview + "' alt=''>"); $("#dr_rmimg").prop("checked", false); } }); });
+  $(document).on("click", ".zoom-img", function () { Swal.fire({ imageUrl: $(this).data("full"), imageAlt: "", showConfirmButton: false, showCloseButton: true, width: 520 }); });
   $(document).on("click", "#guestLoginBtn, .go-login", function () { APP.guest = false; APP.user = null; closeSidebar(); showLogin(); });
   $(document).on("click", ".sign-clear", function () { clearPad($(this).data("key")); });
   $(document).on("change", ".sign-file", function () { loadPadImage($(this).data("key"), this); });
@@ -1429,7 +1480,10 @@ function openAssign(id) {
   $("#as_summary").html(summaryHtml(r));
   var editing = r.status === "pending_head";
   $("#as_title").text(editing ? "แก้ไขรถ / พนักงานขับรถ" : "จัดรถและพนักงานขับรถ");
-  $("#as_ok_text").text(editing ? "บันทึกการแก้ไข" : "บันทึกและเสนอหัวหน้างาน");
+  var headDirect = !editing && APP.user && APP.user.role === "head";
+  $("#as_ok_text").text(editing ? "บันทึกการแก้ไข" : (headDirect ? "บันทึกและเสนอรองผู้อำนวยการ" : "บันทึกและเสนอหัวหน้างาน"));
+  $("#as_signWrap").toggleClass("d-none", !headDirect);
+  if (headDirect) resetPad("as", APP.user.signatureUrl);
   $("#as_revise").toggleClass("d-none", !r.reviseNote).html(r.reviseNote ? "<i class='fa-solid fa-triangle-exclamation me-1'></i><b>ส่งกลับให้แก้ไขโดย " + esc(r.reviseBy) + ":</b> " + esc(r.reviseNote) : "");
   var pax = (+r.teachers || 0) + (+r.students || 0);
   var vo = "<option value=''>-- เลือกรถ --</option>", vl = "", vc = 0;
@@ -1438,7 +1492,7 @@ function openAssign(id) {
     if (st.code === "inactive") return;
     vc++;
     vo += "<option value='" + v.id + "'" + (st.code !== "free" ? " disabled" : "") + ">" + esc(vehLabel(v) + (v.seats ? " " + v.seats + " ที่นั่ง" : "") + (st.code === "free" ? " - ว่าง" : " - ไม่ว่าง")) + "</option>";
-    vl += availHtml("<span class='swatch' style='background:" + esc(v.color) + "'></span>" + esc(vehLabel(v)) + (v.seats && +v.seats < pax ? " <small class='text-danger'>(ที่นั่งไม่พอ)</small>" : ""), st);
+    vl += availHtml(resThumb(v, false, true) + "<span class='swatch' style='background:" + esc(v.color) + "'></span>" + esc(vehLabel(v)) + (v.seats && +v.seats < pax ? " <small class='text-danger'>(ที่นั่งไม่พอ)</small>" : ""), st);
   });
   var dopt = "<option value=''>-- เลือกพนักงานขับรถ --</option>", dl = "", dc = 0;
   APP.drivers.forEach(function (d) {
@@ -1446,7 +1500,7 @@ function openAssign(id) {
     if (st.code === "inactive") return;
     dc++;
     dopt += "<option value='" + d.id + "'" + (st.code !== "free" ? " disabled" : "") + ">" + esc(fullName(d) + (st.code === "free" ? " - ว่าง" : " - ไม่ว่าง")) + "</option>";
-    dl += availHtml(esc(fullName(d)), st);
+    dl += availHtml(resThumb(d, true, true) + esc(fullName(d)), st);
   });
   $("#as_vehicle").html(vo); $("#as_driver").html(dopt);
   $("#as_vehList").html(vc ? vl : "<div class='text-muted small'>ไม่มีรถในระบบช่วงเวลานี้</div>");
@@ -1475,9 +1529,12 @@ function onSaveAssign(e) {
   if (p.outProvince === "true" && !(+p.outProvinceDays >= 1)) { alertWarn("กรุณาระบุจำนวนวันที่ไปต่างจังหวัด"); return; }
   if (p.overnight === "true" && !(+p.overnightNights >= 1)) { alertWarn("กรุณาระบุจำนวนคืนที่ค้างคืน"); return; }
   var editing = (getReq($("#as_id").val()) || {}).status === "pending_head";
-  confirmBox(editing ? "ยืนยันการแก้ไขรถ / พนักงานขับรถ?" : "ยืนยันการจัดรถและเสนอหัวหน้างาน?", vehLabel(getVeh(p.vehicleId)) + " / " + fullName(getDrv(p.driverId)), function () {
+  var headDirect = !editing && APP.user && APP.user.role === "head";
+  var sg = null;
+  if (headDirect) { sg = padValue("as"); if (!sg) { alertWarn("กรุณาลงลายมือชื่อหัวหน้างานยานพาหนะ (วาดหรืออัปโหลดรูป)"); return; } }
+  confirmBox(editing ? "ยืนยันการแก้ไขรถ / พนักงานขับรถ?" : (headDirect ? "ยืนยันการจัดรถและเสนอรองผู้อำนวยการ?" : "ยืนยันการจัดรถและเสนอหัวหน้างาน?"), vehLabel(getVeh(p.vehicleId)) + " / " + fullName(getDrv(p.driverId)), function () {
     showLoading();
-    callServer("staffAssign", [APP.token, $("#as_id").val(), p], function (res) {
+    callServer("staffAssign", [APP.token, $("#as_id").val(), p, sg && sg.file ? sg.file : null], function (res) {
       refreshAll(res); hideLoading(); modal("assignModal").hide();
       var tg = res.telegram || {};
       if (tg.error) alertWarn("บันทึกเรียบร้อย แต่ส่งแจ้งเตือน Telegram ไม่สำเร็จ: " + tg.error);
@@ -1704,10 +1761,16 @@ function printRequestObj(r) {
   openPrint("บันทึกข้อความขออนุญาตใช้รถ " + r.reqNo, b, "memo");
 }
 
-function saveRes(type, d, modalId) {
+function resThumb(o, round, small) {
+  var cls = "res-thumb" + (round ? " round" : "") + (small ? " sm" : "");
+  if (o && o.image) return "<img class='" + cls + (small ? "" : " zoom-img") + "' src='" + esc(o.image) + "' data-full='" + esc(o.image) + "' referrerpolicy='no-referrer' alt=''>";
+  return "<span class='" + cls + "'><i class='fa-solid " + (round ? "fa-user" : "fa-van-shuttle") + "'></i></span>";
+}
+function photoBox(url, round) { return url ? "<img src='" + esc(url) + "' referrerpolicy='no-referrer' alt=''>" : "<i class='fa-solid " + (round ? "fa-user" : "fa-van-shuttle") + "'></i>"; }
+function saveRes(type, d, modalId, file) {
   confirmBox(d.id ? "ยืนยันการแก้ไขข้อมูล?" : "ยืนยันการเพิ่มข้อมูล?", "", function () {
     showLoading();
-    callServer("saveResource", [APP.token, type, d], function (res) { refreshAll(res); hideLoading(); modal(modalId).hide(); toastOk("บันทึกข้อมูลเรียบร้อย"); });
+    callServer("saveResource", [APP.token, type, d, file || null], function (res) { refreshAll(res); hideLoading(); modal(modalId).hide(); toastOk("บันทึกข้อมูลเรียบร้อย"); });
   });
 }
 function delRes(type, id, name) {
@@ -1725,6 +1788,7 @@ function periodCols() {
 function editDelBtns(edit, del, id) { return "<div class='d-flex gap-1'>" + iconBtn("btn-outline-warning", edit, "fa-pen-to-square", "แก้ไข", id) + (del ? iconBtn("btn-outline-danger", del, "fa-trash", "ลบ", id) : "") + "</div>"; }
 function renderVehicles() {
   var cols = [
+    { title: "รูป", data: null, orderable: false, render: function (d, t, r) { return t === "display" ? resThumb(r, false) : ""; } },
     { title: "ทะเบียนรถ", data: "plate", render: function (d, t, r) { return t === "display" ? "<span class='swatch' style='background:" + esc(r.color) + "'></span>" + esc(d) : d; } },
     { title: "ยี่ห้อ/รุ่น", data: "name", render: txt },
     { title: "ประเภท", data: "type", render: txt },
@@ -1733,7 +1797,7 @@ function renderVehicles() {
     { title: "หมายเหตุ", data: "note", render: txt },
     { title: "จัดการ", data: null, orderable: false, render: function (d, t, r) { return editDelBtns("act-veh-edit", "act-veh-del", r.id); } }
   ]);
-  makeTable("tbVehicles", APP.vehicles, cols, [[0, "asc"]]);
+  makeTable("tbVehicles", APP.vehicles, cols, [[1, "asc"]]);
 }
 function openVehicle(v) {
   $("#vehicleForm")[0].reset();
@@ -1742,17 +1806,21 @@ function openVehicle(v) {
   $("#vh_plate").val(v ? v.plate : ""); $("#vh_name").val(v ? v.name : ""); $("#vh_type").val(v ? v.type : "รถตู้");
   $("#vh_seats").val(v ? v.seats : ""); $("#vh_color").val(v && v.color ? v.color : "#3b82f6");
   $("#vh_sdate").val(v ? ceToBe(v.startDate) : fmtBE(new Date())); $("#vh_edate").val(v ? ceToBe(v.endDate) : ""); $("#vh_note").val(v ? v.note : "");
+  UPLOAD.vehicle = null;
+  $("#vh_photo").html(photoBox(v && v.image, false));
+  $("#vh_rmimg").prop("checked", false).closest(".form-check").toggleClass("d-none", !(v && v.image));
   modal("vehicleModal").show();
 }
 function onSaveVehicle(e) {
   e.preventDefault();
-  var d = { id: $("#vh_id").val(), plate: $.trim($("#vh_plate").val()), name: $.trim($("#vh_name").val()), type: $("#vh_type").val(), seats: $("#vh_seats").val(), color: $("#vh_color").val(), startDate: beToCe($("#vh_sdate").val()), endDate: beToCe($("#vh_edate").val()), note: $.trim($("#vh_note").val()) };
+  var d = { id: $("#vh_id").val(), plate: $.trim($("#vh_plate").val()), name: $.trim($("#vh_name").val()), type: $("#vh_type").val(), seats: $("#vh_seats").val(), color: $("#vh_color").val(), startDate: beToCe($("#vh_sdate").val()), endDate: beToCe($("#vh_edate").val()), note: $.trim($("#vh_note").val()), removeImage: $("#vh_rmimg").is(":checked") ? "true" : "false" };
   if (!d.startDate) { alertWarn("กรุณาเลือกวันที่เริ่มมีในระบบ"); return; }
   if (d.endDate && parseCE(d.endDate) < parseCE(d.startDate)) { alertWarn("วันที่สิ้นสุดต้องไม่น้อยกว่าวันที่เริ่มต้น"); return; }
-  saveRes("vehicles", d, "vehicleModal");
+  saveRes("vehicles", d, "vehicleModal", fileOnly(UPLOAD.vehicle));
 }
 function renderDrivers() {
   var cols = [
+    { title: "รูป", data: null, orderable: false, render: function (d, t, r) { return t === "display" ? resThumb(r, true) : ""; } },
     { title: "ชื่อ-สกุล", data: null, render: function (d, t, r) { return esc(fullName(r)); } },
     { title: "เบอร์โทร", data: "phone", render: txt },
     { title: "ใบขับขี่", data: "license", render: txt }
@@ -1760,7 +1828,7 @@ function renderDrivers() {
     { title: "หมายเหตุ", data: "note", render: txt },
     { title: "จัดการ", data: null, orderable: false, render: function (d, t, r) { return editDelBtns("act-drv-edit", "act-drv-del", r.id); } }
   ]);
-  makeTable("tbDrivers", APP.drivers, cols, [[0, "asc"]]);
+  makeTable("tbDrivers", APP.drivers, cols, [[1, "asc"]]);
 }
 function openDriver(d) {
   $("#driverForm")[0].reset();
@@ -1769,14 +1837,17 @@ function openDriver(d) {
   $("#dr_prefix").val(d ? d.prefix : "นาย"); $("#dr_first").val(d ? d.firstName : ""); $("#dr_last").val(d ? d.lastName : "");
   $("#dr_phone").val(d ? d.phone : ""); $("#dr_license").val(d ? d.license : "");
   $("#dr_sdate").val(d ? ceToBe(d.startDate) : fmtBE(new Date())); $("#dr_edate").val(d ? ceToBe(d.endDate) : ""); $("#dr_note").val(d ? d.note : "");
+  UPLOAD.driver = null;
+  $("#dr_photo").html(photoBox(d && d.image, true));
+  $("#dr_rmimg").prop("checked", false).closest(".form-check").toggleClass("d-none", !(d && d.image));
   modal("driverModal").show();
 }
 function onSaveDriver(e) {
   e.preventDefault();
-  var d = { id: $("#dr_id").val(), prefix: $.trim($("#dr_prefix").val()), firstName: $.trim($("#dr_first").val()), lastName: $.trim($("#dr_last").val()), phone: $.trim($("#dr_phone").val()), license: $.trim($("#dr_license").val()), startDate: beToCe($("#dr_sdate").val()), endDate: beToCe($("#dr_edate").val()), note: $.trim($("#dr_note").val()) };
+  var d = { id: $("#dr_id").val(), prefix: $.trim($("#dr_prefix").val()), firstName: $.trim($("#dr_first").val()), lastName: $.trim($("#dr_last").val()), phone: $.trim($("#dr_phone").val()), license: $.trim($("#dr_license").val()), startDate: beToCe($("#dr_sdate").val()), endDate: beToCe($("#dr_edate").val()), note: $.trim($("#dr_note").val()), removeImage: $("#dr_rmimg").is(":checked") ? "true" : "false" };
   if (!d.startDate) { alertWarn("กรุณาเลือกวันที่เริ่มมีในระบบ"); return; }
   if (d.endDate && parseCE(d.endDate) < parseCE(d.startDate)) { alertWarn("วันที่สิ้นสุดต้องไม่น้อยกว่าวันที่เริ่มต้น"); return; }
-  saveRes("drivers", d, "driverModal");
+  saveRes("drivers", d, "driverModal", fileOnly(UPLOAD.driver));
 }
 function renderUsers() {
   makeTable("tbUsers", APP.users, [
@@ -1784,7 +1855,11 @@ function renderUsers() {
     { title: "ชื่อ-สกุล", data: null, render: function (d, t, r) { return esc(fullName(r)); } },
     { title: "ตำแหน่ง", data: "position", render: txt },
     { title: "เบอร์โทร", data: "phone", render: txt },
-    { title: "บทบาท", data: "role", render: function (d, t) { return t === "display" ? badge(ROLES[d] || d, "primary") : d; } },
+    { title: "บทบาท / สิทธิ์", data: "role", render: function (d, t, r) {
+      if (t !== "display") return d;
+      var p = String(r.perms || "").split(",").filter(function (x) { return x; });
+      return badge(ROLES[d] || d, "primary") + p.map(function (x) { return " " + badge(x === "vehicles" ? "จัดการรถ" : "จัดการพนักงานขับรถ", "info"); }).join("");
+    } },
     { title: "สถานะ", data: "active", render: function (d, t) { return t === "display" ? (d === "true" ? badge("ใช้งาน", "success") : badge("ระงับ", "secondary")) : d; } },
     { title: "จัดการ", data: null, orderable: false, render: function (d, t, r) { return editDelBtns("act-usr-edit", r.id !== APP.user.id ? "act-usr-del" : "", r.id); } }
   ], [[0, "asc"]]);
@@ -1802,16 +1877,24 @@ function openUser(u) {
   $("#us_position").val(u ? u.position : ""); $("#us_phone").val(u ? u.phone : "");
   $("#us_role").val(u ? u.role : "user");
   $("#us_active").prop("checked", u ? u.active === "true" : true);
+  var pl = String(u && u.perms || "").split(",");
+  $(".us-perm").each(function () { this.checked = pl.indexOf(this.value) > -1; });
+  togglePermBox();
   $("#us_role,#us_active").prop("disabled", !!(u && u.id === APP.user.id));
   modal("userModal").show();
 }
 function onSaveUser(e) {
   e.preventDefault();
-  var d = { id: $("#us_id").val(), username: $.trim($("#us_username").val()), password: $("#us_password").val(), prefix: $.trim($("#us_prefix").val()), firstName: $.trim($("#us_first").val()), lastName: $.trim($("#us_last").val()), position: $.trim($("#us_position").val()), phone: $.trim($("#us_phone").val()), role: $("#us_role").val(), active: $("#us_active").is(":checked") ? "true" : "false" };
+  var d = { id: $("#us_id").val(), username: $.trim($("#us_username").val()), password: $("#us_password").val(), prefix: $.trim($("#us_prefix").val()), firstName: $.trim($("#us_first").val()), lastName: $.trim($("#us_last").val()), position: $.trim($("#us_position").val()), phone: $.trim($("#us_phone").val()), role: $("#us_role").val(), active: $("#us_active").is(":checked") ? "true" : "false", perms: $(".us-perm:checked").map(function () { return this.value; }).get().join(",") };
   confirmBox(d.id ? "ยืนยันการแก้ไขผู้ใช้?" : "ยืนยันการเพิ่มผู้ใช้?", d.username, function () {
     showLoading();
     callServer("saveUser", [APP.token, d], function (res) { refreshAll(res); hideLoading(); modal("userModal").hide(); toastOk("บันทึกข้อมูลเรียบร้อย"); });
   });
+}
+function togglePermBox() {
+  var isAdm = $("#us_role").val() === "admin";
+  $(".us-perm").prop("disabled", isAdm);
+  $("#us_perm_hint").text(isAdm ? "ผู้ดูแลระบบมีสิทธิ์ทุกอย่างอยู่แล้ว" : "เช่น ให้เจ้าหน้าที่งานยานพาหนะหรือหัวหน้างานเพิ่ม/แก้ไข/ลบข้อมูลรถและพนักงานขับรถได้");
 }
 function onDeleteUser(id) {
   var u = getUser(id);
