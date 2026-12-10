@@ -421,6 +421,32 @@ function cancelRequest(token, id) {
   });
 }
 
+function deleteRequests(token, ids) {
+  return api_(token, ["admin"], function (u) {
+    if (!ids || !ids.length) throw new Error("กรุณาเลือกคำขอที่ต้องการลบ");
+    return withLock_(function () {
+      var map = {};
+      ids.forEach(function (x) { map[String(x)] = true; });
+      var keep = [], signs = [], n = 0;
+      readAll_(SH.REQUESTS).forEach(function (r) {
+        if (map[String(r.id)]) {
+          n++;
+          SIGN_FIELDS.forEach(function (k) { if (r[k]) signs.push(r[k]); });
+        } else keep.push(r);
+      });
+      if (!n) throw new Error("ไม่พบคำขอที่ต้องการลบ อาจถูกลบไปแล้ว");
+      rewrite_(SH.REQUESTS, keep);
+      var sh = sh_(SH.REQUESTS);
+      var extra = sh.getMaxRows() - Math.max(keep.length + 1, 2);
+      if (extra > 0) sh.deleteRows(Math.max(keep.length + 1, 2) + 1, extra);
+      cleanupSigns_(signs);
+      var res = appData_(u);
+      res.deleted = n;
+      return ok_(res);
+    });
+  });
+}
+
 function staffAssign(token, id, p, sign) {
   return api_(token, ["staff", "head", "admin"], function (u) {
     return withLock_(function () {
@@ -614,6 +640,7 @@ function saveProfile(token, d, file, sign) {
         o.passwordHash = hash_(o.id, d.newPassword);
       }
       if (file && file.data) o.image = uploadImage_(file, o.image);
+      else if (d.removeImage === "true" && o.image) { deleteDriveFile_(o.image); o.image = ""; }
       var oldUrls = [];
       if (sign && sign.data) {
         if (o.signatureUrl) oldUrls.push(o.signatureUrl);

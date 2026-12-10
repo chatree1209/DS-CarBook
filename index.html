@@ -150,6 +150,71 @@ span.res-thumb{cursor:default;}
   .cal-head{font-size:12px;}
   .detail-table th{width:120px;}
 }
+.sidebar{top:12px;left:12px;bottom:12px;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(13,42,99,.25);}
+.sidebar-menu{padding:10px 0 10px 12px;}
+.menu-label{padding-right:12px;}
+.menu-link{margin-right:12px;}
+.menu-link.active{background:var(--bg);color:var(--navy);box-shadow:none;border-radius:14px 0 0 14px;margin-right:0;font-weight:600;}
+.menu-link.active i{color:var(--navy);opacity:1;}
+.main{margin-left:calc(var(--sidebar-w) + 24px);padding-right:12px;}
+body.sb-collapsed .sidebar{transform:translateX(calc(-100% - 24px));}
+body.sb-collapsed .main{margin-left:12px;}
+.topbar{top:12px;margin-top:12px;border-radius:18px;border:0;background:linear-gradient(90deg,var(--navy),#1a3f86);box-shadow:0 8px 22px rgba(13,42,99,.2);color:#fff;}
+.topbar .page-title{color:#fff;}
+.topbar #sbToggle{background:rgba(255,255,255,.14);border-color:transparent;color:#fff;}
+.topbar .user-btn{color:#fff;}
+.topbar .user-btn:hover{background:rgba(255,255,255,.12);}
+.topbar .user-btn .text-muted,.topbar .user-meta small{color:rgba(255,255,255,.72) !important;}
+.topbar #guestLoginBtn{background:#fff;border-color:#fff;color:var(--navy);}
+.content{padding:16px 0 20px;}
+.card-box{border:0;border-radius:18px;box-shadow:0 6px 20px rgba(13,42,99,.06);}
+.dash-stat{background:#fff;border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(13,42,99,.06);height:100%;}
+.dash-stat.go{cursor:pointer;transition:transform .15s;}
+.dash-stat.go:hover{transform:translateY(-2px);}
+.dash-stat .num{font-size:26px;font-weight:700;color:var(--navy);line-height:1.1;}
+.dash-stat .lbl{color:#475569;font-size:13px;}
+.dash-stat .sub{font-size:11.5px;color:#10b981;margin-top:4px;}
+.dash-stat .ic{width:58px;height:58px;border-radius:50%;background:#eef2fa;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 58px;}
+.cal-card{display:flex;flex-direction:column;}
+.cal-card .cal-grid{flex:1 1 auto;grid-template-rows:auto;grid-auto-rows:minmax(78px,1fr);}
+.cal-card .cal-cell{min-height:0;}
+.up-scroll{overflow-y:auto;min-height:0;}
+#dashMain{margin-bottom:16px;}
+body.dash-on .content{padding-bottom:12px;}
+body.dash-on.dash-guest #dashMain{margin-bottom:0;}
+.dash-compact .cal-card .cal-grid{grid-auto-rows:minmax(40px,1fr);}
+.dash-compact .cal-head{padding:5px 2px;}
+.dash-compact .dash-head{margin-bottom:6px;}
+.dash-compact .dash-stat{padding:12px 18px;}
+.dash-compact .dash-stat .ic{width:46px;height:46px;flex-basis:46px;font-size:18px;}
+.dash-compact .dash-table th{padding:6px 8px;}
+.dash-compact .dash-table td{padding:6px 8px;}
+.dash-compact .dash-table td>div,.dash-compact .dash-table td>small{display:inline;}
+.dash-compact .dash-table td>small:before{content:" · ";}
+.dash-compact #dashRecentCard{padding-top:12px;padding-bottom:10px;}
+.recent-scroll{overflow-y:auto;}
+#dashMain>div>.dash-fit{height:100%;}
+.recent-scroll thead th{position:sticky;top:0;background:#fff;z-index:1;}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;}
+.dash-head h6{margin:0;font-weight:700;color:var(--navy);font-size:16px;}
+.up-item{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid #eef2f7;cursor:pointer;border-radius:8px;}
+.up-item:hover{background:#f8fafc;}
+.up-box{width:22px;height:22px;border-radius:6px;border:1.5px solid #cbd5e1;flex:0 0 22px;display:flex;align-items:center;justify-content:center;margin-top:2px;font-size:12px;color:#fff;}
+.up-box.done{background:var(--primary);border-color:var(--primary);}
+.up-box.wait{border:1.5px dashed var(--navy);border-left:4px solid var(--navy);}
+.up-title{font-weight:600;color:#1e293b;font-size:13.5px;}
+.up-sub{font-size:12px;color:var(--muted);}
+.btn-dash-add{border:0;background:none;display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:600;padding:12px 4px 0;}
+.btn-dash-add .plus{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;}
+.dash-table th{font-weight:500;color:var(--muted);font-size:12.5px;border-bottom:1px solid #eef2f7;background:none;white-space:nowrap;}
+.dash-table td{padding:14px 8px;border-bottom:1px solid #eef2f7;font-size:13px;vertical-align:middle;}
+.dash-table tbody tr{cursor:pointer;}
+.dash-table tbody tr:hover td{background:#f8fafc;}
+@media (max-width:991.98px){
+  .sidebar{top:8px;left:8px;bottom:8px;transform:translateX(calc(-100% - 20px));}
+  .main{margin-left:0 !important;padding:0 8px;}
+  .topbar{top:8px;margin-top:8px;}
+}
 </style>
 </head>
 <body>
@@ -216,7 +281,10 @@ span.res-thumb{cursor:default;}
 
     <main class="content">
       <div class="page d-none" id="page-calendar">
-        <div class="card-box">
+        <div class="row g-3 mb-3" id="dashStats"></div>
+        <div class="row g-3" id="dashMain">
+          <div class="col-xl-9">
+            <div class="card-box dash-fit cal-card">
           <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
             <div class="d-flex align-items-center gap-2">
               <button type="button" class="btn btn-light btn-sm" id="calPrev"><i class="fa-solid fa-chevron-left"></i></button>
@@ -234,6 +302,19 @@ span.res-thumb{cursor:default;}
           </div>
           <div id="calLegend" class="d-flex flex-wrap gap-3 mb-2 small"></div>
           <div class="cal-grid" id="calGrid"></div>
+            </div>
+          </div>
+          <div class="col-xl-3">
+            <div class="card-box dash-fit d-flex flex-column">
+              <div class="dash-head"><h6 class="text-nowrap">การเดินทางที่จะถึง</h6><span class="small text-muted text-nowrap">14 วัน</span></div>
+              <div id="dashUpcoming" class="flex-grow-1 up-scroll"></div>
+              <button type="button" class="btn-dash-add btn-add-req"><span class="plus"><i class="fa-solid fa-plus"></i></span>ขอใช้รถ</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-box" id="dashRecentCard">
+          <div class="dash-head"><h6>คำขอใช้รถล่าสุด</h6><span class="small text-muted" id="dashRecentNote"></span></div>
+          <div class="table-responsive recent-scroll"><table class="table dash-table mb-0"><thead><tr><th>เลขที่</th><th>ผู้ขอใช้รถ</th><th>ไปที่</th><th>วันที่ใช้รถ</th><th>รถ / พนักงานขับรถ</th><th>สถานะ</th></tr></thead><tbody id="dashRecent"></tbody></table></div>
         </div>
       </div>
 
@@ -359,6 +440,18 @@ span.res-thumb{cursor:default;}
             <div class="text-end mt-4"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk me-1"></i>บันทึกการตั้งค่า</button></div>
           </form>
         </div>
+        <div class="card-box mt-3" style="max-width:760px">
+          <div class="section-title text-danger"><i class="fa-solid fa-broom me-1"></i>ล้างข้อมูลคำขอใช้รถ</div>
+          <p class="small text-muted mb-3">ใช้ลบคำขอที่กรอกผิด หรือลบข้อมูลทดสอบก่อนเริ่มใช้งานจริง ข้อมูลที่ลบแล้วกู้คืนไม่ได้ ระบบจะไม่ลบข้อมูลรถ พนักงานขับรถ และผู้ใช้ ถ้าลบคำขอทั้งหมด เลขที่คำขอจะเริ่มนับ 0001 ใหม่ ถ้าต้องการลบทีละรายการ ให้เปิดคำขอจากปฏิทินแล้วกดปุ่ม "ลบคำขอนี้"</p>
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4"><label class="form-label" for="cl_from">วันที่ใช้รถ ตั้งแต่</label><div class="input-group"><input type="text" class="form-control datepicker" id="cl_from" placeholder="วว/ดด/ปปปป" autocomplete="off"><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span></div></div>
+            <div class="col-md-4"><label class="form-label" for="cl_to">ถึง</label><div class="input-group"><input type="text" class="form-control datepicker" id="cl_to" placeholder="วว/ดด/ปปปป" autocomplete="off"><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span></div></div>
+            <div class="col-md-4"><label class="form-label" for="cl_status">สถานะ</label><select class="form-select" id="cl_status"><option value="all">ทุกสถานะ</option></select></div>
+            <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="cl_all"><label class="form-check-label" for="cl_all">ลบทั้งหมด (ไม่จำกัดช่วงวันที่)</label></div></div>
+            <div class="col-md-8"><div id="cl_count" class="small"></div></div>
+            <div class="col-md-4 text-end"><button type="button" class="btn btn-danger" id="cl_btn" disabled><i class="fa-solid fa-trash-can me-1"></i>ลบข้อมูลคำขอ</button></div>
+          </div>
+        </div>
       </div>
     </main>
   </div>
@@ -412,7 +505,7 @@ span.res-thumb{cursor:default;}
     <div class="modal-content">
       <div class="modal-header"><h5 class="modal-title">รายละเอียดคำขอใช้รถ</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body" id="dt_body"></div>
-      <div class="modal-footer"><button type="button" class="btn btn-outline-danger" id="dt_print"><i class="fa-solid fa-file-pdf me-1"></i>พิมพ์บันทึกข้อความ / PDF</button><button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button></div>
+      <div class="modal-footer"><button type="button" class="btn btn-danger me-auto d-none" id="dt_delete"><i class="fa-solid fa-trash-can me-1"></i>ลบคำขอนี้</button><button type="button" class="btn btn-outline-danger" id="dt_print"><i class="fa-solid fa-file-pdf me-1"></i>พิมพ์บันทึกข้อความ / PDF</button><button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button></div>
     </div>
   </div>
 </div>
@@ -596,7 +689,7 @@ span.res-thumb{cursor:default;}
       <div class="modal-body">
         <div class="d-flex gap-3 align-items-center mb-3">
           <div class="img-preview" id="pf_preview" style="border-radius:50%"></div>
-          <div class="flex-grow-1"><label class="form-label" for="pf_file">รูปโปรไฟล์</label><input type="file" class="form-control" id="pf_file" accept="image/*"></div>
+          <div class="flex-grow-1"><label class="form-label" for="pf_file">รูปโปรไฟล์</label><input type="file" class="form-control" id="pf_file" accept="image/*"><div class="form-check mt-2 d-none" id="pf_rmimg_wrap"><input class="form-check-input" type="checkbox" id="pf_rmimg"><label class="form-check-label" for="pf_rmimg">ลบรูปโปรไฟล์ปัจจุบัน</label></div></div>
         </div>
         <div class="row g-3">
           <div class="col-md-3"><label class="form-label" for="pf_prefix">คำนำหน้า</label><input type="text" class="form-control" id="pf_prefix" list="prefixList"></div>
@@ -684,7 +777,7 @@ var TRIP = { one_way: "ไปส่งเที่ยวเดียว", wait_r
 var LEVEL_FROM = { head: "pending_head", deputy: "pending_deputy", director: "pending_director" };
 var HOME = { staff: "staff", head: "head", deputy: "deputy", director: "director" };
 var MENUS = [
-  { id: "calendar", t: "ปฏิทินการใช้รถ", i: "fa-calendar-days", r: "*", g: "การจองรถ" },
+  { id: "calendar", t: "แดชบอร์ด / ปฏิทิน", i: "fa-gauge", r: "*", g: "การจองรถ" },
   { id: "myreq", t: "คำขอของฉัน", i: "fa-file-lines", r: "*", g: "การจองรถ" },
   { id: "staff", t: "จัดรถ/พนักงานขับรถ", i: "fa-car-side", r: ["staff", "head", "admin"], g: "งานยานพาหนะ" },
   { id: "vstatus", t: "สถานะรถ", i: "fa-gauge-high", r: ["staff", "head", "deputy", "admin"], g: "งานยานพาหนะ", action: true },
@@ -943,7 +1036,8 @@ function goPage(id) {
   renderPage(id);
 }
 function renderPage(id) {
-  if (id === "calendar") renderCalendar();
+  if (id !== "calendar") $("body").removeClass("dash-on");
+  if (id === "calendar") { renderCalendar(); renderDashboard(); setTimeout(fitDash, 30); }
   else if (id === "myreq") renderMyReq();
   else if (id === "staff") renderStaff();
   else if (LEVEL_FROM[id]) renderApprove(id);
@@ -982,6 +1076,7 @@ function actionBtns(r, list) {
   if (list.indexOf("edit") > -1 && own && (r.status === "pending_staff" || r.status === "returned")) h += iconBtn("btn-outline-warning", "act-edit", "fa-pen-to-square", "แก้ไข", r.id);
   if (list.indexOf("cancel") > -1 && own && r.status !== "cancelled" && (r.status !== "approved" || isAdmin())) h += iconBtn("btn-outline-danger", "act-cancel", "fa-ban", "ยกเลิก", r.id);
   if (list.indexOf("print") > -1) h += iconBtn("btn-outline-secondary", "act-print", "fa-print", "พิมพ์", r.id);
+  if (list.indexOf("delete") > -1 && isAdmin()) h += iconBtn("btn-danger", "act-req-del", "fa-trash-can", "ลบคำขอ", r.id);
   return "<div class='d-flex gap-1'>" + h + "</div>";
 }
 function reqColumns(actions, withRequester) {
@@ -998,11 +1093,11 @@ function reqColumns(actions, withRequester) {
   return cols;
 }
 function renderMyReq() {
-  makeTable("tbMyReq", APP.requests.filter(function (r) { return r.userId === APP.user.id; }), reqColumns(["view", "edit", "cancel", "print"], false), [[1, "desc"]]);
+  makeTable("tbMyReq", APP.requests.filter(function (r) { return r.userId === APP.user.id; }), reqColumns(["view", "edit", "cancel", "print", "delete"], false), [[1, "desc"]]);
 }
 function renderStaff() {
   var f = $("#staffFilter").val();
-  makeTable("tbStaff", APP.requests.filter(function (r) { return f === "all" ? r.status !== "cancelled" : (r.status === "pending_staff" || r.status === "pending_head"); }), reqColumns(["view", "assign", "cancel", "print"], true), [[2, "asc"]]);
+  makeTable("tbStaff", APP.requests.filter(function (r) { return f === "all" ? r.status !== "cancelled" : (r.status === "pending_staff" || r.status === "pending_head"); }), reqColumns(["view", "assign", "cancel", "print", "delete"], true), [[2, "asc"]]);
 }
 function renderApprove(level) {
   var titles = { head: "คำขอรอหัวหน้างานยานพาหนะพิจารณา", deputy: "คำขอรอรองผู้อำนวยการกลุ่มบริหารทั่วไปพิจารณา", director: "คำขอรอผู้อำนวยการพิจารณา" };
@@ -1046,6 +1141,64 @@ function renderCalendar() {
   }
   $("#calGrid").html(h);
 }
+function createdTs(r) { var p = String(r.createdAt || "").split(" "); return toTs(p[0], p[1] || "00:00"); }
+function dashStat(num, lbl, icon, sub, go) { return "<div class='col-6 col-xl-3'><div class='dash-stat" + (go ? " go" : "") + "'" + (go ? " data-go='" + go + "'" : "") + "><div><div class='num'>" + num + "</div><div class='lbl'>" + lbl + "</div><div class='sub'>" + sub + "</div></div><div class='ic'><i class='fa-solid " + icon + "'></i></div></div></div>"; }
+function renderDashboard() {
+  var now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), t1 = t0 + 86399999;
+  var live = APP.requests.filter(function (r) { return r.status !== "cancelled" && r.status !== "returned"; });
+  var today = live.filter(function (r) { var x = rng(r); return x.s <= t1 && x.e >= t0; });
+  var vehToday = APP.vehicles.filter(function (v) { return periodOverlap(v, t0, t1); });
+  var busy = vehToday.filter(function (v) { return today.some(function (r) { return r.vehicleId === v.id && ACTIVE_ST.indexOf(r.status) > -1; }); }).length;
+  var pending = APP.requests.filter(function (r) { return r.status.indexOf("pending") === 0; });
+  var waitStaff = pending.filter(function (r) { return r.status === "pending_staff"; }).length;
+  var m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), m1 = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59).getTime();
+  var apprMonth = APP.requests.filter(function (r) { var x = rng(r); return r.status === "approved" && x.s >= m0 && x.s <= m1; }).length;
+  var staffy = !APP.guest && APP.user && ["staff", "head", "deputy", "admin"].indexOf(APP.user.role) > -1;
+  var h = dashStat(today.length, "คำขอใช้รถวันนี้", "fa-calendar-day", "<i class='fa-solid fa-calendar me-1'></i>" + thDate(fmtCE(now)), "");
+  h += dashStat((vehToday.length - busy) + "<small class='text-muted fs-6'> / " + vehToday.length + "</small>", "รถว่างวันนี้", "fa-van-shuttle", "<i class='fa-solid fa-arrow-up me-1'></i>ใช้งานอยู่ " + busy + " คัน", staffy ? "vstatus" : "");
+  h += dashStat(pending.length, "รอการอนุญาต", "fa-hourglass-half", "<span style='color:#f59e0b'><i class='fa-solid fa-clock me-1'></i>รอจัดรถ " + waitStaff + " รายการ</span>", staffy && canSee(findMenu("staff")) ? "staff" : "");
+  h += dashStat(apprMonth, "อนุญาตเดือนนี้", "fa-circle-check", "<i class='fa-solid fa-arrow-up me-1'></i>" + TH_MONTHS[now.getMonth()] + " " + (now.getFullYear() + 543), "");
+  $("#dashStats").html(h);
+  var u7 = t0 + 15 * 86400000;
+  var up = live.filter(function (r) { var x = rng(r); return x.e >= now.getTime() && x.s <= u7; }).sort(function (a, b) { return rng(a).s - rng(b).s; }).slice(0, 12);
+  var uh = "";
+  up.forEach(function (r) {
+    var v = getVeh(r.vehicleId), ok = r.status === "approved", wait = r.status === "pending_staff";
+    uh += "<div class='up-item' data-id='" + r.id + "'><span class='up-box" + (ok ? " done" : (wait ? " wait" : "")) + "'>" + (ok ? "<i class='fa-solid fa-check'></i>" : "") + "</span><div class='flex-grow-1'><div class='up-title'>" + esc(r.destination) + "</div><div class='up-sub'>" + esc(rangeText(r)) + "</div><div class='up-sub'>" + (v ? "<span class='swatch' style='background:" + esc(v.color) + "'></span>" + esc(v.plate) + " · " : "") + statusBadge(r) + "</div></div></div>";
+  });
+  $("#dashUpcoming").html(uh || "<div class='text-center text-muted py-4'><i class='fa-regular fa-calendar-check fa-2x mb-2 d-block'></i>ไม่มีการเดินทางใน 14 วันข้างหน้า</div>");
+  $("#dashRecentCard").toggleClass("d-none", !!APP.guest);
+  if (APP.guest) return;
+  var rec = APP.requests.slice().sort(function (a, b) { return createdTs(b) - createdTs(a); }).slice(0, 6);
+  var rh = "";
+  rec.forEach(function (r) {
+    rh += "<tr data-id='" + r.id + "'><td class='text-nowrap fw-semibold'>" + esc(r.reqNo) + "</td><td class='text-nowrap'>" + esc(fullName(r)) + "</td><td><span class='trunc'>" + esc(r.destination) + "</span></td><td class='text-nowrap'>" + esc(rangeText(r)) + "</td><td class='text-nowrap'>" + resText(r) + "</td><td class='text-nowrap'>" + statusBadge(r) + "</td></tr>";
+  });
+  $("#dashRecent").html(rh || "<tr><td colspan='6' class='text-center text-muted'>ยังไม่มีคำขอ</td></tr>");
+  $("#dashRecentNote").text(rec.length ? "แสดง " + rec.length + " รายการล่าสุด" : "");
+}
+function fitDash() {
+  var page = $("#page-calendar"), cards = $("#dashMain .dash-fit"), guest = !!APP.guest, sc = $(".recent-scroll");
+  page.toggleClass("dash-compact", !guest);
+  $("body").toggleClass("dash-guest", guest);
+  if (!page.is(":visible") || window.innerWidth < 1200) { $("body").removeClass("dash-on"); cards.css("min-height", ""); $("#dashUpcoming").css("max-height", ""); sc.css("max-height", ""); return; }
+  $("body").addClass("dash-on");
+  var row = document.getElementById("dashMain");
+  var last = guest ? row : document.getElementById("dashRecentCard");
+  var setH = function (h) { cards.css("min-height", h + "px"); $("#dashUpcoming").css("max-height", Math.max(160, h - 120) + "px"); };
+  var tries = guest ? [0] : [3, 2];
+  for (var i = 0; i < tries.length; i++) {
+    if (!guest) {
+      var rowH = sc.find("tbody tr").first().outerHeight() || 34;
+      var headH = sc.find("thead").outerHeight() || 30;
+      sc.css("max-height", Math.round(headH + rowH * tries[i] + 2) + "px");
+    }
+    setH(guest ? 520 : 300);
+    var free = Math.round(window.innerHeight - 12 - last.getBoundingClientRect().bottom);
+    var base = $(row).find(".dash-fit").first().outerHeight();
+    if (free >= 0 || i === tries.length - 1) { setH(Math.max(guest ? 520 : 300, base + free)); break; }
+  }
+}
 function buildVehFilter(vehs) {
   var n = vehs.filter(function (v) { return !CAL.hidden[v.id]; }).length;
   var h = "<div class='form-check mb-1 border-bottom pb-2'><input class='form-check-input' type='checkbox' id='vf_all'" + (n === vehs.length ? " checked" : "") + "><label class='form-check-label fw-semibold' for='vf_all'>เลือกทั้งหมด</label></div>";
@@ -1069,7 +1222,7 @@ function openDay(ds, all) {
     var bk = APP.requests.filter(function (r) { var x = rng(r); return r.vehicleId === v.id && ACTIVE_ST.indexOf(r.status) > -1 && x.s <= e && x.e >= s; });
     if (bk.length) busyCount++;
     h += "<tr><td class='text-nowrap'>" + resThumb(v, false, true) + "<span class='swatch' style='background:" + esc(v.color) + "'></span>" + esc(vehLabel(v)) + "</td><td>" + (bk.length ? badge("มีการใช้งาน", "warning") : badge("ว่างทั้งวัน", "success")) + "</td><td>";
-    bk.forEach(function (r) { h += "<div class='mb-1'><a role='button' class='text-decoration-none day-ev' data-id='" + r.id + "'>" + esc(rangeText(r)) + "</a> " + statusBadge(r) + "<div class='small text-muted'>" + esc(r.destination) + "</div></div>"; });
+    bk.forEach(function (r) { h += "<div class='mb-1'><a role='button' class='text-decoration-none day-ev' data-id='" + r.id + "'>" + esc(rangeText(r)) + "</a> " + statusBadge(r) + dayDelBtn(r) + "<div class='small text-muted'>" + esc(r.destination) + "</div></div>"; });
     h += (bk.length ? "" : "-") + "</td></tr>";
   });
   if (!vehs.length) h += "<tr><td colspan='3' class='text-center text-muted'>ไม่มีรถในระบบ หรือไม่ได้เลือกรถ</td></tr>";
@@ -1077,7 +1230,7 @@ function openDay(ds, all) {
   var wait = APP.requests.filter(function (r) { var x = rng(r); return r.status === "pending_staff" && x.s <= e && x.e >= s; });
   if (wait.length) {
     h += "<div class='fw-semibold mt-2 mb-1'><i class='fa-solid fa-hourglass-half text-warning me-1'></i>คำขอที่รอจัดรถในวันนี้ (" + wait.length + ")</div><ul class='list-unstyled mb-0'>";
-    wait.forEach(function (r) { h += "<li class='mb-1'><a role='button' class='text-decoration-none day-ev' data-id='" + r.id + "'>" + esc(r.reqNo + " " + rangeText(r)) + "</a> " + statusBadge(r) + " <span class='small text-muted'>" + esc(fullName(r) + " | " + r.destination) + "</span></li>"; });
+    wait.forEach(function (r) { h += "<li class='mb-1'><a role='button' class='text-decoration-none day-ev' data-id='" + r.id + "'>" + esc(r.reqNo + " " + rangeText(r)) + "</a> " + statusBadge(r) + " <span class='small text-muted'>" + esc(fullName(r) + " | " + r.destination) + "</span>" + dayDelBtn(r) + "</li>"; });
     h += "</ul>";
   }
   $("#day_body").html(h);
@@ -1103,25 +1256,25 @@ function setTime(id, t) { var p = String(t || "08:00").split(":"); $("#" + id + 
 function buildSignPads() {
   $(".sign-slot").each(function () {
     var k = $(this).data("key");
-    var h = "<div class='sign-box' id='" + k + "_pad'><div class='sign-area'><img class='sign-existing d-none' alt='' referrerpolicy='no-referrer'><span class='sign-hint'>วาดลายเซ็นที่นี่</span><canvas width='600' height='200'></canvas></div>";
-    h += "<div class='d-flex flex-wrap gap-2 align-items-center mt-2'><label class='small mb-0' for='" + k + "_size'>ขนาดปากกา</label><select class='form-select form-select-sm w-auto sign-size' id='" + k + "_size'>";
+    var h = "<div class='sign-box' id='sg_" + k + "_pad'><div class='sign-area'><img class='sign-existing d-none' alt='' referrerpolicy='no-referrer'><span class='sign-hint'>วาดลายเซ็นที่นี่</span><canvas width='600' height='200'></canvas></div>";
+    h += "<div class='d-flex flex-wrap gap-2 align-items-center mt-2'><label class='small mb-0' for='sg_" + k + "_size'>ขนาดปากกา</label><select class='form-select form-select-sm w-auto sign-size' id='sg_" + k + "_size'>";
     [1, 1.5, 2, 2.5, 3, 4, 5].forEach(function (v) { h += "<option value='" + v + "'" + (v === 2 ? " selected" : "") + ">" + v + " pt</option>"; });
-    h += "</select><label class='small mb-0' for='" + k + "_color'>สี</label><input type='color' class='form-control form-control-color form-control-sm sign-color' id='" + k + "_color' value='#1d4ed8'>";
+    h += "</select><label class='small mb-0' for='sg_" + k + "_color'>สี</label><input type='color' class='form-control form-control-color form-control-sm sign-color' id='sg_" + k + "_color' value='#1d4ed8'>";
     h += "<button type='button' class='btn btn-sm btn-outline-secondary sign-clear' data-key='" + k + "'><i class='fa-solid fa-eraser me-1'></i>ล้าง</button>";
-    h += "<label class='btn btn-sm btn-outline-primary mb-0' for='" + k + "_file'><i class='fa-solid fa-upload me-1'></i>อัปโหลดรูปลายเซ็น</label><input type='file' class='d-none sign-file' id='" + k + "_file' data-key='" + k + "' accept='image/*'></div></div>";
+    h += "<label class='btn btn-sm btn-outline-primary mb-0' for='sg_" + k + "_file'><i class='fa-solid fa-upload me-1'></i>อัปโหลดรูปลายเซ็น</label><input type='file' class='d-none sign-file' id='sg_" + k + "_file' data-key='" + k + "' accept='image/*'></div></div>";
     $(this).replaceWith(h);
     initPad(k);
   });
 }
 function initPad(k) {
-  var cv = $("#" + k + "_pad canvas")[0];
+  var cv = $("#sg_" + k + "_pad canvas")[0];
   var pad = { cv: cv, ctx: cv.getContext("2d"), drawing: false, dirty: false, existing: "", last: null };
   PADS[k] = pad;
   var pos = function (e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
   var pen = function () {
     var r = cv.getBoundingClientRect();
-    pad.ctx.strokeStyle = pad.ctx.fillStyle = $("#" + k + "_color").val() || "#1d4ed8";
-    pad.ctx.lineWidth = (+$("#" + k + "_size").val() || 2) * 96 / 72 * (cv.width / (r.width || cv.width));
+    pad.ctx.strokeStyle = pad.ctx.fillStyle = $("#sg_" + k + "_color").val() || "#1d4ed8";
+    pad.ctx.lineWidth = (+$("#sg_" + k + "_size").val() || 2) * 96 / 72 * (cv.width / (r.width || cv.width));
     pad.ctx.lineCap = "round"; pad.ctx.lineJoin = "round";
   };
   cv.addEventListener("pointerdown", function (e) {
@@ -1147,19 +1300,19 @@ function startFresh(k) {
   var pad = PADS[k];
   pad.ctx.clearRect(0, 0, pad.cv.width, pad.cv.height);
   pad.existing = "";
-  $("#" + k + "_pad .sign-existing").addClass("d-none").attr("src", "");
-  $("#" + k + "_pad .sign-hint").addClass("d-none");
+  $("#sg_" + k + "_pad .sign-existing").addClass("d-none").attr("src", "");
+  $("#sg_" + k + "_pad .sign-hint").addClass("d-none");
 }
 function resetPad(k, url) {
   var pad = PADS[k];
   pad.ctx.clearRect(0, 0, pad.cv.width, pad.cv.height);
   pad.dirty = false; pad.drawing = false; pad.existing = url || "";
-  $("#" + k + "_file").val("");
-  $("#" + k + "_size").val("2"); $("#" + k + "_color").val("#1d4ed8");
-  if (url) { $("#" + k + "_pad .sign-existing").removeClass("d-none").attr("src", url); $("#" + k + "_pad .sign-hint").addClass("d-none"); }
-  else { $("#" + k + "_pad .sign-existing").addClass("d-none").attr("src", ""); $("#" + k + "_pad .sign-hint").removeClass("d-none"); }
+  $("#sg_" + k + "_file").val("");
+  $("#sg_" + k + "_size").val("2"); $("#sg_" + k + "_color").val("#1d4ed8");
+  if (url) { $("#sg_" + k + "_pad .sign-existing").removeClass("d-none").attr("src", url); $("#sg_" + k + "_pad .sign-hint").addClass("d-none"); }
+  else { $("#sg_" + k + "_pad .sign-existing").addClass("d-none").attr("src", ""); $("#sg_" + k + "_pad .sign-hint").removeClass("d-none"); }
 }
-function clearPad(k) { startFresh(k); PADS[k].dirty = false; $("#" + k + "_pad .sign-hint").removeClass("d-none"); $("#" + k + "_file").val(""); }
+function clearPad(k) { startFresh(k); PADS[k].dirty = false; $("#sg_" + k + "_pad .sign-hint").removeClass("d-none"); $("#sg_" + k + "_file").val(""); }
 function loadPadImage(k, input) {
   var f = input.files[0];
   if (!f) return;
@@ -1272,7 +1425,7 @@ function bindEvents() {
   $("#day_prev,#day_next").on("click", function () { var d = parseCE(DAYSTATE.ds) || new Date(); d.setDate(d.getDate() + (this.id === "day_prev" ? -1 : 1)); openDay(fmtCE(d), DAYSTATE.all); });
   $("#day_today").on("click", function () { openDay(fmtCE(new Date()), DAYSTATE.all); });
   $("#day_date").on("change", function () { var v = beToCe($(this).val()); if (v && v !== DAYSTATE.ds) openDay(v, DAYSTATE.all); });
-  $(window).on("resize", function () { if (!isMobile()) $("body").removeClass("sb-open"); clearTimeout(window._rt); window._rt = setTimeout(adjustTables, 200); });
+  $(window).on("resize", function () { if (!isMobile()) $("body").removeClass("sb-open"); clearTimeout(window._rt); window._rt = setTimeout(function () { adjustTables(); fitDash(); }, 200); });
   $("#btnLogout").on("click", function () {
     confirmBox("ยืนยันการออกจากระบบ?", "", function () {
       showLoading();
@@ -1302,6 +1455,11 @@ function bindEvents() {
   $(document).on("click", ".act-edit", function () { openRequest(getReq($(this).data("id")), null); });
   $(document).on("click", ".act-print", function () { printRequest($(this).data("id")); });
   $(document).on("click", ".act-cancel", function () { onCancelRequest($(this).data("id")); });
+  $(document).on("click", ".act-req-del", function (e) { e.stopPropagation(); onDeleteRequest($(this).data("id")); });
+  $("#dt_delete").on("click", function () { onDeleteRequest($(this).data("id")); });
+  $("#cl_all").on("change", function () { $("#cl_from,#cl_to").prop("disabled", this.checked); updateClearCount(); });
+  $("#cl_from,#cl_to,#cl_status").on("change input", updateClearCount);
+  $("#cl_btn").on("click", onClearRequests);
   $(document).on("click", ".act-assign", function () { openAssign($(this).data("id")); });
   $(document).on("click", ".act-approve", function () { openApprove($(this).data("id")); });
   $("#dt_print").on("click", function () { printRequest($(this).data("id")); });
@@ -1345,6 +1503,8 @@ function bindEvents() {
   $("#settingsForm").on("submit", onSaveSettings);
   $("#st_tg_test").on("click", onTestTelegram);
   $("#btnGuest").on("click", enterGuest);
+  $(document).on("click", ".up-item, #dashRecent tr[data-id]", function () { openDetail($(this).data("id")); });
+  $(document).on("click", ".dash-stat.go", function () { var g = $(this).data("go"); if (g === "vstatus") openDay(fmtCE(new Date()), true); else goPage(g); });
   $("#us_role").on("change", togglePermBox);
   $("#vh_file").on("change", function () { readImage(this, function (f) { UPLOAD.vehicle = f; if (f) { $("#vh_photo").html("<img src='" + f.preview + "' alt=''>"); $("#vh_rmimg").prop("checked", false); } }); });
   $("#dr_file").on("change", function () { readImage(this, function (f) { UPLOAD.driver = f; if (f) { $("#dr_photo").html("<img src='" + f.preview + "' alt=''>"); $("#dr_rmimg").prop("checked", false); } }); });
@@ -1426,6 +1586,66 @@ function onCancelRequest(id) {
   }, "warning");
 }
 
+function dayDelBtn(r) {
+  return isAdmin() ? " <button type='button' class='btn btn-link btn-sm text-danger p-0 ms-1 act-req-del' data-id='" + r.id + "' title='ลบคำขอ' aria-label='ลบคำขอ'><i class='fa-solid fa-trash-can'></i></button>" : "";
+}
+function afterDelete(res, msg) {
+  refreshAll(res);
+  hideLoading();
+  if ($("#detailModal").hasClass("show")) modal("detailModal").hide();
+  if ($("#dayModal").hasClass("show") && DAYSTATE.ds) openDay(DAYSTATE.ds, DAYSTATE.all);
+  if (APP.page === "settings") updateClearCount();
+  toastOk(msg);
+}
+function onDeleteRequest(id) {
+  var r = getReq(id);
+  if (!r) return;
+  Swal.fire({
+    title: "ลบคำขอใช้รถนี้ถาวร?", icon: "warning",
+    html: "<div class='text-start small'><div><b>" + esc(r.reqNo) + "</b> " + statusBadge(r) + "</div><div>" + esc(fullName(r)) + "</div><div>" + esc(rangeText(r)) + "</div><div>ไปที่ " + esc(r.destination) + "</div><div class='text-danger mt-2'>ข้อมูลและลายมือชื่อของคำขอนี้จะถูกลบออกจากระบบ ไม่สามารถกู้คืนได้</div></div>",
+    showCancelButton: true, confirmButtonText: "ยืนยันลบ", cancelButtonText: "ยกเลิก", confirmButtonColor: "#dc2626", cancelButtonColor: "#94a3b8",
+    reverseButtons: true, focusConfirm: true, didOpen: function () { Swal.getConfirmButton().focus(); }
+  }).then(function (x) {
+    if (!x.isConfirmed) return;
+    showLoading();
+    callServer("deleteRequests", [APP.token, [id]], function (res) { afterDelete(res, "ลบคำขอ " + r.reqNo + " เรียบร้อย"); });
+  });
+}
+function clearTargets() {
+  var st = $("#cl_status").val() || "all";
+  var all = $("#cl_all").is(":checked");
+  var f = all ? null : parseCE(beToCe($("#cl_from").val())), t = all ? null : parseCE(beToCe($("#cl_to").val()));
+  if (!all && (!f || !t)) return null;
+  var fs = f ? f.getTime() : 0, te = t ? t.getTime() + 86399999 : 0;
+  return APP.requests.filter(function (r) {
+    if (st !== "all" && r.status !== st) return false;
+    if (all) return true;
+    var x = rng(r);
+    return x.s <= te && x.e >= fs;
+  });
+}
+function updateClearCount() {
+  var list = clearTargets();
+  if (!list) { $("#cl_count").html("<span class='text-muted'>เลือกช่วงวันที่ใช้รถ หรือเลือก ลบทั้งหมด</span>"); $("#cl_btn").prop("disabled", true); return; }
+  $("#cl_count").html("พบคำขอที่ตรงเงื่อนไข <b class='text-danger fs-6'>" + list.length + "</b> รายการ (จากทั้งหมด " + APP.requests.length + " รายการ)");
+  $("#cl_btn").prop("disabled", !list.length);
+}
+function onClearRequests() {
+  var list = clearTargets();
+  if (!list || !list.length) { alertWarn("ไม่พบคำขอที่ตรงเงื่อนไข"); return; }
+  var word = "ลบ";
+  Swal.fire({
+    title: "ลบคำขอใช้รถ " + list.length + " รายการ?", icon: "warning",
+    html: "<div class='small'>ข้อมูลคำขอและลายมือชื่อที่เกี่ยวข้องจะถูกลบถาวร ไม่สามารถกู้คืนได้<br>พิมพ์คำว่า <b class='text-danger'>" + word + "</b> แล้วกดยืนยัน</div>",
+    input: "text", inputAttributes: { autocomplete: "off", "aria-label": "พิมพ์คำว่า ลบ เพื่อยืนยัน" },
+    showCancelButton: true, confirmButtonText: "ยืนยันลบ", cancelButtonText: "ยกเลิก", confirmButtonColor: "#dc2626", cancelButtonColor: "#94a3b8", reverseButtons: true,
+    preConfirm: function (v) { if ($.trim(v) !== word) { Swal.showValidationMessage("กรุณาพิมพ์คำว่า " + word + " ให้ถูกต้อง"); return false; } return true; }
+  }).then(function (x) {
+    if (!x.isConfirmed) return;
+    showLoading();
+    callServer("deleteRequests", [APP.token, list.map(function (r) { return r.id; })], function (res) { afterDelete(res, "ลบคำขอ " + (res.deleted || list.length) + " รายการเรียบร้อย"); });
+  });
+}
 function detailHtml(r) {
   var v = getVeh(r.vehicleId), dr = getDrv(r.driverId);
   var rows = [
@@ -1456,7 +1676,7 @@ function detailHtml(r) {
   }
   return h;
 }
-function openDetail(id) { var r = getReq(id); if (!r) return; $("#dt_body").html(detailHtml(r)); $("#dt_print").data("id", id); modal("detailModal").show(); }
+function openDetail(id) { var r = getReq(id); if (!r) return; $("#dt_body").html(detailHtml(r)); $("#dt_print").data("id", id); $("#dt_delete").data("id", id).toggleClass("d-none", !isAdmin()); modal("detailModal").show(); }
 function summaryHtml(r) {
   return "<div class='row g-2'><div class='col-md-6'><b>" + esc(r.reqNo) + "</b> " + statusBadge(r) + "<div>" + esc(fullName(r)) + " <small class='text-muted'>" + esc(r.position) + "</small></div></div>" +
     "<div class='col-md-6'><div><i class='fa-regular fa-clock text-primary me-1'></i>" + esc(rangeText(r)) + "</div><div><i class='fa-solid fa-location-dot text-primary me-1'></i>" + esc(r.destination) + "</div></div>" +
@@ -1920,6 +2140,7 @@ function openProfile() {
   $("#profileForm")[0].reset();
   UPLOAD.profile = null;
   $("#pf_preview").html(imgOrIcon(u.image, "fa-user"));
+  $("#pf_rmimg").prop("checked", false); $("#pf_rmimg_wrap").toggleClass("d-none", !u.image);
   $("#pf_prefix").val(u.prefix); $("#pf_first").val(u.firstName); $("#pf_last").val(u.lastName);
   $("#pf_position").val(u.position); $("#pf_phone").val(u.phone);
   resetPad("pf", u.signatureUrl);
@@ -1927,7 +2148,7 @@ function openProfile() {
 }
 function onSaveProfile(e) {
   e.preventDefault();
-  var d = { prefix: $.trim($("#pf_prefix").val()), firstName: $.trim($("#pf_first").val()), lastName: $.trim($("#pf_last").val()), position: $.trim($("#pf_position").val()), phone: $.trim($("#pf_phone").val()), oldPassword: $("#pf_old").val(), newPassword: $("#pf_new").val() };
+  var d = { prefix: $.trim($("#pf_prefix").val()), firstName: $.trim($("#pf_first").val()), lastName: $.trim($("#pf_last").val()), position: $.trim($("#pf_position").val()), phone: $.trim($("#pf_phone").val()), oldPassword: $("#pf_old").val(), newPassword: $("#pf_new").val(), removeImage: $("#pf_rmimg").is(":checked") ? "true" : "false" };
   if (d.newPassword || $("#pf_new2").val()) {
     if (!d.oldPassword) { alertWarn("กรุณากรอกรหัสผ่านเดิม"); return; }
     if (d.newPassword !== $("#pf_new2").val()) { alertWarn("ยืนยันรหัสผ่านใหม่ไม่ตรงกัน"); return; }
@@ -1946,6 +2167,8 @@ function renderSettings() {
   $("#st_tg_on").prop("checked", c.telegramEnabled === "true"); $("#st_tg_token").val(c.telegramToken || ""); $("#st_tg_staff").val(c.telegramStaffChatId || ""); $("#st_tg_driver").val(c.telegramDriverChatId || "");
   $("#st_logo_preview").html(c.logoUrl ? imgOrIcon(c.logoUrl, "fa-image") : "<span class='login-logo' style='width:100%;height:100%;border-radius:16px'>" + logoSvg() + "</span>");
   $("#st_garuda_preview").html(imgOrIcon(c.garudaUrl, "fa-image"));
+  if ($("#cl_status option").length < 2) Object.keys(STATUS).forEach(function (k) { $("#cl_status").append("<option value='" + k + "'>" + esc(STATUS[k].t) + "</option>"); });
+  updateClearCount();
 }
 function onSaveSettings(e) {
   e.preventDefault();
