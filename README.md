@@ -1,10 +1,24 @@
 # DS-CarBook ระบบขออนุญาตใช้รถโรงเรียน
 
-เว็บแอปสำหรับขออนุญาตใช้รถโรงเรียน ทำงานบน Google Apps Script และใช้ Google Sheet เป็นฐานข้อมูล
+เว็บแอปสำหรับขออนุญาตใช้รถโรงเรียน หน้าเว็บอยู่บน Vercel ฝั่งเซิร์ฟเวอร์และฐานข้อมูลอยู่บน Supabase (เวอร์ชันเดิมบน Google Apps Script เก็บไว้ในโฟลเดอร์ `gas/`)
 
-## ไฟล์
-- `code.gs` โค้ดฝั่งเซิร์ฟเวอร์ (Google Apps Script)
-- `index.html` หน้าเว็บทั้งหมด (HTML, CSS, JavaScript)
+## โครงสร้าง
+- `public/index.html` หน้าเว็บที่ Vercel เผยแพร่ (สร้างจาก `gas/index.html` ด้วย `node tools/build-web.js`)
+- `supabase/functions/api/` Edge Function ชื่อ `api` ที่ทำหน้าที่แทน `code.gs`
+  - `core.js` ตรรกะระบบทั้งหมด (สร้างจาก `gas/code.gs` ด้วย `node tools/build-api.js`)
+  - `index.js` รับคำขอ อ่าน/บันทึกฐานข้อมูล อัปโหลดรูป และส่ง Telegram
+  - `cfg.js` ค่าตั้งค่าที่ส่งให้หน้าเว็บ
+- `supabase/migrations/` ตารางฐานข้อมูล (`records` เก็บข้อมูลแต่ละรายการเป็น JSON แยกตามชีตเดิม) และ bucket `uploads` สำหรับรูปภาพ
+- `gas/` โค้ดต้นฉบับแบบ Google Apps Script
+- `tools/` สคริปต์แปลงโค้ด และ `web-config.json` (URL ของ API และ publishable key)
+
+## การแก้ไขและเผยแพร่
+1. แก้ไขที่ `gas/code.gs` หรือ `gas/index.html`
+2. รัน `node tools/build-api.js` และ `node tools/build-web.js`
+3. Deploy Edge Function `api` (verify JWT ปิดอยู่ เพราะระบบตรวจสิทธิ์ด้วย session ของตัวเอง)
+4. push ขึ้น GitHub แล้ว Vercel จะเผยแพร่ `public/` ให้อัตโนมัติ
+
+ข้อมูลในฐานข้อมูลเข้าถึงได้ผ่าน Edge Function เท่านั้น ตารางเปิด RLS และไม่มีสิทธิ์ให้ anon/authenticated
 
 ## ความสามารถหลัก
 - ปฏิทินการใช้รถ กรองรถได้หลายคัน และแถบสถานะ "รออนุญาต"
@@ -18,20 +32,8 @@
 - ผู้ดูแลระบบให้สิทธิ์ "จัดการรถ" / "จัดการพนักงานขับรถ" แก่ผู้ใช้รายบุคคลได้ เช่น เจ้าหน้าที่หรือหัวหน้างาน
 - ผู้ดูแลระบบลบคำขอใช้รถได้ทีละรายการ (จากปฏิทิน / รายละเอียดคำขอ) หรือล้างข้อมูลคำขอตามช่วงวันที่และสถานะในหน้าตั้งค่าระบบ เช่น ลบข้อมูลทดสอบก่อนใช้งานจริง
 
-## วิธีติดตั้ง
-1. สร้าง Google Sheet ใหม่ แล้วเปิดเมนู **ส่วนขยาย > Apps Script**
-2. วางโค้ด `code.gs` และสร้างไฟล์ HTML ชื่อ `index` แล้ววางโค้ด `index.html`
-3. ตั้งเขตเวลาโปรเจกต์เป็น `Asia/Bangkok`
-4. รันฟังก์ชัน `initialSetup` 1 ครั้ง แล้วอนุญาตสิทธิ์
-5. **Deploy > New deployment > Web app** เลือก Execute as: Me, Who has access: Anyone
-
-ทุกครั้งที่แก้โค้ด ให้ไปที่ **Deploy > Manage deployments > แก้ไข > New version**
-
-## บัญชีทดสอบ (ข้อมูลตัวอย่างจาก initialSetup)
-- ผู้ดูแลระบบ: `admin` / `admin1234`
-- บัญชีอื่นรหัสผ่าน `1234`: `teacher`, `staff`, `head`, `deputy`, `director`
-
-ควรเปลี่ยนรหัสผ่านทุกบัญชีก่อนใช้งานจริง
+## ติดตั้งแบบ Google Apps Script (เวอร์ชันเดิม)
+ใช้ไฟล์ใน `gas/`: สร้าง Google Sheet > ส่วนขยาย > Apps Script วาง `code.gs` และไฟล์ HTML ชื่อ `index` รัน `initialSetup` แล้ว Deploy เป็น Web app
 
 ## ผู้พัฒนา
 พัฒนาโดย นายชลวิญญ์ เดชะหิรัญพัฒน์
