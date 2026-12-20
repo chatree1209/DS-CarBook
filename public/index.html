@@ -34,7 +34,9 @@ html,body{font-family:'Sarabun',sans-serif;font-size:14px;background:var(--bg);c
 .btn-guest:hover{background:var(--primary-soft);color:var(--navy);border-color:var(--primary);}
 .btn-login{border-radius:12px;padding:.65rem;background:var(--navy);border-color:var(--navy);box-shadow:0 8px 18px rgba(13,42,99,.3);}
 .btn-login:hover{background:var(--primary);border-color:var(--primary);}
-.dev-credit{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;}
+.dev-credit{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;line-height:1.55;}
+.cr-line1{font-weight:600;letter-spacing:.1px;}
+.cr-line2{font-size:.9em;opacity:.85;margin-top:1px;letter-spacing:.2px;}
 .dev-credit i{color:var(--primary-dark);}
 .login-logo{width:72px;height:72px;margin:0 auto;border-radius:20px;background:linear-gradient(135deg,#1f4fb5,#0d2a63);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;box-shadow:0 10px 22px rgba(13,42,99,.35);}
 .login-logo img,.brand-logo img{width:100%;height:100%;object-fit:cover;}
@@ -54,7 +56,9 @@ html,body{font-family:'Sarabun',sans-serif;font-size:14px;background:var(--bg);c
 .menu-link.active i{color:#fff;}
 .menu-link .badge{margin-left:auto;}
 .sidebar-close{display:none;position:absolute;top:14px;right:10px;}
-.sidebar-foot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.65);}
+.sidebar-foot{padding:12px 10px;border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;color:rgba(255,255,255,.7);text-align:center;line-height:1.55;}
+.sidebar-foot .cr-line1{color:rgba(255,255,255,.88);}
+.sidebar-foot i{color:#93c5fd;}
 .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:1040;}
 .main{margin-left:var(--sidebar-w);transition:margin .25s ease;min-height:100vh;}
 body.sb-collapsed .sidebar{transform:translateX(-100%);}
@@ -244,7 +248,7 @@ body.dash-on.dash-guest #dashMain{margin-bottom:0;}
       </form>
       <div class="login-or">หรือ</div>
       <button type="button" class="btn btn-guest w-100" id="btnGuest"><i class="fa-solid fa-calendar-plus me-1"></i> จองรถ / ดูปฏิทิน (ไม่ต้องเข้าสู่ระบบ)</button>
-      <div class="dev-credit"><i class="fa-solid fa-code me-1"></i> พัฒนาโดย นายชลวิญญ์ เดชะหิรัญพัฒน์</div>
+      <div class="dev-credit"><div class="cr-line1">Copyright &copy; 2027 ระบบขอใช้รถออนไลน์.</div><div class="cr-line2"><i class="fa-solid fa-code me-1"></i>Dev by Cholawin Dechahiranyapat.</div></div>
     </div>
   </div>
 </div>
@@ -257,7 +261,7 @@ body.dash-on.dash-guest #dashMain{margin-bottom:0;}
       <span class="brand-text"><span class="sys-name d-block"></span><small class="school-name"></small></span>
     </a>
     <nav class="sidebar-menu" id="sidebarMenu"></nav>
-    <div class="sidebar-foot"><i class="fa-solid fa-code me-1"></i>พัฒนาโดย นายชลวิญญ์ เดชะหิรัญพัฒน์</div>
+    <div class="sidebar-foot"><div class="cr-line1">Copyright &copy; 2027 ระบบขอใช้รถออนไลน์.</div><div class="cr-line2"><i class="fa-solid fa-code me-1"></i>Dev by Cholawin Dechahiranyapat.</div></div>
   </aside>
   <div class="sidebar-backdrop" id="sbBackdrop"></div>
 
