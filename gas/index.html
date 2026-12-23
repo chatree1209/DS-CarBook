@@ -2,12 +2,12 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
 <style>
-:root{--primary:#1f4fb5;--primary-dark:#143a8a;--primary-soft:#e8eefb;--navy:#0d2a63;--navy-2:#123677;--bg:#f3f6fb;--sidebar-w:255px;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;}
+:root{--primary:#ea580c;--primary-dark:#c2410c;--primary-soft:#fff7ed;--navy:#1f2933;--navy-2:#323f4b;--bg:#f7f7f8;--sidebar-w:255px;--text:#1f2933;--muted:#616e7c;--border:#e4e7eb;}
 html,body{font-family:'Sarabun',sans-serif;font-size:14px;background:var(--bg);color:var(--text);}
 .btn,.form-control,.form-select,.dropdown-menu,.table,.input-group-text,.form-label,.swal2-popup{font-size:14px;}
 .btn-primary{background:var(--primary);border-color:var(--primary);}
@@ -15,34 +15,20 @@ html,body{font-family:'Sarabun',sans-serif;font-size:14px;background:var(--bg);c
 .btn-outline-primary{color:var(--primary);border-color:var(--primary);}
 .btn-outline-primary:hover{background:var(--primary);border-color:var(--primary);color:#fff;}
 .text-primary{color:var(--primary) !important;}
-.form-control:focus,.form-select:focus{border-color:#7f9fdc;box-shadow:0 0 0 .2rem rgba(31,79,181,.15);}
+.form-control:focus,.form-select:focus{border-color:#f6a776;box-shadow:0 0 0 .2rem rgba(234,88,12,.15);}
 .form-check-input:checked{background-color:var(--primary);border-color:var(--primary);}
 .page-link{color:var(--primary);}.active>.page-link,.page-link.active{background-color:var(--primary);border-color:var(--primary);}
 #bootLoader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:5000;}
 #bootLoader span{width:38px;height:38px;border:4px solid var(--primary-soft);border-top-color:var(--primary);border-radius:50%;animation:spin 0.8s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
 #jsError{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:6000;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:10px;padding:10px 14px;}
-#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 40%),linear-gradient(140deg,#0b2457 0%,#123677 55%,#1f4fb5 100%);padding:16px;}
-.login-card{width:100%;max-width:440px;border:0;border-radius:22px;box-shadow:0 22px 50px rgba(5,18,48,.45);}
-.login-card .form-control{padding-top:.6rem;padding-bottom:.6rem;}
-.login-card .input-group-text{background:var(--primary-soft);color:var(--primary-dark);min-width:46px;justify-content:center;}
-.login-or{display:flex;align-items:center;gap:12px;color:var(--muted);margin:18px 0;}
-.login-or:before,.login-or:after{content:"";flex:1;border-top:1px solid #cbd5e1;}
-.btn-guest{border:1px solid #b9c8e6;background:#fff;color:var(--navy);border-radius:12px;padding:.6rem;}
-.btn-guest:hover{background:var(--primary-soft);color:var(--navy);border-color:var(--primary);}
-.btn-login{border-radius:12px;padding:.65rem;background:var(--navy);border-color:var(--navy);box-shadow:0 8px 18px rgba(13,42,99,.3);}
-.btn-login:hover{background:var(--primary);border-color:var(--primary);}
-.dev-credit{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;line-height:1.55;}
-.cr-line1{font-weight:600;letter-spacing:.1px;}
-.cr-line2{font-size:.9em;opacity:.85;margin-top:1px;letter-spacing:.2px;}
-.dev-credit i{color:var(--primary-dark);}
-.login-logo{width:72px;height:72px;margin:0 auto;border-radius:20px;background:linear-gradient(135deg,#1f4fb5,#0d2a63);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;box-shadow:0 10px 22px rgba(13,42,99,.35);}
+.login-logo{width:72px;height:72px;margin:0 auto;border-radius:20px;background:var(--primary-soft);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;box-shadow:0 10px 22px rgba(31,41,51,.35);}
 .login-logo img,.brand-logo img{width:100%;height:100%;object-fit:cover;}
 .login-logo svg{width:52px;height:52px;}.brand-logo svg{width:30px;height:30px;}
-.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,var(--navy) 0%,#0a2152 100%);color:#fff;box-shadow:4px 0 18px rgba(13,42,99,.18);z-index:1045;transition:transform .25s ease;display:flex;flex-direction:column;}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,var(--navy) 0%,#1f2933 100%);color:#fff;box-shadow:4px 0 18px rgba(31,41,51,.18);z-index:1045;transition:transform .25s ease;display:flex;flex-direction:column;}
 .sidebar-brand{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid rgba(255,255,255,.12);text-decoration:none;color:#fff;cursor:pointer;}
 .sidebar-brand:hover{color:#fff;}
-.brand-logo{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:linear-gradient(135deg,#2f63d6,#1f4fb5);box-shadow:0 4px 10px rgba(0,0,0,.25);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden;}
+.brand-logo{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 4px 10px rgba(0,0,0,.25);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden;}
 .brand-text{line-height:1.25;font-weight:700;font-size:14px;padding-right:28px;}
 .brand-text small{font-weight:400;color:rgba(255,255,255,.7);font-size:12px;}
 .sidebar-menu{flex:1;overflow-y:auto;padding:10px;}
@@ -50,7 +36,7 @@ html,body{font-family:'Sarabun',sans-serif;font-size:14px;background:var(--bg);c
 .menu-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#dbe4f5;text-decoration:none;margin-bottom:2px;cursor:pointer;}
 .menu-link i{width:18px;text-align:center;color:#fff;opacity:.9;}
 .menu-link:hover{background:rgba(255,255,255,.08);color:#fff;}
-.menu-link.active{background:#2453b5;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25);}
+.menu-link.active{background:#ea580c;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25);}
 .menu-link.active i{color:#fff;}
 .menu-link .badge{margin-left:auto;}
 .sidebar-close{display:none;position:absolute;top:14px;right:10px;}
@@ -61,7 +47,7 @@ html,body{font-family:'Sarabun',sans-serif;font-size:14px;background:var(--bg);c
 .main{margin-left:var(--sidebar-w);transition:margin .25s ease;min-height:100vh;}
 body.sb-collapsed .sidebar{transform:translateX(-100%);}
 body.sb-collapsed .main{margin-left:0;}
-.topbar{position:sticky;top:0;z-index:1030;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(13,42,99,.05);height:62px;display:flex;align-items:center;padding:0 16px;gap:12px;}
+.topbar{position:sticky;top:0;z-index:1030;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(31,41,51,.05);height:62px;display:flex;align-items:center;padding:0 16px;gap:12px;}
 .btn-icon{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;}
 .page-title{font-weight:700;font-size:17px;color:var(--navy);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .user-btn{background:none;border:0;display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:12px;}
@@ -71,12 +57,12 @@ body.sb-collapsed .main{margin-left:0;}
 .avatar{border-radius:50%;object-fit:cover;display:inline-block;flex:0 0 auto;}
 .avatar-txt{background:var(--primary-soft);color:var(--primary-dark);text-align:center;font-weight:700;}
 .content{padding:20px;}
-.card-box{background:#fff;border-radius:14px;border:1px solid var(--border);padding:16px;box-shadow:0 4px 14px rgba(13,42,99,.05);}
+.card-box{background:#fff;border-radius:14px;border:1px solid var(--border);padding:16px;box-shadow:0 4px 14px rgba(31,41,51,.05);}
 .section-title{font-weight:600;color:var(--primary-dark);margin:6px 0 10px;padding-bottom:6px;border-bottom:1px dashed var(--border);}
-.modal-header{background:#eef2fa;border-bottom:1px solid var(--border);}
+.modal-header{background:#fff7ed;border-bottom:1px solid var(--border);}
 .modal-title{font-weight:600;font-size:16px;color:var(--primary-dark);}
 .modal-content{border:0;border-radius:14px;}
-table.dataTable thead th{background:#eef2fa;font-weight:600;color:var(--navy);}
+table.dataTable thead th{background:#fff7ed;font-weight:600;color:var(--navy);}
 .trunc{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;}
 .swatch{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:middle;}
 .detail-table th{width:190px;background:#f8fafc;font-weight:600;}
@@ -96,10 +82,10 @@ table.dataTable thead th{background:#eef2fa;font-weight:600;color:var(--navy);}
 .cal-day{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;font-weight:600;font-size:13px;}
 .cal-ev{display:block;font-size:12px;padding:2px 6px;border-radius:6px;margin-top:3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cal-ev.pending{opacity:.7;outline:1px dashed rgba(0,0,0,.45);outline-offset:-1px;}
-.cal-ev.wait{background:#fff;color:#0d2a63;border:1.5px dashed #0d2a63;border-left:5px solid #0d2a63;border-radius:6px;font-weight:600;padding:1px 6px;}
-.swatch-wait{display:inline-block;width:20px;height:12px;border:1.5px dashed #0d2a63;border-left:5px solid #0d2a63;border-radius:4px;background:#fff;margin-right:6px;vertical-align:middle;}
+.cal-ev.wait{background:#fff;color:#1f2933;border:1.5px dashed #1f2933;border-left:5px solid #1f2933;border-radius:6px;font-weight:600;padding:1px 6px;}
+.swatch-wait{display:inline-block;width:20px;height:12px;border:1.5px dashed #1f2933;border-left:5px solid #1f2933;border-radius:4px;background:#fff;margin-right:6px;vertical-align:middle;}
 .cal-ev.wait i{margin-right:4px;}
-.cal-ev.wait:hover{background:#eef2fa;}
+.cal-ev.wait:hover{background:#fff7ed;}
 .cal-more{display:block;font-size:11px;color:var(--muted);margin-top:2px;}
 .veh-filter{min-width:260px;max-height:320px;overflow-y:auto;}
 .stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;}
@@ -131,7 +117,7 @@ table.dataTable thead th{background:#eef2fa;font-weight:600;color:var(--navy);}
 .sign-existing{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;z-index:1;}
 .sign-hint{position:absolute;left:0;right:0;top:40%;text-align:center;color:#cbd5e1;z-index:1;pointer-events:none;}
 .sign-thumb{max-height:48px;max-width:160px;}
-.res-thumb{width:64px;height:44px;border-radius:8px;object-fit:cover;background:#eef2fa;color:#7f93bd;display:inline-flex;align-items:center;justify-content:center;font-size:18px;vertical-align:middle;border:1px solid var(--border);cursor:zoom-in;}
+.res-thumb{width:64px;height:44px;border-radius:8px;object-fit:cover;background:#fff7ed;color:#c2410c;display:inline-flex;align-items:center;justify-content:center;font-size:18px;vertical-align:middle;border:1px solid var(--border);cursor:zoom-in;}
 .res-thumb.round{width:44px;height:44px;border-radius:50%;}
 .res-thumb.sm{width:34px;height:24px;font-size:12px;border-radius:5px;margin-right:6px;cursor:default;}
 .res-thumb.round.sm{width:26px;height:26px;}
@@ -154,7 +140,7 @@ span.res-thumb{cursor:default;}
   .cal-head{font-size:12px;}
   .detail-table th{width:120px;}
 }
-.sidebar{top:12px;left:12px;bottom:12px;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(13,42,99,.25);}
+.sidebar{top:12px;left:12px;bottom:12px;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(31,41,51,.25);}
 .sidebar-menu{padding:10px 0 10px 12px;}
 .menu-label{padding-right:12px;}
 .menu-link{margin-right:12px;}
@@ -163,7 +149,7 @@ span.res-thumb{cursor:default;}
 .main{margin-left:calc(var(--sidebar-w) + 24px);padding-right:12px;}
 body.sb-collapsed .sidebar{transform:translateX(calc(-100% - 24px));}
 body.sb-collapsed .main{margin-left:12px;}
-.topbar{top:12px;margin-top:12px;border-radius:18px;border:0;background:linear-gradient(90deg,var(--navy),#1a3f86);box-shadow:0 8px 22px rgba(13,42,99,.2);color:#fff;}
+.topbar{top:12px;margin-top:12px;border-radius:18px;border:0;background:linear-gradient(90deg,var(--navy),#323f4b);box-shadow:0 8px 22px rgba(31,41,51,.2);color:#fff;}
 .topbar .page-title{color:#fff;}
 .topbar #sbToggle{background:rgba(255,255,255,.14);border-color:transparent;color:#fff;}
 .topbar .user-btn{color:#fff;}
@@ -171,14 +157,14 @@ body.sb-collapsed .main{margin-left:12px;}
 .topbar .user-btn .text-muted,.topbar .user-meta small{color:rgba(255,255,255,.72) !important;}
 .topbar #guestLoginBtn{background:#fff;border-color:#fff;color:var(--navy);}
 .content{padding:16px 0 20px;}
-.card-box{border:0;border-radius:18px;box-shadow:0 6px 20px rgba(13,42,99,.06);}
-.dash-stat{background:#fff;border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(13,42,99,.06);height:100%;}
+.card-box{border:0;border-radius:18px;box-shadow:0 6px 20px rgba(31,41,51,.06);}
+.dash-stat{background:#fff;border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(31,41,51,.06);height:100%;}
 .dash-stat.go{cursor:pointer;transition:transform .15s;}
 .dash-stat.go:hover{transform:translateY(-2px);}
 .dash-stat .num{font-size:26px;font-weight:700;color:var(--navy);line-height:1.1;}
 .dash-stat .lbl{color:#475569;font-size:13px;}
 .dash-stat .sub{font-size:11.5px;color:#10b981;margin-top:4px;}
-.dash-stat .ic{width:58px;height:58px;border-radius:50%;background:#eef2fa;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 58px;}
+.dash-stat .ic{width:58px;height:58px;border-radius:50%;background:#fff7ed;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 58px;}
 .cal-card{display:flex;flex-direction:column;}
 .cal-card .cal-grid{flex:1 1 auto;grid-template-rows:auto;grid-auto-rows:minmax(78px,1fr);}
 .cal-card .cal-cell{min-height:0;}
@@ -219,36 +205,230 @@ body.dash-on.dash-guest #dashMain{margin-bottom:0;}
   .main{margin-left:0 !important;padding:0 8px;}
   .topbar{top:8px;margin-top:8px;}
 }
+.site-wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 12px;}
+#siteHome{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);font-size:16px;line-height:1.6;overflow-x:clip;}
+.site-head{background:#fff;border-bottom:1px solid var(--border);}
+.site-head .site-wrap{display:flex;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px;}
+.site-logo{width:52px;height:52px;flex:0 0 52px;border-radius:12px;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.site-logo svg{width:44px;height:44px;}
+.site-logo img{width:100%;height:100%;object-fit:contain;}
+.site-name{font-size:24px;font-weight:700;color:var(--navy);line-height:1.3;}
+.site-org{font-size:15px;color:var(--muted);line-height:1.3;}
+.site-nav{background:var(--navy);border-bottom:3px solid var(--primary);position:sticky;top:0;z-index:1020;}
+.site-nav .site-wrap{display:flex;}
+.site-nav button{border:0;background:none;color:#fff;font-weight:500;font-size:17px;padding:14px 10px;display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.site-nav button i{font-size:15px;color:#fdba74;}
+.site-nav button:hover{background:rgba(255,255,255,.1);}
+.site-nav button.active{background:var(--primary);font-weight:700;}
+.site-nav button.active i{color:#fff;}
+.site-nav button.nav-login{margin-left:auto;}
+#siteHome button:focus-visible,#siteHome a:focus-visible,#loginPage a:focus-visible{outline:3px solid rgba(234,88,12,.5);outline-offset:2px;}
+#siteHome main{flex:1;padding:48px 0;}
+.hero{background:linear-gradient(135deg,#fff7ed 0%,#fff 70%);border:1px solid var(--border);border-radius:16px;padding:48px;margin-bottom:48px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:center;}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:#212529;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:6px;margin-bottom:16px;}
+.hero-tag i{color:#ffc107;}
+.hero h1{font-size:36px;font-weight:600;line-height:1.25;color:var(--navy);margin:0 0 16px;}
+.hero p{font-size:20px;font-weight:300;color:#495057;margin:0 0 24px;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:8px;}
+.btn-site{border-radius:8px;font-size:20px;font-weight:600;line-height:1.5;padding:8px 24px;border:1px solid var(--primary);background:var(--primary);color:#fff;display:inline-flex;align-items:center;gap:10px;}
+.btn-site i{font-size:18px;}
+.btn-site:hover{background:var(--primary-dark);border-color:var(--primary-dark);color:#fff;}
+.btn-site.line{background:none;color:#212529;border-color:#212529;}
+.btn-site.line:hover{background:#212529;color:#fff;}
+.hero-icon{display:block;width:132px;height:auto;margin:0 auto;color:var(--primary);}
+.site-note{background:var(--primary-soft);color:var(--navy);border-radius:6px;padding:16px;margin-bottom:24px;display:flex;gap:10px;align-items:baseline;}
+.site-note i{color:var(--primary);}
+.steps-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px;}
+.steps-top h2{font-size:24px;font-weight:500;color:var(--navy);margin:0;}
+.btn-line-sm{border:1px solid #212529;border-radius:4px;background:none;color:#212529;font-size:14px;font-weight:600;padding:4px 8px;display:inline-flex;align-items:center;gap:6px;}
+.btn-line-sm:hover{background:#212529;color:#fff;}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.steps li{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;gap:16px;}
+.step-no{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.steps h3{font-size:16px;font-weight:600;color:var(--navy);margin:0 0 4px;line-height:1.4;}
+.steps p{margin:0;color:var(--muted);font-size:14px;}
+.site-foot{background:var(--navy);color:#fff;}
+.site-foot .site-wrap{text-align:center;padding-top:16px;padding-bottom:16px;font-size:14px;}
+.site-foot .cr-line2{margin:0;}
+#loginPage{min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#fff;}
+.login-side{position:relative;overflow:hidden;background:linear-gradient(145deg,#ea580c 0%,#c2410c 100%);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;}
+.login-side:before,.login-side:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);}
+.login-side:before{width:420px;height:420px;top:-140px;right:-160px;}
+.login-side:after{width:300px;height:300px;bottom:-140px;left:-120px;}
+.login-side>div{position:relative;z-index:1;max-width:460px;}
+.login-side .site-logo{width:84px;height:84px;border-radius:16px;background:#fff;margin-bottom:24px;}
+.login-side .site-logo svg{width:68px;height:68px;}
+.login-side h1{font-size:38px;font-weight:700;line-height:1.2;margin:0 0 8px;}
+.login-side .side-org{font-size:19px;color:#ffedd5;}
+.login-side ul{list-style:none;padding:0;margin:32px 0 0;font-size:17px;}
+.login-side li{display:flex;gap:12px;align-items:center;margin-bottom:14px;}
+.login-side li i{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.login-main{background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;}
+.login-card{width:100%;max-width:460px;background:#fff;border:1px solid var(--border);border-radius:20px;padding:36px;box-shadow:0 18px 44px rgba(31,41,51,.1);}
+.login-card h2{font-size:28px;font-weight:600;color:var(--navy);margin:0;line-height:1.3;}
+.login-card .login-sub{color:var(--muted);font-size:16px;margin-bottom:24px;}
+.login-card .form-label{font-size:16px;font-weight:500;color:var(--navy);}
+.login-card .form-control{font-size:17px;padding:9px 16px;border-color:#d5dae0;}
+.login-card .input-group-text{background:var(--primary-soft);border-color:#d5dae0;color:var(--primary-dark);min-width:54px;justify-content:center;font-size:17px;}
+.login-card #lgToggle,.login-card .cap-new{border-color:#6c757d;color:#6c757d;min-width:50px;font-size:16px;background:#fff;}
+.login-card #lgToggle:hover,.login-card .cap-new:hover{background:#6c757d;color:#fff;}
+.login-card .btn-site{width:100%;justify-content:center;}
+.cap-row{display:grid;grid-template-columns:140px 50px minmax(0,1fr);gap:8px;}
+.cap-img{height:50px;border-radius:9px;border:1px solid var(--border);background:var(--primary-soft);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);}
+.cap-img img{width:100%;height:100%;object-fit:cover;display:block;}
+#lgCap{grid-column:1/-1;text-align:center;text-transform:uppercase;font-weight:700;letter-spacing:3px;}
+#lgCap::placeholder{text-transform:none;font-weight:400;letter-spacing:0;}
+.login-back{display:block;text-align:center;margin-top:24px;font-size:16px;color:var(--primary-dark);}
+.dev-credit{text-align:center;color:var(--muted);font-size:14px;margin-top:24px;line-height:1.6;}
+.dev-credit i{color:var(--primary-dark);}
+.cr-line1{font-weight:400;}
+.cr-line2{font-size:1em;margin-top:1px;}
+.btn-outline-primary,.page-link{color:var(--primary-dark);}
+.sidebar{background:var(--navy);color:#fff;}
+.sidebar-brand{background:none;color:#fff;border-bottom:3px solid var(--primary);}
+.sidebar-brand:hover{color:#fff;}
+.brand-logo{background:#fff;box-shadow:none;}
+.brand-text small{color:#cbd2d9;}
+.menu-label{color:#9aa5b1;font-size:13px;}
+.menu-link{color:#f5f7fa;}
+.menu-link i{color:#fdba74;opacity:1;}
+.menu-link:hover{background:rgba(255,255,255,.1);color:#fff;}
+.sidebar-menu{padding:10px 12px;}
+.menu-link,.menu-link.active{margin-right:0;border-radius:10px;}
+.menu-link.active{background:var(--primary);color:#fff;}
+.menu-link.active i{color:#fff;}
+.sidebar-foot{border-top:1px solid rgba(255,255,255,.14);color:#cbd2d9;font-size:12px;}
+.sidebar-foot .cr-line1{color:#fff;}
+.sidebar-foot i{color:#fdba74;}
+.topbar{background:#fff;color:var(--navy);box-shadow:0 4px 14px rgba(31,41,51,.07);}
+.topbar .page-title,.topbar .user-btn{color:var(--navy);}
+.topbar #sbToggle{background:var(--primary-soft);color:var(--primary-dark);}
+.topbar .user-btn:hover{background:var(--primary-soft);}
+.topbar .user-btn .text-muted,.topbar .user-meta small{color:var(--muted) !important;}
+.topbar #guestLoginBtn{background:none;border-color:#212529;color:#212529;}
+.topbar #guestLoginBtn:hover{background:#212529;color:#fff;}
+@media (max-width:1199.98px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:991.98px){
+  #loginPage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;}
+  .login-side{padding:24px 20px;}
+  .login-side>div{max-width:none;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;align-items:center;}
+  .login-side .site-logo{width:56px;height:56px;border-radius:12px;margin:0;grid-row:1/3;}
+  .login-side .site-logo svg{width:46px;height:46px;}
+  .login-side h1{font-size:22px;margin:0;align-self:end;}
+  .login-side .side-org{font-size:15px;align-self:start;}
+  .login-side ul{display:none;}
+  .login-side:before{width:240px;height:240px;}
+  .login-side:after{display:none;}
+  .login-main{justify-content:flex-start;padding:20px 16px;}
+  .login-card{padding:26px 22px;}
+  .hero{grid-template-columns:minmax(0,1fr);padding:32px;margin-bottom:24px;}
+  .hero-icon{display:none;}
+  #siteHome main{padding:24px 0;}
+}
+@media (max-width:767.98px){
+  .site-wrap{padding:0 12px;}
+  .site-name{font-size:18px;}
+  .site-org{font-size:14px;}
+  .site-nav .site-wrap{padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));}
+  .site-nav button{flex-direction:column;gap:3px;padding:9px 2px;font-size:13px;white-space:normal;line-height:1.3;justify-content:center;}
+  .site-nav button.nav-login{margin-left:0;}
+  .hero{padding:24px;}
+  .hero h1{font-size:28px;}
+  .hero p{font-size:18px;}
+  .hero-btns .btn-site{font-size:18px;padding:9px 18px;}
+  .steps{grid-template-columns:minmax(0,1fr);}
+}
 </style>
 </head>
 <body>
 <div id="bootLoader"><span></span></div>
 <div id="jsError"></div>
 
-<div id="loginPage" class="d-none">
-  <div class="card login-card">
-    <div class="card-body p-4">
-      <div class="text-center mb-4">
-        <div class="login-logo" id="loginLogo"></div>
-        <h5 class="fw-bold mb-1 mt-3 sys-name">ระบบขออนุญาตใช้รถโรงเรียน</h5>
-        <div class="text-muted school-name"></div>
+<div id="siteHome" class="d-none">
+  <header class="site-head"><div class="site-wrap">
+    <span class="site-logo brand-pic"></span>
+    <div><div class="site-name sys-name">ระบบขออนุญาตใช้รถโรงเรียน</div><div class="site-org school-title">โรงเรียนดำรงราษฎร์สงเคราะห์</div></div>
+  </div></header>
+  <nav class="site-nav" aria-label="เมนูหลัก"><div class="site-wrap">
+    <button type="button" class="active" data-site="top" aria-current="page"><i class="fa-solid fa-house"></i>หน้าแรก</button>
+    <button type="button" data-site="request"><i class="fa-solid fa-file-pen"></i>ขอใช้รถ</button>
+    <button type="button" data-site="track"><i class="fa-solid fa-magnifying-glass"></i>ติดตามสถานะ</button>
+    <button type="button" data-site="calendar"><i class="fa-solid fa-calendar-days"></i>ปฏิทินใช้รถ</button>
+    <button type="button" class="nav-login" data-site="login"><i class="fa-solid fa-right-to-bracket"></i>เข้าสู่ระบบ</button>
+  </div></nav>
+  <main><div class="site-wrap">
+    <section class="hero">
+      <div>
+        <span class="hero-tag"><i class="fa-solid fa-bolt"></i>บริการออนไลน์ ไม่ต้องสมัครสมาชิก</span>
+        <h1>บริการขอใช้รถโรงเรียนออนไลน์</h1>
+        <p><span class="school-title">โรงเรียนดำรงราษฎร์สงเคราะห์</span> — กรอกแบบขออนุญาตใช้รถ ดูปฏิทิน และติดตามสถานะได้ด้วยตนเองตลอด 24 ชั่วโมง</p>
+        <div class="hero-btns">
+          <button type="button" class="btn-site" data-site="request"><i class="fa-solid fa-file-circle-plus"></i>ขอใช้รถ</button>
+          <button type="button" class="btn-site line" data-site="track"><i class="fa-solid fa-magnifying-glass"></i>ติดตามสถานะ</button>
+        </div>
       </div>
+      <svg class="hero-icon" viewBox="0 0 124 156" fill="none" aria-hidden="true">
+        <path d="M76 6H22A16 16 0 0 0 6 22V134A16 16 0 0 0 22 150H102A16 16 0 0 0 118 134V48Z" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M74 4L120 50H88A14 14 0 0 1 74 36Z" fill="currentColor"/>
+        <path d="M37 91L42 77Q44 71 50 71H74Q80 71 82 77L87 91" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M36 88H88A7 7 0 0 1 95 95V111A4 4 0 0 1 91 115V121A4 4 0 0 1 87 125H81A4 4 0 0 1 77 121V115H47V121A4 4 0 0 1 43 125H37A4 4 0 0 1 33 121V115A4 4 0 0 1 29 111V95A7 7 0 0 1 36 88Z" fill="currentColor"/>
+        <circle cx="42" cy="101" r="4.6" fill="#fff"/><circle cx="82" cy="101" r="4.6" fill="#fff"/>
+      </svg>
+    </section>
+    <div class="site-note"><i class="fa-solid fa-bullhorn"></i><span>โปรดตรวจสอบวันและเวลาเดินทางให้ถูกต้องก่อนส่งคำขอ และเก็บเลขที่คำขอไว้สำหรับติดตามสถานะ</span></div>
+    <section>
+      <div class="steps-top"><h2>ขั้นตอนการขอใช้รถ</h2><button type="button" class="btn-line-sm" data-site="calendar"><i class="fa-solid fa-calendar-days"></i>ดูปฏิทินใช้รถ</button></div>
+      <ol class="steps">
+        <li><span class="step-no">1</span><div><h3>กรอกแบบขอใช้รถ</h3><p>ระบุปลายทาง วันเวลา จำนวนผู้เดินทาง และลงลายมือชื่อ</p></div></li>
+        <li><span class="step-no">2</span><div><h3>เจ้าหน้าที่จัดรถ</h3><p>งานยานพาหนะเลือกรถและพนักงานขับรถให้เหมาะกับการเดินทาง</p></div></li>
+        <li><span class="step-no">3</span><div><h3>ผู้บริหารพิจารณา</h3><p>หัวหน้างาน รองผู้อำนวยการ และผู้อำนวยการ พิจารณาตามลำดับ</p></div></li>
+        <li><span class="step-no">4</span><div><h3>ติดตามผลและเดินทาง</h3><p>ใช้เลขที่คำขอตรวจผล ดูทะเบียนรถและชื่อพนักงานขับรถ</p></div></li>
+      </ol>
+    </section>
+  </div></main>
+  <footer class="site-foot"><div class="site-wrap"><div class="cr-line1">Copyright &copy; 2027 ระบบขอใช้รถออนไลน์.</div><div class="cr-line2">Dev by Cholawin Dechahiranyapat.</div></div></footer>
+</div>
+
+<div id="loginPage" class="d-none">
+  <section class="login-side">
+    <div>
+      <span class="site-logo brand-pic"></span>
+      <h1 class="sys-name">ระบบขออนุญาตใช้รถโรงเรียน</h1>
+      <div class="side-org school-title">โรงเรียนดำรงราษฎร์สงเคราะห์</div>
+      <ul>
+        <li><i class="fa-solid fa-van-shuttle"></i>จัดรถและพนักงานขับรถ</li>
+        <li><i class="fa-solid fa-clipboard-check"></i>พิจารณาคำขอตามลำดับขั้น</li>
+        <li><i class="fa-solid fa-file-pdf"></i>พิมพ์บันทึกข้อความเป็น PDF</li>
+      </ul>
+    </div>
+  </section>
+  <section class="login-main">
+    <div class="login-card">
+      <h2>เข้าสู่ระบบ</h2>
+      <div class="login-sub">สำหรับบุคลากรที่มีบัญชีผู้ใช้</div>
       <form id="loginForm" autocomplete="on">
         <div class="mb-3">
           <label class="form-label" for="lgUser">ชื่อผู้ใช้</label>
-          <div class="input-group"><span class="input-group-text"><i class="fa-solid fa-user"></i></span><input type="text" class="form-control" id="lgUser" placeholder="กรอกชื่อผู้ใช้" required></div>
+          <div class="input-group"><span class="input-group-text"><i class="fa-solid fa-user"></i></span><input type="text" class="form-control" id="lgUser" autocomplete="username" required></div>
         </div>
         <div class="mb-4">
           <label class="form-label" for="lgPass">รหัสผ่าน</label>
-          <div class="input-group"><span class="input-group-text"><i class="fa-solid fa-lock"></i></span><input type="password" class="form-control" id="lgPass" placeholder="กรอกรหัสผ่าน" required><button type="button" class="btn btn-outline-secondary" id="lgToggle"><i class="fa-solid fa-eye"></i></button></div>
+          <div class="input-group"><span class="input-group-text"><i class="fa-solid fa-lock"></i></span><input type="password" class="form-control" id="lgPass" autocomplete="current-password" required><button type="button" class="btn btn-outline-secondary" id="lgToggle" aria-label="แสดงหรือซ่อนรหัสผ่าน"><i class="fa-solid fa-eye"></i></button></div>
         </div>
-        <button type="submit" class="btn btn-primary btn-login w-100"><i class="fa-solid fa-right-to-bracket me-1"></i> เข้าสู่ระบบ</button>
+        <div class="mb-4">
+          <label class="form-label" for="lgCap">รหัสยืนยัน (CAPTCHA)</label>
+          <div class="cap-row">
+            <span class="cap-img" id="capImg"></span>
+            <button type="button" class="btn btn-outline-secondary cap-new" id="btnCaptcha" title="เปลี่ยนรหัสยืนยัน" aria-label="เปลี่ยนรหัสยืนยัน"><i class="fa-solid fa-rotate"></i></button>
+            <input type="text" class="form-control" id="lgCap" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="กรอกรหัส 4 ตัว" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-site"><i class="fa-solid fa-right-to-bracket"></i>เข้าสู่ระบบ</button>
       </form>
-      <div class="login-or">หรือ</div>
-      <button type="button" class="btn btn-guest w-100" id="btnGuest"><i class="fa-solid fa-calendar-plus me-1"></i> จองรถ / ดูปฏิทิน (ไม่ต้องเข้าสู่ระบบ)</button>
-      <div class="dev-credit"><div class="cr-line1">Copyright &copy; 2027 ระบบขอใช้รถออนไลน์.</div><div class="cr-line2"><i class="fa-solid fa-code me-1"></i>Dev by Cholawin Dechahiranyapat.</div></div>
+      <a href="#" class="login-back go-site"><i class="fa-solid fa-arrow-left me-1"></i>กลับหน้าแรก</a>
     </div>
-  </div>
+    <div class="dev-credit"><div class="cr-line1">Copyright &copy; 2027 ระบบขอใช้รถออนไลน์.</div><div class="cr-line2"><i class="fa-solid fa-code me-1"></i>Dev by Cholawin Dechahiranyapat.</div></div>
+  </section>
 </div>
 
 <div id="appPage" class="d-none">
@@ -500,6 +680,20 @@ body.dash-on.dash-guest #dashMain{margin-bottom:0;}
         <div class="form-text">วาดลายเซ็นในกรอบ หรืออัปโหลดรูปลายเซ็น ระบบจะจำไว้ใช้ครั้งถัดไป</div>
       </div>
       <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="button" class="btn btn-outline-danger" id="rq_print"><i class="fa-solid fa-print me-1"></i>พิมพ์แบบคำขอ</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane me-1"></i>ส่งคำขอ</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="trackModal" tabindex="-1" data-bs-focus="false">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <form class="modal-content" id="trackForm">
+      <div class="modal-header"><h5 class="modal-title">ติดตามคำขอใช้รถ</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button></div>
+      <div class="modal-body">
+        <label class="form-label" for="tk_no">เลขที่คำขอ</label>
+        <input type="text" class="form-control" id="tk_no" placeholder="เช่น VR2569-0001" required>
+        <div class="form-text">เลขที่คำขอแสดงหลังส่งแบบขอใช้รถ</div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button><button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass me-1"></i>ตรวจสอบ</button></div>
     </form>
   </div>
 </div>
@@ -761,6 +955,7 @@ var UPLOAD = { profile: null, logo: null, garuda: null, vehicle: null, driver: n
 var REPORT = { html: "", title: "" };
 var DP = { input: null, $pop: null, y: 0, m: 0 };
 var PADS = {};
+var CAPTCHA = { token: "", n: 0 };
 var TOKEN_KEY = "vr_session_token";
 var ACTIVE_ST = ["pending_head", "pending_deputy", "pending_director", "approved"];
 var TH_MONTHS = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
@@ -893,31 +1088,31 @@ function txt(d, t) { if (t !== "display") return d || ""; return "<span class='t
 
 function logoSvg() {
   return "<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>" +
-    "<rect x='6' y='25' width='6' height='3.5' rx='1.75' fill='#fff'/><rect x='52' y='25' width='6' height='3.5' rx='1.75' fill='#fff'/>" +
-    "<path d='M16 27l3.2-9.2C20.3 14.9 22.7 13 25.8 13h12.4c3.1 0 5.5 1.9 6.6 4.8L48 27z' fill='#fff'/>" +
-    "<path d='M20.5 26l2.4-7.1c.6-1.6 2-2.6 3.6-2.6h11c1.6 0 3 1 3.6 2.6l2.4 7.1z' fill='#1d4ed8'/>" +
-    "<rect x='10' y='25.5' width='44' height='16.5' rx='5' fill='#fff'/>" +
-    "<circle cx='18.5' cy='33.5' r='3.4' fill='#fbbf24'/><circle cx='45.5' cy='33.5' r='3.4' fill='#fbbf24'/>" +
-    "<rect x='25' y='31.5' width='14' height='4.5' rx='2.2' fill='#1d4ed8'/><rect x='22' y='38' width='20' height='1.8' rx='0.9' fill='#bfdbfe'/>" +
-    "<rect x='12.5' y='40' width='8.5' height='9' rx='2.2' fill='#1e3a8a'/><rect x='43' y='40' width='8.5' height='9' rx='2.2' fill='#1e3a8a'/>" +
+    "<rect x='6' y='25' width='6' height='3.5' rx='1.75' fill='#ea580c'/><rect x='52' y='25' width='6' height='3.5' rx='1.75' fill='#ea580c'/>" +
+    "<path d='M16 27l3.2-9.2C20.3 14.9 22.7 13 25.8 13h12.4c3.1 0 5.5 1.9 6.6 4.8L48 27z' fill='#ea580c'/>" +
+    "<path d='M20.5 26l2.4-7.1c.6-1.6 2-2.6 3.6-2.6h11c1.6 0 3 1 3.6 2.6l2.4 7.1z' fill='#fff7ed'/>" +
+    "<rect x='10' y='25.5' width='44' height='16.5' rx='5' fill='#ea580c'/>" +
+    "<circle cx='18.5' cy='33.5' r='3.4' fill='#fff'/><circle cx='45.5' cy='33.5' r='3.4' fill='#fff'/>" +
+    "<rect x='25' y='31.5' width='14' height='4.5' rx='2.2' fill='#fff7ed'/><rect x='22' y='38' width='20' height='1.8' rx='0.9' fill='#fed7aa'/>" +
+    "<rect x='12.5' y='40' width='8.5' height='9' rx='2.2' fill='#1f2933'/><rect x='43' y='40' width='8.5' height='9' rx='2.2' fill='#1f2933'/>" +
     "</svg>";
 }
 function hideBoot() { $("#bootLoader").remove(); }
 function showLoading() {
   hideBoot();
-  if ($.LoadingOverlay) $.LoadingOverlay("show", { imageColor: "#1f4fb5", maxSize: 44, minSize: 34, background: "rgba(255,255,255,0.55)" });
+  if ($.LoadingOverlay) $.LoadingOverlay("show", { imageColor: "#ea580c", maxSize: 44, minSize: 34, background: "rgba(255,255,255,0.55)" });
 }
 function hideLoading() { hideBoot(); if ($.LoadingOverlay) $.LoadingOverlay("hide", true); }
 function confirmBox(title, text, cb, icon) {
   Swal.fire({
     title: title, text: text || "", icon: icon || "question", showCancelButton: true,
-    confirmButtonText: "ยืนยัน", cancelButtonText: "ยกเลิก", confirmButtonColor: "#1f4fb5", cancelButtonColor: "#94a3b8",
+    confirmButtonText: "ยืนยัน", cancelButtonText: "ยกเลิก", confirmButtonColor: "#ea580c", cancelButtonColor: "#94a3b8",
     reverseButtons: true, focusConfirm: true, didOpen: function () { Swal.getConfirmButton().focus(); }
   }).then(function (r) { if (r.isConfirmed) cb(); });
 }
 function toastOk(msg) { Swal.fire({ toast: true, position: "top-end", icon: "success", title: msg, showConfirmButton: false, timer: 2000, timerProgressBar: true }); }
-function alertError(msg) { Swal.fire({ icon: "error", title: "เกิดข้อผิดพลาด", text: msg, confirmButtonText: "ตกลง", confirmButtonColor: "#1f4fb5", didOpen: function () { Swal.getConfirmButton().focus(); } }); }
-function alertWarn(msg) { Swal.fire({ icon: "warning", title: "แจ้งเตือน", text: msg, confirmButtonText: "ตกลง", confirmButtonColor: "#1f4fb5", didOpen: function () { Swal.getConfirmButton().focus(); } }); }
+function alertError(msg) { Swal.fire({ icon: "error", title: "เกิดข้อผิดพลาด", text: msg, confirmButtonText: "ตกลง", confirmButtonColor: "#ea580c", didOpen: function () { Swal.getConfirmButton().focus(); } }); }
+function alertWarn(msg) { Swal.fire({ icon: "warning", title: "แจ้งเตือน", text: msg, confirmButtonText: "ตกลง", confirmButtonColor: "#ea580c", didOpen: function () { Swal.getConfirmButton().focus(); } }); }
 function modal(id) { return bootstrap.Modal.getOrCreateInstance(document.getElementById(id)); }
 function storageGet() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
 function storageSet(v) { try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {} }
@@ -949,15 +1144,62 @@ $(function () {
   buildSignPads();
   bindEvents();
   bindDatepicker();
-  showLoading();
   var t = storageGet();
+  if (!t) { showHome(); return; }
+  showLoading();
   callServer("checkSession", [t], function (d) {
     if (d.session) { APP.token = t; enterApp(d); }
-    else { storageDel(); APP.config = d.config || {}; applyBranding(); hideLoading(); showLogin(); }
+    else { storageDel(); APP.config = d.config || {}; applyBranding(); hideLoading(); showHome(); }
   }, function (msg) { hideLoading(); showLogin(); alertError(msg); });
 });
 
-function showLogin() { hideBoot(); $("#appPage").addClass("d-none"); $("#loginPage").removeClass("d-none"); $("#loginForm")[0].reset(); setTimeout(function () { $("#lgUser").trigger("focus"); }, 100); }
+function showHome() {
+  hideBoot();
+  APP.token = ""; APP.user = null; APP.guest = true;
+  $("#appPage,#loginPage").addClass("d-none");
+  $("#siteHome").removeClass("d-none");
+  window.scrollTo(0, 0);
+  loadHome();
+}
+function loadHome() {
+  callServer("checkSession", [""], function (d) {
+    if (APP.token || !d.config) return;
+    APP.config = d.config;
+    applyBranding();
+  });
+}
+function siteAction(act) {
+  if (act === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+  else if (act === "request") { APP.guest = true; APP.user = null; openRequest(null, null); }
+  else if (act === "track") { $("#trackForm")[0].reset(); modal("trackModal").show(); }
+  else if (act === "calendar") enterGuest();
+  else if (act === "login") { APP.guest = false; APP.user = null; showLogin(); }
+}
+function onTrack(e) {
+  e.preventDefault();
+  var no = $.trim($("#tk_no").val()).toUpperCase();
+  if (!no) return;
+  showLoading();
+  callServer("getPublicData", [], function (d) {
+    setData(d); hideLoading();
+    var r = APP.requests.filter(function (x) { return String(x.reqNo).toUpperCase() === no; })[0];
+    if (!r) { alertWarn("ไม่พบเลขที่ " + no + " ในคำขอที่กำลังดำเนินการหรืออนุญาตแล้ว หากเลขที่ถูกต้อง คำขออาจถูกตีกลับหรือยกเลิก กรุณาติดต่องานยานพาหนะ"); return; }
+    $("#trackModal").one("hidden.bs.modal", function () { openDetail(r.id); });
+    modal("trackModal").hide();
+  }, function (msg) { hideLoading(); alertError(msg); });
+}
+function loadCaptcha() {
+  var n = ++CAPTCHA.n;
+  CAPTCHA.token = "";
+  $("#lgCap").val("");
+  $("#capImg").text("กำลังโหลด");
+  callServer("getCaptcha", [], function (d) {
+    if (n !== CAPTCHA.n) return;
+    CAPTCHA.token = d.token;
+    $("#capImg").html("<img src='" + esc(d.image) + "' alt='ภาพรหัสยืนยัน 4 ตัว'>");
+  }, function () { if (n === CAPTCHA.n) $("#capImg").text("โหลดไม่สำเร็จ"); });
+}
+function showLogin() { hideBoot(); $("#appPage,#siteHome").addClass("d-none"); $("#loginPage").removeClass("d-none"); $("#loginForm")[0].reset(); loadCaptcha(); setTimeout(function () { $("#lgUser").trigger("focus"); }, 100); }
 function setData(d) { ["user", "config", "vehicles", "drivers", "requests", "users"].forEach(function (k) { if (d[k] !== undefined) APP[k] = d[k]; }); APP.guest = !!d.guest; }
 function enterGuest() {
   showLoading();
@@ -972,7 +1214,8 @@ function enterApp(d) {
   buildSidebar();
   renderUserNav();
   updateBadges();
-  $("#loginPage").addClass("d-none");
+  $("#loginPage,#siteHome").addClass("d-none");
+  window.scrollTo(0, 0);
   $("#appPage").removeClass("d-none");
   goPage(homePage());
   hideLoading();
@@ -982,20 +1225,21 @@ function forceLogout(msg) {
   storageDel(); APP.token = ""; APP.user = null;
   $(".modal.show").each(function () { modal(this.id).hide(); });
   showLogin();
-  Swal.fire({ icon: "info", title: "กรุณาเข้าสู่ระบบ", text: msg || "", confirmButtonText: "ตกลง", confirmButtonColor: "#1f4fb5" });
+  Swal.fire({ icon: "info", title: "กรุณาเข้าสู่ระบบ", text: msg || "", confirmButtonText: "ตกลง", confirmButtonColor: "#ea580c" });
 }
 function applyBranding() {
   var c = APP.config || {};
   $(".sys-name").text(c.systemName || "ระบบขออนุญาตใช้รถโรงเรียน");
   $(".school-name").text(c.schoolName || "");
-  $("#brandLogo,#loginLogo").html(c.logoUrl ? "<img src='" + esc(c.logoUrl) + "' referrerpolicy='no-referrer'>" : logoSvg());
+  $(".school-title").text(c.schoolName || "โรงเรียนดำรงราษฎร์สงเคราะห์");
+  $("#brandLogo,.brand-pic").html(c.logoUrl ? "<img src='" + esc(c.logoUrl) + "' referrerpolicy='no-referrer'>" : logoSvg());
 }
 function hasPerm(p) { return !!APP.user && (APP.user.role === "admin" || String(APP.user.perms || "").split(",").indexOf(p) > -1); }
 function canSee(m) { if (APP.guest || !APP.user) return m.id === "calendar"; if (m.perm && hasPerm(m.perm)) return true; return m.r === "*" || m.r.indexOf(APP.user.role) > -1; }
 function findMenu(id) { return MENUS.filter(function (m) { return m.id === id; })[0] || null; }
 function homePage() { if (APP.guest || !APP.user) return "calendar"; var h = HOME[APP.user.role]; return h && canSee(findMenu(h)) ? h : "calendar"; }
 function buildSidebar() {
-  var h = "", g = "";
+  var h = APP.guest ? "<a class='menu-link go-site' role='button'><i class='fa-solid fa-house'></i><span>หน้าแรก</span></a>" : "", g = "";
   MENUS.forEach(function (m) {
     if (!canSee(m)) return;
     if (m.g !== g) { g = m.g; h += "<div class='menu-label'>" + g + "</div>"; }
@@ -1415,15 +1659,17 @@ function renderDP() {
 function bindEvents() {
   $("#loginForm").on("submit", function (e) {
     e.preventDefault();
+    if (!CAPTCHA.token) { alertWarn("กรุณากดปุ่มเปลี่ยนรหัสยืนยัน แล้วลองอีกครั้ง"); return; }
     showLoading();
-    callServer("login", [$.trim($("#lgUser").val()), $("#lgPass").val()], function (d) {
+    callServer("login", [$.trim($("#lgUser").val()), $("#lgPass").val(), CAPTCHA.token, $.trim($("#lgCap").val())], function (d) {
       APP.token = d.token; storageSet(d.token); enterApp(d);
-    }, function (msg) { hideLoading(); alertError(msg); });
+    }, function (msg) { hideLoading(); loadCaptcha(); alertError(msg); });
   });
+  $("#btnCaptcha").on("click", function () { loadCaptcha(); $("#lgCap").trigger("focus"); });
   $("#lgToggle").on("click", function () { var $i = $("#lgPass"); $i.attr("type", $i.attr("type") === "password" ? "text" : "password"); $(this).find("i").toggleClass("fa-eye fa-eye-slash"); });
   $("#sbToggle").on("click", toggleSidebar);
   $("#sbClose,#sbBackdrop").on("click", closeSidebar);
-  $("#brandLink").on("click", function () { goPage(homePage()); });
+  $("#brandLink").on("click", function () { if (APP.guest) showHome(); else goPage(homePage()); });
   $(document).on("click", ".menu-link[data-page]", function () { goPage($(this).data("page")); });
   $(document).on("click", ".menu-action[data-action='vstatus']", function () { if (isMobile()) closeSidebar(); openDay(fmtCE(new Date()), true); });
   $("#day_prev,#day_next").on("click", function () { var d = parseCE(DAYSTATE.ds) || new Date(); d.setDate(d.getDate() + (this.id === "day_prev" ? -1 : 1)); openDay(fmtCE(d), DAYSTATE.all); });
@@ -1433,7 +1679,7 @@ function bindEvents() {
   $("#btnLogout").on("click", function () {
     confirmBox("ยืนยันการออกจากระบบ?", "", function () {
       showLoading();
-      callServer("logout", [APP.token], function () { storageDel(); APP.token = ""; hideLoading(); showLogin(); });
+      callServer("logout", [APP.token], function () { storageDel(); APP.token = ""; hideLoading(); showHome(); });
     });
   });
   $(document).on("shown.bs.modal", ".modal", function () {
@@ -1506,7 +1752,9 @@ function bindEvents() {
   $("#st_garuda").on("change", function () { readImage(this, function (f) { UPLOAD.garuda = f; if (f) $("#st_garuda_preview").html("<img src='" + f.preview + "'>"); }); });
   $("#settingsForm").on("submit", onSaveSettings);
   $("#st_tg_test").on("click", onTestTelegram);
-  $("#btnGuest").on("click", enterGuest);
+  $(document).on("click", "[data-site]", function () { siteAction($(this).data("site")); });
+  $(document).on("click", ".go-site", function (e) { e.preventDefault(); closeSidebar(); showHome(); });
+  $("#trackForm").on("submit", onTrack);
   $(document).on("click", ".up-item, #dashRecent tr[data-id]", function () { openDetail($(this).data("id")); });
   $(document).on("click", ".dash-stat.go", function () { var g = $(this).data("go"); if (g === "vstatus") openDay(fmtCE(new Date()), true); else goPage(g); });
   $("#us_role").on("change", togglePermBox);
@@ -1567,10 +1815,10 @@ function onSaveRequest(e) {
         var mine = res.myRequest;
         Swal.fire({
           icon: "success", title: "ส่งคำขอใช้รถเรียบร้อย",
-          html: "เลขที่คำขอของคุณคือ <b>" + esc(res.reqNo) + "</b><br>สถานะ: <span class='badge' style='background:#fff;color:#0d2a63;border:1.5px dashed #0d2a63;border-left:5px solid #0d2a63;border-radius:6px'><i class='fa-regular fa-clock me-1'></i>รออนุญาต</span><br><small>กรุณาจดเลขที่คำขอไว้ เจ้าหน้าที่จะติดต่อกลับทางเบอร์ " + esc(d.contactPhone) + "</small>",
+          html: "เลขที่คำขอของคุณคือ <b>" + esc(res.reqNo) + "</b><br>สถานะ: <span class='badge' style='background:#fff;color:#1f2933;border:1.5px dashed #1f2933;border-left:5px solid #1f2933;border-radius:6px'><i class='fa-regular fa-clock me-1'></i>รออนุญาต</span><br><small>กรุณาจดเลขที่คำขอไว้ เจ้าหน้าที่จะติดต่อกลับทางเบอร์ " + esc(d.contactPhone) + "</small>",
           showDenyButton: true, showCancelButton: true,
           confirmButtonText: "<i class='fa-solid fa-print me-1'></i>พิมพ์แบบคำขอ", denyButtonText: "<i class='fa-solid fa-right-from-bracket me-1'></i>ออกไปหน้าเข้าสู่ระบบ", cancelButtonText: "ปิด",
-          confirmButtonColor: "#1f4fb5", denyButtonColor: "#0d2a63", cancelButtonColor: "#94a3b8",
+          confirmButtonColor: "#ea580c", denyButtonColor: "#1f2933", cancelButtonColor: "#94a3b8",
           didOpen: function () { Swal.getConfirmButton().focus(); }
         }).then(function (x) {
           if (x.isConfirmed && mine) printRequestObj(mine);

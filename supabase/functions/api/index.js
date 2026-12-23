@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { API, SH, newCtx_, setCtx_, setupSystem_, errMsg_ } from "./core.js";
+import { makeCaptcha } from "./captcha.js";
 
 var BUCKET = "uploads";
 var SB = createClient(Deno.env.get("SUPABASE_URL"), Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false, autoRefreshToken: false } });
@@ -77,6 +78,7 @@ Deno.serve(async function (req) {
   var body;
   try { body = await req.json(); } catch (err) { return reply_({ ok: false, message: "คำขอไม่ถูกต้อง" }, 400); }
   var fn = body && body.fn, args = Array.isArray(body && body.args) ? body.args : [];
+  if (fn === "getCaptcha") return reply_({ ok: true, data: makeCaptcha() });
   if (!fn || !Object.prototype.hasOwnProperty.call(API, fn)) return reply_({ ok: false, message: "ไม่พบฟังก์ชัน " + fn }, 400);
   try {
     var r = null;

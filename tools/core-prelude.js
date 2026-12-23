@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { buildPublicConfig } from "./cfg.js";
+import { openCaptcha } from "./captcha.js";
 
 var SB_URL = Deno.env.get("SUPABASE_URL");
 var BUCKET = "uploads";
@@ -33,6 +34,19 @@ function hash_(salt, pw) { return createHash("sha256").update(String(salt) + "::
 function cleanupSessions_() {
   var now = Date.now();
   readAll_(SH.SESSIONS).forEach(function (s) { if (Number(s.expiresAt) < now) remove_(SH.SESSIONS, s); });
+}
+function verifyCaptcha_(token, answer) {
+  var ans = String(answer || "").trim().toUpperCase();
+  if (!ans) throw new Error("กรุณากรอกรหัสยืนยัน");
+  var c = openCaptcha(token);
+  if (!c) throw new Error("กรุณารีเฟรชหน้าเว็บ แล้วเข้าสู่ระบบอีกครั้ง");
+  var now = Date.now();
+  if (c.exp < now) throw new Error("รหัสยืนยันหมดอายุ กรุณากรอกรหัสใหม่");
+  var used = readAll_("Captcha");
+  if (used.some(function (x) { return x.id === c.id; })) throw new Error("รหัสยืนยันนี้ถูกใช้ไปแล้ว กรุณากรอกรหัสใหม่");
+  used.forEach(function (x) { if (Number(x.expiresAt) < now) remove_("Captcha", x); });
+  insert_("Captcha", { id: c.id, expiresAt: String(c.exp) });
+  if (!c.match(ans)) throw new Error("รหัสยืนยันไม่ถูกต้อง กรุณากรอกรหัสใหม่");
 }
 function uploadImage_(file, oldUrl, prefix) {
   if (!file || !file.data) return oldUrl || "";

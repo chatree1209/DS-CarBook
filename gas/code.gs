@@ -223,8 +223,9 @@ function appData_(u) {
   };
 }
 
-function login(username, password) {
+function login(username, password, captchaToken, captchaAnswer) {
   try {
+    verifyCaptcha_(captchaToken, captchaAnswer);
     var uname = String(username || "").trim().toLowerCase();
     var u = null;
     readAll_(SH.USERS).forEach(function (x) { if (String(x.username).toLowerCase() === uname) u = x; });
