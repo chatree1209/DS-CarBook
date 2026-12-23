@@ -356,7 +356,7 @@ body.dash-on.dash-guest #dashMain{margin-bottom:0;}
     <button type="button" data-site="request"><i class="fa-solid fa-file-pen"></i>ขอใช้รถ</button>
     <button type="button" data-site="track"><i class="fa-solid fa-magnifying-glass"></i>ติดตามสถานะ</button>
     <button type="button" data-site="calendar"><i class="fa-solid fa-calendar-days"></i>ปฏิทินใช้รถ</button>
-    <button type="button" class="nav-login" data-site="login"><i class="fa-solid fa-right-to-bracket"></i>เข้าสู่ระบบ</button>
+    <button type="button" class="nav-login" data-site="login"><i class="fa-solid fa-right-to-bracket"></i>เข้าสู่ระบบเจ้าหน้าที่</button>
   </div></nav>
   <main><div class="site-wrap">
     <section class="hero">
@@ -406,8 +406,8 @@ body.dash-on.dash-guest #dashMain{margin-bottom:0;}
   </section>
   <section class="login-main">
     <div class="login-card">
-      <h2>เข้าสู่ระบบ</h2>
-      <div class="login-sub">สำหรับบุคลากรที่มีบัญชีผู้ใช้</div>
+      <h2>เข้าสู่ระบบผู้ดูแล</h2>
+      <div class="login-sub">สำหรับเจ้าหน้าที่ที่ได้รับสิทธิ์เท่านั้น</div>
       <form id="loginForm" autocomplete="on">
         <div class="mb-3">
           <label class="form-label" for="lgUser">ชื่อผู้ใช้</label>
@@ -2111,9 +2111,11 @@ function openPrint(title, body, mode) {
   var dots = new Array(400).join(".");
   var memo = mode === "memo";
   var css = "@import url('https://fonts.cdnfonts.com/css/th-sarabun-new');" +
-    "@page{size:A4;margin:" + (memo ? "10mm 15mm 8mm 25mm" : "15mm 18mm") + ";}" +
+    "@page{size:A4;margin:0;}" +
     "*{box-sizing:border-box}" +
     "html,body{margin:0;padding:0}" +
+    ".sheet-memo{padding:10mm 15mm 8mm 25mm}" +
+    ".sheet-rp{width:100%;border-collapse:collapse}.sheet-rp>thead>tr>td,.sheet-rp>tfoot>tr>td{height:15mm;padding:0}.sheet-rp>tbody>tr>td{padding:0 18mm}" +
     "body{font-family:'TH Sarabun New','Sarabun',sans-serif;font-size:16pt;line-height:1.05;color:#000;}" +
     ".memo-top{position:relative;height:1.5cm;margin-bottom:2px}" +
     ".garuda{position:absolute;left:0;top:0;height:1.5cm}" +
@@ -2148,7 +2150,7 @@ function openPrint(title, body, mode) {
   var fit = memo ? "var p=document.getElementById('memo');var mm=96/25.4;var max=(297-10-8-6)*mm;var hasZoom=('zoom' in document.body.style);var fitp=function(){p.style.zoom=1;p.style.transform='';p.style.width='';var h=p.scrollHeight;if(h>max){var k=max/h;if(hasZoom){p.style.zoom=k.toFixed(3);}else{p.style.transform='scale('+k.toFixed(3)+')';p.style.width=(100/k).toFixed(2)+'%';p.style.height=max+'px';}}};" : "var fitp=function(){};";
   var html = "<!DOCTYPE html><html lang='th'><head><meta charset='utf-8'><title>" + esc(title) + "</title>" +
     "<link href='https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap' rel='stylesheet'>" +
-    "<style>" + css + "</style></head><body>" + (memo ? "<div id='memo'>" + body + "</div>" : body) +
+    "<style>" + css + "</style></head><body>" + (memo ? "<div class='sheet-memo'><div id='memo'>" + body + "</div></div>" : "<table class='sheet-rp'><thead><tr><td></td></tr></thead><tbody><tr><td>" + body + "</td></tr></tbody><tfoot><tr><td></td></tr></tfoot></table>") +
     "<scr" + "ipt>" + fit + "window.onload=function(){var go=function(){fitp();setTimeout(function(){window.print();},300);};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(go,400);});}else{setTimeout(go,1000);}};</scr" + "ipt></body></html>";
   var w = window.open("", "_blank");
   if (!w) { alertWarn("กรุณาอนุญาตป๊อปอัปเพื่อเปิดหน้า PDF"); return; }
